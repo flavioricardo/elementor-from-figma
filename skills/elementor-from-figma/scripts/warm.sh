@@ -11,7 +11,7 @@ failed=0
 for url in "$@"; do
   case "$url" in *\?*) echo "❌ $url has a query string — warms nothing, skipped"; failed=1; continue ;; esac
   for hit in 1 2; do
-    body=$(curl -ksS -A 'Mozilla/5.0 (cache-warm)' -D "$hdrs" -w '\nredirect:%{redirect_url}' "$url" 2>&1) || { echo "❌ $url: $body"; failed=1; break; }
+    body=$(curl -ksS -A 'Mozilla/5.0 (cache-warm)' -D "$hdrs" -w '\nredirect:%{redirect_url}' "$url" 2>&1) || { echo "❌ $url: ${body/$'\n'redirect:/}"; failed=1; break; }
     target=${body##*$'\n'redirect:}
     [ -z "$target" ] || { echo "❌ $url redirects to $target — warms nothing, pass that address"; failed=1; break; }
     code=$(head -1 "$hdrs" | awk '{print $2}')
