@@ -8,7 +8,7 @@
 
 ## Status
 
-- **Fase:** 0.1.0 em construção. Skill, captura e medição prontas; design da demo aprovado; demo montada no Elementor e medida sem diferença nas duas larguras; falta o README.
+- **Fase:** 0.1.0 em construção. Skill, captura e medição prontas; design da demo aprovado; demo montada no Elementor e medida sem diferença nas duas larguras; README escrito. Falta abrir o repo e testar a instalação.
 - **No ar:** nada ainda.
 
 ## Decisões
