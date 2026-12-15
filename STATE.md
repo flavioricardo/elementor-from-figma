@@ -8,7 +8,7 @@
 
 ## Status
 
-- **Fase:** 0.2.2 pronta (nome trocado de `figma-elementor-fidelity` em 2026-12-15). Instalação por plugin e por `npx skills` e importação da demo num WordPress limpo conferidas em 2026-12-15.
+- **Fase:** 0.2.3 pronta (nome trocado de `figma-elementor-fidelity` em 2026-12-15). Instalação por plugin e por `npx skills` e importação da demo num WordPress limpo conferidas em 2026-12-15.
 - **No ar:** https://github.com/flavioricardo/elementor-from-figma (público).
 
 ## Decisões
