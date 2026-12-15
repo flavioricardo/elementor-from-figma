@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { connect } from '../skills/figma-elementor-fidelity/scripts/cdp.mjs';
+import { connect } from '../skills/elementor-from-figma/scripts/cdp.mjs';
 
 // Stands in for a Chrome whose debugger port is open but has listed no tab yet.
 test('connect opens its own tab when Chrome lists none', async () => {

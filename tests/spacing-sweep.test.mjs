@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { scripts, serve } from './helpers.mjs';
-import { openPage } from '../skills/figma-elementor-fidelity/scripts/cdp.mjs';
+import { openPage } from '../skills/elementor-from-figma/scripts/cdp.mjs';
 
 test('sections inside a <main> container are listed one by one', async () => {
   const site = await serve();

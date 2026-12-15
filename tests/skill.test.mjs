@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const skill = join(root, 'skills/figma-elementor-fidelity');
+const skill = join(root, 'skills/elementor-from-figma');
 const read = (file) => readFileSync(file, 'utf8').replaceAll('\r\n', '\n');
 const json = (file) => JSON.parse(read(join(root, file)));
 const files = readdirSync(skill, { recursive: true, withFileTypes: true })
@@ -22,7 +22,7 @@ function field(key) {
 }
 
 test('frontmatter', () => {
-  assert.equal(field('name'), 'figma-elementor-fidelity');
+  assert.equal(field('name'), 'elementor-from-figma');
   assert.ok(field('description'));
   assert.ok(field('description').length <= 1024, `${field('description').length} characters`);
   assert.equal(field('model'), undefined);

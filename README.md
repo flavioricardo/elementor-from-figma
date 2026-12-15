@@ -1,4 +1,4 @@
-# figma-elementor-fidelity
+# elementor-from-figma
 
 Build a WordPress page in Elementor from a Figma design, measure the result
 against the design, and write down every deviation.
@@ -45,14 +45,14 @@ import](demo/README.md).
 In Claude Code:
 
 ```sh
-claude plugin marketplace add flavioricardo/figma-elementor-fidelity
-claude plugin install figma-elementor-fidelity@figma-elementor-fidelity
+claude plugin marketplace add flavioricardo/elementor-from-figma
+claude plugin install elementor-from-figma@elementor-from-figma
 ```
 
 Or with the [skills](https://github.com/vercel-labs/skills) command:
 
 ```sh
-npx skills add flavioricardo/figma-elementor-fidelity
+npx skills add flavioricardo/elementor-from-figma
 ```
 
 Then ask for what you need: "turn my Figma frame into an Elementor page", "why
@@ -74,12 +74,12 @@ It starts on a local or staging site, never on production.
 Fourteen CSS traps and one cache trap, each with symptom, cause and fix. Some of
 them:
 
-- [Padding on a boxed container adds up](skills/figma-elementor-fidelity/references/css-traps.md#boxed-container-padding)
-- [The margin is not on the element you target](skills/figma-elementor-fidelity/references/css-traps.md#widget-top-margin)
-- [A collapsed child still takes a gap](skills/figma-elementor-fidelity/references/css-traps.md#gap-collapsed-children)
-- [A line icon turns into a blob](skills/figma-elementor-fidelity/references/css-traps.md#stroke-icons)
-- [Old custom CSS fights yours](skills/figma-elementor-fidelity/references/css-traps.md#legacy-custom-css)
-- [The user still sees the old page](skills/figma-elementor-fidelity/references/css-traps.md#stale-cache)
+- [Padding on a boxed container adds up](skills/elementor-from-figma/references/css-traps.md#boxed-container-padding)
+- [The margin is not on the element you target](skills/elementor-from-figma/references/css-traps.md#widget-top-margin)
+- [A collapsed child still takes a gap](skills/elementor-from-figma/references/css-traps.md#gap-collapsed-children)
+- [A line icon turns into a blob](skills/elementor-from-figma/references/css-traps.md#stroke-icons)
+- [Old custom CSS fights yours](skills/elementor-from-figma/references/css-traps.md#legacy-custom-css)
+- [The user still sees the old page](skills/elementor-from-figma/references/css-traps.md#stale-cache)
 
 ## Requirements
 
@@ -90,7 +90,7 @@ them:
 - Python 3 with Pillow, only for the image comparisons.
 - Figma access through MCP, or the values and PNG exports from you. Figma limits
   MCP reads on some plans: see
-  [tooling setup](skills/figma-elementor-fidelity/references/tooling-setup.md).
+  [tooling setup](skills/elementor-from-figma/references/tooling-setup.md).
 
 There is no telemetry, no account and no npm dependency.
 
@@ -113,6 +113,6 @@ work, such as Figma to Elementor builds:
 [write to me at fmeira.dev](https://fmeira.dev/#contact).
 
 Found a bug or a trap that is missing?
-[Open an issue](https://github.com/flavioricardo/figma-elementor-fidelity/issues).
+[Open an issue](https://github.com/flavioricardo/elementor-from-figma/issues).
 
 [MIT license](LICENSE)

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { scripts, serve } from './helpers.mjs';
-import { openPage } from '../skills/figma-elementor-fidelity/scripts/cdp.mjs';
+import { openPage } from '../skills/elementor-from-figma/scripts/cdp.mjs';
 
 const json = async (file) => JSON.parse(await readFile(new URL(`../demo/${file}`, import.meta.url), 'utf8'));
 const { frames } = await json('figma/nodes.json');

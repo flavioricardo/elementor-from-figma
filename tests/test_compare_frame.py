@@ -6,7 +6,7 @@ from pathlib import Path
 
 from PIL import Image
 
-SCRIPT = Path(__file__).parent.parent / "skills/figma-elementor-fidelity/scripts/compare-frame.py"
+SCRIPT = Path(__file__).parent.parent / "skills/elementor-from-figma/scripts/compare-frame.py"
 
 
 class CompareFrameTest(unittest.TestCase):

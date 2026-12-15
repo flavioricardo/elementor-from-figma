@@ -1,5 +1,5 @@
 ---
-name: figma-elementor-fidelity
+name: elementor-from-figma
 description: >-
   Use when building or fixing WordPress/Elementor pages from a Figma design, or
   when checking how closely a page matches its design. Extracts exact values from
@@ -14,7 +14,7 @@ description: >-
   component, or for non-WordPress site builders.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Figma to Elementor, measured

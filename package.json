@@ -1,8 +1,8 @@
 {
-  "name": "figma-elementor-fidelity",
-  "version": "0.1.0",
+  "name": "elementor-from-figma",
+  "version": "0.2.0",
   "private": true,
-  "description": "Development tooling for the figma-elementor-fidelity agent skill. Not published to npm.",
+  "description": "Development tooling for the elementor-from-figma agent skill. Not published to npm.",
   "license": "MIT",
   "type": "module",
   "engines": { "node": ">=22" },

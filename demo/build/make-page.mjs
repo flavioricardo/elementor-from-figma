@@ -7,7 +7,7 @@ import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 
 const read = (file) => readFileSync(new URL(file, import.meta.url), 'utf8');
-const PUBLIC = 'https://raw.githubusercontent.com/flavioricardo/figma-elementor-fidelity/main/demo/images/';
+const PUBLIC = 'https://raw.githubusercontent.com/flavioricardo/elementor-from-figma/main/demo/images/';
 const library = process.argv[2];
 const media = library ? JSON.parse(readFileSync(library, 'utf8'))
   : Object.fromEntries(readdirSync(new URL('../images/', import.meta.url)).sort().map((file, index) => [file, { id: index + 1, url: PUBLIC + file }]));

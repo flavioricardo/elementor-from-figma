@@ -13,7 +13,7 @@ const size = async (file) => {
   const png = await readFile(file);
   return { width: png.readUInt32BE(16), height: png.readUInt32BE(20) };
 };
-const open = async (...args) => (await import('../skills/figma-elementor-fidelity/scripts/cdp.mjs')).openPage(...args);
+const open = async (...args) => (await import('../skills/elementor-from-figma/scripts/cdp.mjs')).openPage(...args);
 
 test('360 is really 360', async () => {
   const page = await open(`${site.url}/page.html`, { width: 360 });

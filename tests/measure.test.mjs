@@ -4,7 +4,7 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { run, scripts, serve } from './helpers.mjs';
-import { openPage } from '../skills/figma-elementor-fidelity/scripts/cdp.mjs';
+import { openPage } from '../skills/elementor-from-figma/scripts/cdp.mjs';
 
 let site, dir, page;
 before(async () => {
