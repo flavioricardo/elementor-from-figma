@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overflow</title>
+<style>
+body { margin: 0 } .wide { width: 500px; height: 100px; background: #fee }
+@keyframes enter { from { opacity: 0 } to { opacity: 1 } }
+@keyframes spin { to { rotate: 1turn } }
+#enter { animation: enter 600ms both } #spin { width: 10px; height: 10px; animation: spin 1s infinite }
+</style>
+</head>
+<body><div class="wide">Wide</div><div id="enter">Enter</div><div id="spin"></div></body>
+</html>

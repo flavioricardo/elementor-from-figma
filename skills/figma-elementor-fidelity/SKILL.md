@@ -1,21 +1,37 @@
 ---
 name: figma-elementor-fidelity
 description: >-
-  Use when building, redesigning, laying out, or fixing a WordPress/Elementor
-  site — especially with Figma designs, MCP servers, theme builder, global
-  styles, or a design-to-Elementor handoff. Also use for fidelity/QA passes,
-  "user still sees the old version" cache mysteries, and CSS override debugging
-  on an existing Elementor build. Trigger even when the user does not say "MCP"
-  or "skill": "build my WordPress site", "turn my Figma into Elementor", "help
-  me lay out these pages in Elementor", "connect Claude to my WP site". Do NOT
-  use for plain content writing with no layout/building component, or for
-  non-WordPress site builders.
+  Use when building or fixing WordPress/Elementor pages from a Figma design, or
+  when checking how closely a page matches its design. Extracts exact values from
+  Figma, builds in Elementor, measures the result at the frame widths and records
+  every deviation. Also use for any WordPress/Elementor build or redesign: MCP
+  setup, theme builder, global styles, CSS overrides that do not apply, "user
+  still sees the old version" cache problems, accessibility passes and
+  pre-launch migration checks. Trigger even when the user does not say "skill":
+  "turn my Figma into Elementor", "build my WordPress site", "why doesn't this
+  match the design", "help me lay out these pages in Elementor", "connect Claude
+  to my WP site". Do NOT use for plain content writing with no layout or building
+  component, or for non-WordPress site builders.
 license: MIT
 metadata:
   version: "0.1.0"
 ---
 
-# WordPress + Elementor + Figma Interactive Build Workflow
+# Figma to Elementor, measured
+
+## The fidelity loop
+
+Every section goes through this loop, at each reference width:
+
+1. **Extract** the exact values of each Figma node (box, type, color) into a spec.
+2. **Build** the section in Elementor.
+3. **Measure** with `scripts/measure.mjs <url> <spec.json>`, and capture with
+   `scripts/shoot.mjs`.
+4. **Fix** what is off and measure again.
+5. **Record** what stays off in the spec's `accept`, with the reason.
+
+Boxes and spacing may differ by up to 2px; type and color must be equal. For the
+user's review, `scripts/compare-frame.py` puts frame and page side by side.
 
 ## What this skill is for
 
@@ -71,13 +87,13 @@ site. The governing principle: **surface every decision, confirm, then act.**
    project is where the subtle bugs come back.
 8. **Build in slices.** Section-by-section, page-by-page. After each slice, the
    user reviews in the live Elementor editor before the next.
-9. **Pixel-perfect is the target, not "close enough."** Every slice is built to
-   match the Figma frame exactly at the design's reference widths (desktop and
-   mobile): spacing, sizes, typography scale, radii, colors via tokens, and
-   alignment are taken from the extracted node values — never eyeballed.
-   Any intentional deviation (technical constraint, missing asset, client
-   request) is written in the build log with its reason; undocumented
-   deviation is a defect.
+9. **Measured, not "close enough."** Every slice is built from the extracted node
+   values at the design's reference widths (desktop and mobile), never eyeballed,
+   and checked with `scripts/measure.mjs`: up to 2px on boxes and spacing, equal
+   type and color. Any deviation that stays (technical constraint, missing asset,
+   client request) is recorded with its reason; an unrecorded deviation is a
+   defect. Never tell the user a page is identical to the design: report the
+   measurements.
 10. **Claude reviews its own work visually, in the browser, and fixes it.**
    The human is the last reviewer, not the first. After writing a slice,
    Claude opens the rendered page in a browser tool (e.g. Claude in Chrome or
@@ -101,7 +117,7 @@ site. The governing principle: **surface every decision, confirm, then act.**
    found (e.g. stroke-drawn icons must be recolored via `stroke`, never
    `fill`), immediately audit every sibling element/page/state for the same
    pattern — same-session. Recurring bugs you already solved are the most
-   expensive kind; the traps table in `references/phase-playbooks.md` (Phase 3)
+   expensive kind; the list in `references/css-traps.md`
    exists to be checked BEFORE styling work, not after the bug.
 
 ## Environment note (read before Phase 0)
@@ -160,12 +176,15 @@ detect where they are, but still confirm the environment before any write.
 
 Per-phase questions, execution steps, and artifact templates:
 `references/phase-playbooks.md` — read it when entering a phase.
-Tooling specifics (current MCP stack, config samples, troubleshooting):
+Elementor CSS and cache traps:
+`references/css-traps.md` — read it before styling, and when CSS does not apply.
+Tooling specifics (requirements, current MCP stack, troubleshooting):
 `references/tooling-setup.md` — read it during Phase 0 or on any connection issue.
 
 ## Bundled scripts (`scripts/`, relative to this skill)
 
 PHP files run with `wp eval-file <file> <args>` (via `localwp-wp.sh` on Local).
+`.mjs` files run with `node` (22+) and need Chrome.
 
 | Script | Does |
 |---|---|
@@ -176,11 +195,15 @@ PHP files run with `wp eval-file <file> <args>` (via `localwp-wp.sh` on Local).
 | `elementor-css-append.php <id> <marker> <css-file>` | Marker-guarded append to page custom_css (exact-marker match), lists legacy markers/@media, backs up, flushes |
 | `elementor-flush.php` | Elementor CSS + element cache + object cache + every page-cache plugin found (Breeze, WP-Optimize, Rocket, LiteSpeed, W3TC, Super Cache, SiteGround, Fastest, Autoptimize) |
 | `warm.sh <url>…` | 2 hits per clean URL, prints cache headers/footer; refuses query strings |
-| `shoot.sh <dir> <url> [WxH…]` | Headless Chrome screenshots at the reference widths |
+| `shoot.mjs <dir> <url> [W[xH]…]` | Full-page Chrome screenshots at the exact reference widths (default 1440 and 360); fails if the page is laid out at another width |
+| `measure.mjs <url> <spec.json> [--md]` | Compares boxes, type and color of each listed element with its Figma values; prints every deviation and exits 1 unless it is accepted with a reason |
+| `measure-frame.js` | The check behind `measure.mjs`, with the spec format; also runs pasted in DevTools |
+| `compare-frame.py frame.png page.png out.png` | Figma frame, page and 50% overlay side by side, for human review; gives no verdict |
+| `cdp.mjs` | Shared module behind the Node scripts: opens a page in Chrome at an exact width |
 | `pixel-diff.py a.png b.png [diff.png]` | "identical" or changed bbox + pixel count — the zero-visual-impact proof |
 | `spacing-sweep.js` | Run in the page: y/height/gap/padding per top-level section (header, page, footer) + horizontal overflow |
 | `a11y-audit.js` | Run in the page: lang, landmarks, headings, alt, labels, unnamed/mouse-only interactive, icon targets <24px, contrast |
-| `migration-audit.php <old-host>` | Old host left in Elementor meta/content/options, mu-plugins to copy, admins and app-password users |
+| `migration-audit.php <old-host>` | Old host left in Elementor meta/content/options, mu-plugins to copy, admins and app-password users, search engines blocked |
 
 Backups land in `EFW_BACKUP_DIR` (required off-Local) or `<site>/app/efw-backups` (outside the
 web root on Local). A one-off edit is a short eval-file that `require`s
@@ -228,8 +251,9 @@ reports.
   capability is missing, tell the user which ability/tool to enable — never
   work around a guardrail.
 - Administrator accounts are off-limits to user-management tools.
-- Figma REST/MCP export needs a paid Figma tier — flag early on free plans. If
-  the file lives in the *client's* workspace, the client's plan is what counts.
+- Figma limits MCP reads by plan and seat, and free plans get very few per month.
+  If the file lives in the *client's* workspace, the client's plan is what counts.
+  Check before planning, and save the first full read.
 - Back up before big changes (brand kit apply, bulk settings, template
   overwrite): confirm a restore point exists.
 

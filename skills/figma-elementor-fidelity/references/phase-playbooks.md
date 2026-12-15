@@ -50,9 +50,13 @@ never deleted (that history is the point); do-not-touch list
 
 ## Phase 3 — Section-by-section build (from Figma)
 
-Slice loop: extract exact node specs (`get_design_context` + `get_metadata`
-coordinates) → build/patch → cache cycle → self-review in browser at both
-reference widths → fix → hand to user.
+Slice loop: extract exact node values (`get_design_context` + `get_metadata`
+coordinates) into a measurement spec, one per reference width → build/patch →
+cache cycle → `scripts/measure.mjs` and `scripts/shoot.mjs` at both widths → fix
+→ record what stays off → hand to user. The spec format is at the top of
+`scripts/measure-frame.js`. Give each measured widget its own CSS class and use
+it as the selector: Elementor can change element ids when a template is
+imported.
 
 **Mobile is a redesign, not a reflow.** Figma mobile frames routinely change
 structure (grid columns, card anatomy, overlays instead of swaps, per-page
@@ -62,24 +66,10 @@ desktop layout "shrunk". Scope every fix `@media(max-width:<bp>)` /
 a structural data edit (adding/removing widgets) renders on BOTH breakpoints;
 hide per-breakpoint when only one design wants it.
 
-### Elementor CSS override traps (each cost a real debugging cycle)
+### Elementor traps
 
-| Trap | Reality / fix |
-|---|---|
-| Boxed container padding | Lives on `.e-con-inner`, and padding on the outer `.elementor-element-*` **adds to it** (16 outer + 36 inner = 52). Detect with `:scope > .e-con-inner`; target the inner. Also: `.e-con-inner` keeps desktop padding on mobile — zero it explicitly. |
-| Widget top-margin | Often sits on `.elementor-widget-container`, not on `.elementor-element` — selector must match the node that carries the margin. |
-| Flex gap vs collapsed children | `gap` is consumed by height-0 children (collapsed accordion desc still occupies a gap slot). Collapsed-but-present ≠ `display:none`. |
-| gap + child margin | They **sum**; pick one mechanism. |
-| `<br>`-lists | A single `<p>` with `<br>` ignores flex-gap — set pitch via `line-height = line + gap`. |
-| Comma selector lists | `A,B,C .desc{...}` applies `.desc` only to `C` — expand the suffix per item (generate via loop). Symptom: effect works only on the last element. |
-| Stroke-drawn icons | Arrow/check icons are open paths with `stroke:var(--stroke-0,...)` and `fill="none"`. Recoloring = `path{stroke:...}`. Setting `fill` does nothing — and forcing `svg{fill:<color>}` FILLS the open path into a solid blob. This one recurred 4× in one project: audit every button/icon state (default AND `:hover`) the first time. |
-| One icon, many sizes | Same SVG at 36px (desktop) and 16px (mobile) scales stroke-width down (~0.9px = "washed out"). `vector-effect="non-scaling-stroke"` keeps 2px at every size. |
-| `transform` for centering | Collides with Elementor's own `transform: scaleY()` open/close animations — the widget freezes. Center with `left/right`/`margin` on animated elements. |
-| `width:max-content` + hover bold | Recomputes on hover → container resizes. Fix width to the measured bold width. |
-| Dropdown item borders | Elementor nav items ship a default `border-left: 8px solid currentColor` — reset all four borders when restyling. |
-| Legacy custom_css | Old blocks (with their own markers and `@media`) may fight yours; your marker-guard may collide and skip. Grep first; append last with `!important`. |
-| Global typography lives in `__globals__` | Checking `settings.typography_typography` gives a false negative — the global link is in `settings.__globals__`, and the generated CSS targets the element **class** (tag-agnostic). Consequence: swapping a heading's `header_size` (h3→h2) with a linked global does NOT restyle. Prove with a test element in the same context + pixel-diff; don't hardcode values to "pin" typography that's already pinned by class. |
-| JS-set background images bypass responsive images | A photo set via `style.backgroundImage` (or container bg) gets no `srcset` — the ORIGINAL ships to every device. WordPress already generated sized variants: reference the right one explicitly (retina = 2× the largest rendered CSS size). Six full-size portraits = hundreds of KB wasted silently. |
+Read [css-traps.md](css-traps.md) before styling the first section: 14 CSS traps
+and the stale cache one, each with symptom, cause and fix.
 
 **Custom interactive components (scripts you write — accordions, overlays,
 card grids): ship accessibility in v1.** `tabindex="0"` + `role="button"` +
@@ -108,7 +98,7 @@ system from the Figma master canvas coordinates (frame margins, first-section
 landing Y, inter-section gaps), then run `scripts/spacing-sweep.js` in the
 page at each reference width: per top-level section (header, page, footer)
 `y/h/gapAbove/padding/inner padding`, plus horizontal overflow. Numbers, not
-eyeballs. Headless screenshots of every page at both widths (`shoot.sh`),
+eyeballs. Headless screenshots of every page at both widths (`shoot.mjs`),
 stitched into contact sheets, for the visual pass.
 
 **Regression rule:** after ANY fix batch, re-verify the OTHER breakpoint and at
@@ -130,7 +120,7 @@ pixel-diff proof. Enlarge icon hit areas visually-neutrally with
 **Performance pass (what's measurable locally):** per-page transfer with
 `Accept-Encoding: gzip` (parse HTML for assets + add JS/CSS-injected bg
 images the parser can't see). Typical findings: JS-set bg images serving
-originals (see Phase 3 trap — swap to WP variants), icon-font stacks loaded
+originals ([background photos trap](css-traps.md#background-image-size) — swap to WP variants), icon-font stacks loaded
 for one glyph, builder-plugin JS on pages that don't use it, unoptimized
 decorative SVGs. Apply what's content-level in the clone; plugin/config
 changes (dequeues, experiments, CDN) go on the migration card as production

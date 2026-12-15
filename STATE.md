@@ -8,7 +8,7 @@
 
 ## Status
 
-- **Fase:** 0.1.0 em construção. Skill importada; faltam captura mobile correta, medição contra o Figma, demo e README.
+- **Fase:** 0.1.0 em construção. Skill, captura e medição prontas; faltam demo e README.
 - **No ar:** nada ainda.
 
 ## Decisões
@@ -19,5 +19,8 @@
 - A versão se repete em `plugin.json`, `marketplace.json`, `SKILL.md` e `CHANGELOG.md`; o teste barra divergência.
 
 ## Pendências
+
+- [ ] **Liberar o GitHub Actions**: o CI não inicia por pagamento ou limite de gasto da conta → https://github.com/settings/billing | trava: merge dos PRs | [humano]
+- [ ] **Testar o aviso de buscadores de `migration-audit.php`** num site real, com a opção ligada e desligada | trava: site da demo no Local
 
 <!-- Formato: - [ ] **Ação exata** → link direto | trava: … | [humano] se só o Flávio fecha -->

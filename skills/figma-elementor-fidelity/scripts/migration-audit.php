@@ -2,7 +2,8 @@
 // wp eval-file migration-audit.php <old-host>   e.g. mysite.local
 // Finds what a naive search-replace misses before migrating a clone:
 // the old host inside Elementor data/settings (html widgets, custom_css url()),
-// mu-plugins that must travel separately, and admin/app-password users to demote.
+// mu-plugins that must travel separately, admin/app-password users to demote,
+// and the "discourage search engines" setting left on from staging.
 $host = $args[0] ?? WP_CLI::error( 'usage: migration-audit.php <old-host>' );
 global $wpdb;
 
@@ -19,6 +20,10 @@ foreach ( $rows as $r ) {
 }
 WP_CLI::log( "== in post_content: " . ( $posts ? implode( ',', $posts ) : 'none' ) );
 WP_CLI::log( "== in options (siteurl/home expected): " . ( $opts ? implode( ',', $opts ) : 'none' ) );
+
+WP_CLI::log( '0' === (string) get_option( 'blog_public' )
+	? '== search engines: DISCOURAGED (Settings > Reading)'
+	: '== search engines: allowed' );
 
 WP_CLI::log( '== mu-plugins (not in the theme — copy by hand):' );
 foreach ( glob( WPMU_PLUGIN_DIR . '/*.php' ) ?: [] as $f ) {

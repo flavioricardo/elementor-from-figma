@@ -1,0 +1,123 @@
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { run, scripts, serve } from './helpers.mjs';
+import { openPage } from '../skills/figma-elementor-fidelity/scripts/cdp.mjs';
+
+let site, dir, page;
+before(async () => {
+  site = await serve();
+  dir = await mkdtemp(join(tmpdir(), 'measure-'));
+  page = await openPage(`${site.url}/measure.html`, { width: 1440 });
+  await page.evaluate(await readFile(join(scripts, 'measure-frame.js'), 'utf8'));
+});
+after(async () => {
+  await page?.close();
+  await site.close();
+  await rm(dir, { recursive: true, force: true });
+});
+
+const spec = (...elements) => ({ frame: 'Test / Desktop', width: 1440, tolerance: 2, elements });
+const measure = (value) => page.evaluate(`measureFrame(${JSON.stringify(value)})`);
+const row = (report, prop) => report.rows.find((candidate) => candidate.prop === prop);
+
+test('box is compared in document coordinates, within the tolerance', async () => {
+  await page.evaluate('scrollTo(0, 500)');
+  const report = await measure(spec({ name: 'Box', selector: '.box', box: { x: 98, y: 1200, w: 297, h: 80 } }));
+  await page.evaluate('scrollTo(0, 0)');
+  assert.deepEqual(row(report, 'box.x'), { name: 'Box', prop: 'box.x', expected: 98, actual: 100, delta: 2, status: 'ok' });
+  assert.equal(row(report, 'box.y').status, 'ok');
+  assert.deepEqual(row(report, 'box.w'), { name: 'Box', prop: 'box.w', expected: 297, actual: 300, delta: 3, status: 'off' });
+  assert.deepEqual(report.summary, { ok: 3, off: 1, accepted: 0, missing: 0, ambiguous: 0 });
+});
+
+test('matching type is ok', async () => {
+  const report = await measure(spec({ name: 'Title', selector: '.title', color: '#101828',
+    type: { family: 'Fixture Sans', size: 56, weight: 600, lineHeight: 64, letterSpacing: -0.56 } }));
+  assert.equal(report.summary.off, 0, JSON.stringify(report.rows));
+  assert.equal(report.summary.ok, 7);
+  assert.equal(row(report, 'type.webfont').actual, 'loaded');
+});
+
+test('type has no tolerance', async () => {
+  const report = await measure(spec({ name: 'Title', selector: '.title', type: { size: 55, weight: 500 } }));
+  assert.deepEqual([row(report, 'type.size').status, row(report, 'type.size').delta], ['off', 1]);
+  assert.equal(row(report, 'type.weight').status, 'off');
+});
+
+test('colors compare by value, including alpha', async () => {
+  const report = await measure(spec(
+    { name: 'Same', selector: '.box', background: '#10182880' },
+    { name: 'Opaque', selector: '.box', background: '#101828' }));
+  assert.deepEqual(report.rows.map(({ name, status }) => [name, status]), [['Same', 'ok'], ['Opaque', 'off']]);
+});
+
+test('accepted keeps the delta and the reason', async () => {
+  const report = await measure(spec({ name: 'Box', selector: '.box', box: { h: 70 }, accept: { 'box.h': 'longer copy' } }));
+  assert.deepEqual(report.rows, [{ name: 'Box', prop: 'box.h', expected: 70, actual: 80, delta: 10, status: 'accepted', reason: 'longer copy' }]);
+});
+
+test('missing, hidden and ambiguous selectors are never measured', async () => {
+  const report = await measure(spec(
+    { name: 'None', selector: '.nope', box: { x: 0 } },
+    { name: 'Hidden', selector: '.hidden', box: { x: 0 } },
+    { name: 'Two', selector: '.twice', box: { x: 0 } }));
+  assert.deepEqual(report.rows.map(({ name, status, actual }) => [name, status, actual]), [
+    ['None', 'missing', '0 visible'], ['Hidden', 'missing', '0 visible'], ['Two', 'ambiguous', '2 visible']]);
+});
+
+test('a hidden breakpoint copy does not make a selector ambiguous', async () => {
+  const report = await measure(spec({ name: 'Copy', selector: '.responsive', box: { x: 0 } }));
+  assert.equal(report.rows[0].status, 'ok');
+});
+
+test('webfont that the page never loaded is off', async () => {
+  const type = { family: 'Not Served', lineHeight: 20 };
+  const report = await measure(spec({ name: 'Text', selector: '.missing-font', type }));
+  assert.equal(row(report, 'type.family').status, 'ok');
+  assert.deepEqual([row(report, 'type.webfont').status, row(report, 'type.webfont').actual], ['off', 'not loaded']);
+  assert.deepEqual([row(report, 'type.lineHeight').status, row(report, 'type.lineHeight').actual], ['off', 'normal']);
+  const system = await measure(spec({ name: 'Text', selector: '.missing-font', type: { family: 'Not Served', webfont: false } }));
+  assert.equal(row(system, 'type.webfont'), undefined);
+});
+
+test('a weight the page never loaded is off, even if the family is', async () => {
+  const type = { family: 'One Weight' };
+  const report = await measure(spec(
+    { name: 'Fake', selector: '.fake-bold', type }, { name: 'Regular', selector: '.real-regular', type }));
+  const webfont = report.rows.filter(({ prop }) => prop === 'type.webfont');
+  assert.deepEqual(webfont.map(({ name, status }) => [name, status]), [['Fake', 'off'], ['Regular', 'ok']]);
+});
+
+test('specs that would check nothing are rejected', async () => {
+  const box = { name: 'Box', selector: '.box' };
+  await assert.rejects(measure({ ...spec(box), width: 360 }), /spec is for 360, page is 1440/);
+  await assert.rejects(measure(spec()), /no elements/);
+  await assert.rejects(measure(spec(box)), /Box: nothing to measure/);
+  await assert.rejects(measure(spec({ ...box, box: { width: 300 } })), /Box: unknown property box\.width/);
+  await assert.rejects(measure(spec({ ...box, box: { w: 300 }, accept: { 'box.w': '' } })), /Box: accept box\.w needs a reason/);
+  await assert.rejects(measure(spec({ ...box, box: { w: 300 }, accept: { 'box.h': 'x' } })), /Box: accept box\.h is not measured/);
+  await assert.rejects(measure(spec({ ...box, background: '#12' })), /Box: invalid color #12/);
+});
+
+test('CLI exits 1 on deviations and 0 when clean', async () => {
+  const file = join(dir, 'spec.json');
+  await writeFile(file, JSON.stringify(spec({ name: 'Box', selector: '.box', box: { w: 200 } })));
+  const off = await run('measure.mjs', `${site.url}/measure.html`, file);
+  assert.equal(off.code, 1);
+  assert.equal(JSON.parse(off.stdout).summary.off, 1);
+  await writeFile(file, JSON.stringify(spec({ name: 'Box', selector: '.box', box: { w: 300 } })));
+  assert.equal((await run('measure.mjs', `${site.url}/measure.html`, file)).code, 0);
+});
+
+test('CLI --md prints a table', async () => {
+  const file = join(dir, 'md.json');
+  await writeFile(file, JSON.stringify(spec({ name: 'Box | main', selector: '.box', box: { w: 300, h: 70 }, accept: { 'box.h': 'longer copy' } })));
+  const { code, stdout, stderr } = await run('measure.mjs', `${site.url}/measure.html`, file, '--md');
+  assert.equal(code, 0, stderr);
+  assert.ok(stdout.includes('| Element | Property | Figma | Page | Delta | Status |\n| --- | --- | --- | --- | --- | --- |\n'), stdout);
+  assert.ok(stdout.includes('| Box \\| main | box.w | 300 | 300 | 0 | ok |'), stdout);
+  assert.ok(stdout.includes('| Box \\| main | box.h | 70 | 80 | 10 | accepted: longer copy |'), stdout);
+});

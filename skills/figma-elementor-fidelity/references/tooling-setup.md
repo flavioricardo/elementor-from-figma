@@ -4,6 +4,23 @@ Validated on a real build (WordPress 7 + Elementor 4.1 + LocalWP + Figma MCP, 20
 scripts re-validated on Windows/LocalWP 2026-12. Read during Phase 0 and on any
 connection/write/cache issue. Script paths are relative to the skill folder.
 
+## Requirements
+
+| Tool | Used for |
+|---|---|
+| WP-CLI (bundled with LocalWP) and `jq` | reading and writing Elementor data |
+| Node 22+ and Chrome | `measure.mjs`, `shoot.mjs` |
+| Python 3 with Pillow | `compare-frame.py`, `pixel-diff.py` |
+| Figma read access (MCP, or the values and PNG exports from the user) | the spec to measure against |
+
+**Figma MCP limit:** files on a Starter plan, or a View or Collab seat on any
+plan, allow 20 read calls per month (checked 2026-12; confirm the current limit).
+Save the first full read in the project and work from that file.
+
+**CSS without Elementor Pro:** page `custom_css` is a Pro feature, so
+`elementor-css-append.php` has no effect on a free site. Put the rules in a
+`<style>` tag inside an HTML widget; it also travels with the page export.
+
 ## MCP options (check in this order, search for current state first)
 
 1. **Elementor MCP (official, 2026-09+)** — Elementor + Pro ≥ 4.3, WordPress ≥ 6.8.
@@ -76,21 +93,22 @@ scripts/warm.sh <clean-url>...               # step 4
    the site has; a missing name means a cache layer the script doesn't know
 4. WARM with CLEAN URLs, 2 hits each
 
-**Trap:** warming with a query string (`?warm=1`, `?nocache`) does NOT populate
-page caches — most page caches bypass any URL with a query string. The warm
-that counts is a clean-URL hit after purge. Verify with a cache-status response
-header on the second hit.
-
-**Symptom of a missed layer:** user screenshot shows the pre-fix page; your
-measurements of the live DOM are correct. Before re-diagnosing layout, confirm
-which HTML the user is actually being served.
+Warming with a query string fills nothing, and a user who still sees the old page
+means a missed layer: see [the stale cache trap](css-traps.md#stale-cache).
 
 ## Visual verification kit
 
 - **Renderer of record: headless Chrome.** Browser panes/emulators can be stuck
-  at a wrong width or zoom. `scripts/shoot.sh <dir> <url> 1440x3000 360x3000`
-  (finds Chrome on Windows/macOS/Linux; captures the window, so size the
-  height to the page). Compare against the Figma frame export per section.
+  at a wrong width or zoom, and so can `chrome --window-size=360`: Chrome has a
+  minimum window width (500px on Windows), so the "mobile" image is a cropped
+  500px layout. `node scripts/shoot.mjs <dir> <url>` sets the width through the
+  DevTools Protocol, captures the full page at 1440 and 360, and fails if the
+  page is laid out at any other width.
+- **Two different proofs.** Against Figma, use numbers: `scripts/measure.mjs`
+  checks each element with its node values (2px on boxes; type and color equal).
+  Figma and browsers draw text differently, so an image diff against the frame
+  never reaches zero; `scripts/compare-frame.py` only helps a person look. Between
+  two captures of the same page, zero is possible: use `scripts/pixel-diff.py`.
 - **Numbers from the DOM, pixels from screenshots.** Measure boxes with
   `getBoundingClientRect`/`getComputedStyle` in a driven browser — EXCEPT:
   - `getComputedStyle(container).backgroundImage` may report `none` while the
@@ -107,7 +125,7 @@ which HTML the user is actually being served.
   - To measure text width, use a rendered element (`getBoundingClientRect`),
     NOT `canvas.measureText` — it ignores `letter-spacing`.
 - **Prove "zero visual impact" with a pixel-diff**, not by eyeballing: capture
-  before/after screenshots (`shoot.sh`) and run
+  before/after screenshots (`shoot.mjs`) and run
   `scripts/pixel-diff.py before.png after.png diff.png` — "identical" (exit 0)
   = 0 changed pixels; otherwise it prints the changed bbox and marks it red.
   This is the acceptance test for a11y/refactor batches that must not alter

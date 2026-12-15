@@ -1,0 +1,38 @@
+#!/usr/bin/env node
+// Measures a page against a Figma spec (format: see measure-frame.js).
+// Usage: node measure.mjs <url> <spec.json> [--md]
+// Prints JSON, or a markdown table with --md. Exits 1 if anything is off,
+// missing or ambiguous; deviations listed in `accept` do not fail the run.
+import { readFile } from 'node:fs/promises';
+import { openPage } from './cdp.mjs';
+
+const args = process.argv.slice(2);
+const [url, specFile] = args.filter((arg) => arg !== '--md');
+if (!url || !specFile) {
+  console.error('usage: node measure.mjs <url> <spec.json> [--md]');
+  process.exit(1);
+}
+
+function markdown({ frame, width, rows, summary }) {
+  const cell = (value) => String(value ?? '').replaceAll('|', '\\|');
+  const lines = rows.map((row) => `| ${[row.name, row.prop, row.expected, row.actual, row.delta,
+    row.reason ? `accepted: ${row.reason}` : row.status].map(cell).join(' | ')} |`);
+  return [`**${frame}** at ${width}px: ${Object.entries(summary).map(([status, count]) => `${count} ${status}`).join(', ')}`, '',
+    '| Element | Property | Figma | Page | Delta | Status |', '| --- | --- | --- | --- | --- | --- |', ...lines].join('\n');
+}
+
+let page;
+try {
+  const spec = JSON.parse(await readFile(specFile, 'utf8'));
+  page = await openPage(url, { width: spec.width });
+  await page.evaluate(await readFile(new URL('./measure-frame.js', import.meta.url), 'utf8'));
+  const report = await page.evaluate(`measureFrame(${JSON.stringify(spec)})`);
+  console.log(args.includes('--md') ? markdown(report) : JSON.stringify(report, null, 2));
+  const { off, missing, ambiguous } = report.summary;
+  if (off + missing + ambiguous) process.exitCode = 1;
+} catch (error) {
+  console.error(`❌ ${error.message}`);
+  process.exitCode = 1;
+} finally {
+  await page?.close();
+}
