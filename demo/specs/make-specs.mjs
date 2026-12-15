@@ -16,6 +16,7 @@ const LAYERS = [
   ['Header / Navigation / Questions', '.fd-nav a:nth-of-type(2)', ALL],
   ['Header / Navigation / Visit', '.fd-nav a:nth-of-type(3)', ALL],
   ['Header / Menu button', '.fd-menu-button', ALL],
+  ['Header / Menu button / Menu', '.fd-menu-button svg', ALL],
   ['Hero', '.fd-hero', ALL],
   ['Hero / Hero text / Title', '.fd-hero-title h1', ALL],
   ['Hero / Hero text / Lead', '.fd-hero-lead p', ALL],
@@ -64,7 +65,7 @@ const LAYERS = [
 export function makeSpec(frame) {
   const nodes = new Map(frame.nodes.map((node) => [node.path, node]));
   const elements = LAYERS.filter(([path]) => nodes.has(path)).map(([path, selector, sides]) => {
-    const { id, box, type, color, background } = nodes.get(path);
+    const { id, box, type, color, background, stroke, fill } = nodes.get(path);
     return {
       name: path,
       node: id,
@@ -73,6 +74,7 @@ export function makeSpec(frame) {
       ...(type && { type }),
       ...(color && { color }),
       ...(background && { background }),
+      ...(stroke && { stroke, fill }),
     };
   });
   return { frame: frame.name, width: frame.width, tolerance: 2, elements };

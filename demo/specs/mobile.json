@@ -24,7 +24,9 @@
         "y": 22,
         "w": 28,
         "h": 28
-      }
+      },
+      "stroke": "#2B1638",
+      "fill": "none"
     },
     {
       "name": "Header / Logo / Name",
@@ -55,6 +57,19 @@
         "w": 44,
         "h": 44
       }
+    },
+    {
+      "name": "Header / Menu button / Menu",
+      "node": "3:133",
+      "selector": ".fd-menu-button svg",
+      "box": {
+        "x": 316,
+        "y": 24,
+        "w": 24,
+        "h": 24
+      },
+      "stroke": "#2B1638",
+      "fill": "none"
     },
     {
       "name": "Hero",
@@ -146,7 +161,9 @@
         "y": 468,
         "w": 20,
         "h": 20
-      }
+      },
+      "stroke": "#8ED4C5",
+      "fill": "none"
     },
     {
       "name": "Hero / Hero wheel",
@@ -533,7 +550,9 @@
         "y": 2029,
         "w": 20,
         "h": 20
-      }
+      },
+      "stroke": "#E4472B",
+      "fill": "none"
     },
     {
       "name": "Questions / Accordion / Question 2",
@@ -573,7 +592,9 @@
         "y": 2187,
         "w": 20,
         "h": 20
-      }
+      },
+      "stroke": "#E4472B",
+      "fill": "none"
     },
     {
       "name": "Questions / Accordion / Question 3",
@@ -613,7 +634,9 @@
         "y": 2268,
         "w": 20,
         "h": 20
-      }
+      },
+      "stroke": "#E4472B",
+      "fill": "none"
     },
     {
       "name": "Questions / Accordion / Question 4",
@@ -653,7 +676,9 @@
         "y": 2349,
         "w": 20,
         "h": 20
-      }
+      },
+      "stroke": "#E4472B",
+      "fill": "none"
     },
     {
       "name": "Questions / Accordion / Question 1 / Answer",
@@ -764,7 +789,9 @@
         "y": 2718,
         "w": 20,
         "h": 20
-      }
+      },
+      "stroke": "#2B1638",
+      "fill": "none"
     },
     {
       "name": "Footer",
@@ -786,7 +813,9 @@
         "y": 2874,
         "w": 28,
         "h": 28
-      }
+      },
+      "stroke": "#2B1638",
+      "fill": "none"
     },
     {
       "name": "Footer / Logo / Name",

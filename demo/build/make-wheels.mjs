@@ -24,5 +24,5 @@ export function wheel(spokes, crosses, size) {
 }
 
 for (const [name, spokes, crosses] of [['radial', 20, 0], ['two-cross', 28, 2], ['three-cross', 32, 3]]) {
-  writeFileSync(new URL(`wheel-${name}.svg`, import.meta.url), `${wheel(spokes, crosses, 480)}\n`);
+  writeFileSync(new URL(`../images/wheel-${name}.svg`, import.meta.url), `${wheel(spokes, crosses, 480)}\n`);
 }

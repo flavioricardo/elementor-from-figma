@@ -1,0 +1,34 @@
+[
+  {
+    "width": 1440,
+    "horizontalOverflow": 0,
+    "accessibility": {
+      "counts": {},
+      "issues": []
+    }
+  },
+  {
+    "width": 1024,
+    "horizontalOverflow": 0,
+    "accessibility": {
+      "counts": {},
+      "issues": []
+    }
+  },
+  {
+    "width": 768,
+    "horizontalOverflow": 0,
+    "accessibility": {
+      "counts": {},
+      "issues": []
+    }
+  },
+  {
+    "width": 360,
+    "horizontalOverflow": 0,
+    "accessibility": {
+      "counts": {},
+      "issues": []
+    }
+  }
+]

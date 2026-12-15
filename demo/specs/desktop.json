@@ -24,7 +24,9 @@
         "y": 34,
         "w": 28,
         "h": 28
-      }
+      },
+      "stroke": "#2B1638",
+      "fill": "none"
     },
     {
       "name": "Header / Logo / Name",
@@ -192,7 +194,9 @@
         "y": 668,
         "w": 20,
         "h": 20
-      }
+      },
+      "stroke": "#8ED4C5",
+      "fill": "none"
     },
     {
       "name": "Hero / Hero wheel",
@@ -579,7 +583,9 @@
         "y": 1814,
         "w": 20,
         "h": 20
-      }
+      },
+      "stroke": "#E4472B",
+      "fill": "none"
     },
     {
       "name": "Questions / Accordion / Question 2",
@@ -619,7 +625,9 @@
         "y": 1964,
         "w": 20,
         "h": 20
-      }
+      },
+      "stroke": "#E4472B",
+      "fill": "none"
     },
     {
       "name": "Questions / Accordion / Question 3",
@@ -659,7 +667,9 @@
         "y": 2046,
         "w": 20,
         "h": 20
-      }
+      },
+      "stroke": "#E4472B",
+      "fill": "none"
     },
     {
       "name": "Questions / Accordion / Question 4",
@@ -699,7 +709,9 @@
         "y": 2128,
         "w": 20,
         "h": 20
-      }
+      },
+      "stroke": "#E4472B",
+      "fill": "none"
     },
     {
       "name": "Questions / Accordion / Question 1 / Answer",
@@ -810,7 +822,9 @@
         "y": 2576,
         "w": 20,
         "h": 20
-      }
+      },
+      "stroke": "#2B1638",
+      "fill": "none"
     },
     {
       "name": "Footer",
@@ -832,7 +846,9 @@
         "y": 2878,
         "w": 28,
         "h": 28
-      }
+      },
+      "stroke": "#2B1638",
+      "fill": "none"
     },
     {
       "name": "Footer / Logo / Name",

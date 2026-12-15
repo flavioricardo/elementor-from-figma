@@ -24,6 +24,14 @@ for (const [name, width] of [['desktop', 1440], ['mobile', 360]]) {
     assert.deepEqual(texts.filter((node) => !measured.has(node.id)).map((node) => node.path), []);
   });
 
+  test(`${name} spec measures the color of every icon`, async () => {
+    const spec = await json(`specs/${name}.json`);
+    const measured = new Set(spec.elements.filter((element) => element.stroke).map((element) => element.node));
+    const icons = frame.nodes.filter((node) => node.stroke);
+    assert.equal(icons.length, width === 360 ? 9 : 8);
+    assert.deepEqual(icons.filter((node) => !measured.has(node.id)).map((node) => node.path), []);
+  });
+
   test(`${name} spec has unique names and selectors that measureFrame accepts`, async () => {
     const spec = await json(`specs/${name}.json`);
     for (const key of ['name', 'selector', 'node']) {
