@@ -112,7 +112,7 @@ async function settle() {
   const backgrounds = new Set([...document.querySelectorAll('*')]
     .filter((element) => element.getClientRects().length)
     .flatMap((element) => [null, '::before', '::after'].map((pseudo) => getComputedStyle(element, pseudo).backgroundImage))
-    .flatMap((value) => [...value.matchAll(/url\("((?:[^"\\]|\\.)*)"\)/g)].map((match) => match[1].replace(/\\(.)/g, '$1'))));
+    .flatMap((value) => [...value.matchAll(/url\("((?:[^"\\]|\\.)+)"\)/g)].map((match) => match[1].replace(/\\(.)/g, '$1'))));
   const failed = new Set([...document.images]
     .filter((image) => image.currentSrc && image.complete && !image.naturalWidth && image.getClientRects().length)
     .map((image) => image.currentSrc));
