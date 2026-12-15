@@ -5,7 +5,9 @@
   // Every top-level Elementor document in order: header, page/single, footer.
   const roots = [...document.querySelectorAll('[data-elementor-type]')].filter((r) =>
     !r.parentElement.closest('[data-elementor-type]') && !['popup', 'loop-item'].includes(r.dataset.elementorType));
-  const tops = roots.flatMap((r) => [...r.children].map((el) => [r.dataset.elementorType, el]))
+  // A <main> container only wraps the sections, so list what is inside it.
+  const sections = (el) => (el.tagName === 'MAIN' ? [...el.children] : [el]);
+  const tops = roots.flatMap((r) => [...r.children].flatMap(sections).map((el) => [r.dataset.elementorType, el]))
     .filter(([, el]) => el.getBoundingClientRect().height > 0);
   let prevBottom = null;
   const rows = tops.map(([doc, el]) => {

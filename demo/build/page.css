@@ -1,0 +1,55 @@
+/* What the widgets' own settings cannot do in Elementor free. */
+.fd-header p, .fd-hero p, .fd-builds p, .fd-questions p, .fd-closing p, .fd-footer p { margin: 0 }
+h1, h2 { text-wrap: balance }
+html { scroll-behavior: smooth }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+
+.fd-logo { display: flex; align-items: center; gap: 10px; color: #2B1638; font: 800 36px/40px "Sofia Sans Extra Condensed", sans-serif; text-decoration: none }
+.fd-logo-mark { width: 28px; height: 28px; flex: none }
+.fd-nav { display: flex; gap: 40px; font: 600 17px/24px "Sofia Sans", sans-serif }
+.fd-nav a, .fd-menu a { color: #2B1638; text-decoration: none }
+.fd-nav a:hover, .fd-menu a:hover { color: #2B1638; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px }
+.fd-menu { display: none }
+.fd-logo:focus-visible, .fd-nav a:focus-visible, .fd-menu a:focus-visible, .fd-menu summary:focus-visible, .fd-accordion summary:focus-visible { outline: 3px solid #2B1638; outline-offset: 4px }
+.fd-hero-button a:focus-visible { outline: 3px solid #2B1638; outline-offset: 4px }
+.fd-closing-button a:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 4px }
+
+.fd-hero { overflow: hidden }
+.fd-hero-wheel { position: absolute !important; left: max(50% - 32px, 640px); top: 40px; width: 920px !important; max-width: none !important }
+.fd-hero-wheel img { width: 100%; max-width: none; display: block }
+.fd-hero > .e-con-inner > .fd-hero-text { z-index: 1 }
+
+/* Stroke icons: recolor the stroke, never the fill. Elementor's own hover
+   color fills the svg, with a longer selector: hence !important. */
+.fd-arrow .elementor-button-content-wrapper { align-items: center }
+.fd-arrow .elementor-button-icon { color: var(--fd-arrow); transition: color .2s }
+.fd-arrow .elementor-button-icon svg, .fd-accordion summary svg { display: block; width: 20px; height: 20px; fill: none !important }
+.fd-hero-button { --fd-arrow: #8ED4C5 }
+.fd-hero-button:hover { --fd-arrow: #D19A5B }
+.fd-closing-button { --fd-arrow: #2B1638 }
+.fd-closing-button:hover { --fd-arrow: #E4472B }
+
+.fd-accordion .e-n-accordion-item { padding: 24px 0; border-bottom: 2px solid #2B1638 }
+.fd-accordion .e-n-accordion-item-title { padding: 0; gap: 16px; border: 0; flex-wrap: nowrap }
+.fd-accordion .e-n-accordion-item-title-icon { color: #E4472B; flex: none }
+.fd-accordion .e-n-accordion-item-title-text { margin: 0 }
+
+/* Between the two Figma frames: columns shrink instead of overflowing. */
+.fd-hero-text .elementor-element, .fd-builds .elementor-element, .fd-questions .elementor-element, .fd-closing .elementor-element { max-width: 100%; min-width: 0 }
+.fd-builds-heading > .elementor-element, .fd-cards > .e-con, .fd-questions > .e-con-inner > .elementor-element, .fd-closing > .fd-closing-text { flex-shrink: 1 }
+.fd-closing > .fd-closing-button, .fd-footer-logo { flex-shrink: 0 }
+@media (max-width: 1024px) {
+  .fd-hero-wheel { left: 500px; top: 64px; width: 760px !important }
+}
+
+@media (max-width: 767px) {
+  .fd-nav { display: none }
+  .fd-menu { display: block }
+  .fd-header-menu { position: static }
+  .fd-menu-button { color: #2B1638; display: flex; align-items: center; justify-content: flex-end; width: 44px; height: 44px; list-style: none; cursor: pointer }
+  .fd-menu-button::-webkit-details-marker { display: none }
+  .fd-menu nav { position: absolute; z-index: 5; top: 100%; left: 0; right: 0; display: grid; padding: 8px 20px 24px; background: #8ED4C5; border-bottom: 2px solid #2B1638; font: 600 18px/26px "Sofia Sans", sans-serif }
+  .fd-menu nav a { padding: 12px 0 }
+  .fd-hero-wheel { left: calc(50% - 240px); top: 486px; width: 480px !important }
+  .fd-accordion .e-n-accordion-item { padding: 20px 0 }
+}

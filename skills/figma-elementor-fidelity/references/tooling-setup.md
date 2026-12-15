@@ -21,6 +21,11 @@ Save the first full read in the project and work from that file.
 `elementor-css-append.php` has no effect on a free site. Put the rules in a
 `<style>` tag inside an HTML widget; it also travels with the page export.
 
+**Importing a template that uses SVG files:** turn on Elementor > Settings >
+Advanced > Enable Unfiltered File Uploads first. With it off, Elementor (checked
+on 4.4.3) reports a successful import but replaces SVG images with a gray
+placeholder and drops SVG icons.
+
 ## MCP options (check in this order, search for current state first)
 
 1. **Elementor MCP (official, 2026-09+)** — Elementor + Pro ≥ 4.3, WordPress ≥ 6.8.

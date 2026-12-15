@@ -1,0 +1,2929 @@
+{
+ "content": [
+  {
+   "id": "22e987a",
+   "elType": "container",
+   "isInner": false,
+   "elements": [
+    {
+     "id": "8eb101e",
+     "elType": "widget",
+     "widgetType": "html",
+     "isInner": false,
+     "elements": [],
+     "settings": {
+      "_css_classes": "fd-css",
+      "html": "<style>\n/* What the widgets' own settings cannot do in Elementor free. */\n.fd-header p, .fd-hero p, .fd-builds p, .fd-questions p, .fd-closing p, .fd-footer p { margin: 0 }\nh1, h2 { text-wrap: balance }\nhtml { scroll-behavior: smooth }\n@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }\n\n.fd-logo { display: flex; align-items: center; gap: 10px; color: #2B1638; font: 800 36px/40px \"Sofia Sans Extra Condensed\", sans-serif; text-decoration: none }\n.fd-logo-mark { width: 28px; height: 28px; flex: none }\n.fd-nav { display: flex; gap: 40px; font: 600 17px/24px \"Sofia Sans\", sans-serif }\n.fd-nav a, .fd-menu a { color: #2B1638; text-decoration: none }\n.fd-nav a:hover, .fd-menu a:hover { color: #2B1638; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px }\n.fd-menu { display: none }\n.fd-logo:focus-visible, .fd-nav a:focus-visible, .fd-menu a:focus-visible, .fd-menu summary:focus-visible, .fd-accordion summary:focus-visible { outline: 3px solid #2B1638; outline-offset: 4px }\n.fd-hero-button a:focus-visible { outline: 3px solid #2B1638; outline-offset: 4px }\n.fd-closing-button a:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 4px }\n\n.fd-hero { overflow: hidden }\n.fd-hero-wheel { position: absolute !important; left: max(50% - 32px, 640px); top: 40px; width: 920px !important; max-width: none !important }\n.fd-hero-wheel img { width: 100%; max-width: none; display: block }\n.fd-hero > .e-con-inner > .fd-hero-text { z-index: 1 }\n\n/* Stroke icons: recolor the stroke, never the fill. Elementor's own hover\n   color fills the svg, with a longer selector: hence !important. */\n.fd-arrow .elementor-button-content-wrapper { align-items: center }\n.fd-arrow .elementor-button-icon { color: var(--fd-arrow); transition: color .2s }\n.fd-arrow .elementor-button-icon svg, .fd-accordion summary svg { display: block; width: 20px; height: 20px; fill: none !important }\n.fd-hero-button { --fd-arrow: #8ED4C5 }\n.fd-hero-button:hover { --fd-arrow: #D19A5B }\n.fd-closing-button { --fd-arrow: #2B1638 }\n.fd-closing-button:hover { --fd-arrow: #E4472B }\n\n.fd-accordion .e-n-accordion-item { padding: 24px 0; border-bottom: 2px solid #2B1638 }\n.fd-accordion .e-n-accordion-item-title { padding: 0; gap: 16px; border: 0; flex-wrap: nowrap }\n.fd-accordion .e-n-accordion-item-title-icon { color: #E4472B; flex: none }\n.fd-accordion .e-n-accordion-item-title-text { margin: 0 }\n\n/* Between the two Figma frames: columns shrink instead of overflowing. */\n.fd-hero-text .elementor-element, .fd-builds .elementor-element, .fd-questions .elementor-element, .fd-closing .elementor-element { max-width: 100%; min-width: 0 }\n.fd-builds-heading > .elementor-element, .fd-cards > .e-con, .fd-questions > .e-con-inner > .elementor-element, .fd-closing > .fd-closing-text { flex-shrink: 1 }\n.fd-closing > .fd-closing-button, .fd-footer-logo { flex-shrink: 0 }\n@media (max-width: 1024px) {\n  .fd-hero-wheel { left: 500px; top: 64px; width: 760px !important }\n}\n\n@media (max-width: 767px) {\n  .fd-nav { display: none }\n  .fd-menu { display: block }\n  .fd-header-menu { position: static }\n  .fd-menu-button { color: #2B1638; display: flex; align-items: center; justify-content: flex-end; width: 44px; height: 44px; list-style: none; cursor: pointer }\n  .fd-menu-button::-webkit-details-marker { display: none }\n  .fd-menu nav { position: absolute; z-index: 5; top: 100%; left: 0; right: 0; display: grid; padding: 8px 20px 24px; background: #8ED4C5; border-bottom: 2px solid #2B1638; font: 600 18px/26px \"Sofia Sans\", sans-serif }\n  .fd-menu nav a { padding: 12px 0 }\n  .fd-hero-wheel { left: calc(50% - 240px); top: 486px; width: 480px !important }\n  .fd-accordion .e-n-accordion-item { padding: 20px 0 }\n}\n</style>"
+     }
+    }
+   ],
+   "settings": {
+    "content_width": "full",
+    "flex_gap": {
+     "unit": "px",
+     "column": "0",
+     "row": "0",
+     "isLinked": true,
+     "size": 0
+    },
+    "padding": {
+     "unit": "px",
+     "top": "0",
+     "right": "0",
+     "bottom": "0",
+     "left": "0",
+     "isLinked": false
+    },
+    "padding_mobile": {
+     "unit": "px",
+     "top": "0",
+     "right": "0",
+     "bottom": "0",
+     "left": "0",
+     "isLinked": false
+    },
+    "css_classes": "fd-style"
+   }
+  },
+  {
+   "id": "64982ac",
+   "elType": "container",
+   "isInner": false,
+   "elements": [
+    {
+     "id": "7c227ac",
+     "elType": "widget",
+     "widgetType": "html",
+     "isInner": false,
+     "elements": [],
+     "settings": {
+      "_css_classes": "fd-header-logo",
+      "_element_width": "auto",
+      "html": "<a class=\"fd-logo\" href=\"#top\"><svg class=\"fd-logo-mark\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M12 2A10 10 0 1 1 12 22A10 10 0 1 1 12 2ZM5 5L14 21M19 5L10 21M3 10.5H21\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span class=\"fd-logo-name\">Crosslace</span></a>"
+     }
+    },
+    {
+     "id": "5238232",
+     "elType": "widget",
+     "widgetType": "html",
+     "isInner": false,
+     "elements": [],
+     "settings": {
+      "_css_classes": "fd-header-menu",
+      "_element_width": "auto",
+      "html": "<nav class=\"fd-nav\" aria-label=\"Main\"><a href=\"#builds\">Builds</a><a href=\"#questions\">Questions</a><a href=\"#visit\">Visit</a></nav><details class=\"fd-menu\"><summary class=\"fd-menu-button\" aria-label=\"Menu\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 7H20M4 12H20M4 17H20\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></summary><nav aria-label=\"Mobile\" onclick=\"this.parentNode.open = false\"><a href=\"#builds\">Builds</a><a href=\"#questions\">Questions</a><a href=\"#visit\">Visit</a></nav></details>"
+     }
+    }
+   ],
+   "settings": {
+    "content_width": "boxed",
+    "flex_gap": {
+     "unit": "px",
+     "column": "0",
+     "row": "0",
+     "isLinked": true,
+     "size": 0
+    },
+    "padding": {
+     "unit": "px",
+     "top": "0",
+     "right": "40",
+     "bottom": "0",
+     "left": "40",
+     "isLinked": false
+    },
+    "padding_mobile": {
+     "unit": "px",
+     "top": "0",
+     "right": "20",
+     "bottom": "0",
+     "left": "20",
+     "isLinked": false
+    },
+    "css_classes": "fd-header",
+    "html_tag": "header",
+    "_element_id": "top",
+    "background_background": "classic",
+    "background_color": "#8ED4C5",
+    "min_height": {
+     "unit": "px",
+     "size": 96,
+     "sizes": []
+    },
+    "min_height_mobile": {
+     "unit": "px",
+     "size": 72,
+     "sizes": []
+    },
+    "boxed_width": {
+     "unit": "px",
+     "size": 1200,
+     "sizes": []
+    },
+    "flex_direction": "row",
+    "flex_direction_mobile": "row",
+    "flex_justify_content": "space-between",
+    "flex_align_items": "center"
+   }
+  },
+  {
+   "id": "dace86f",
+   "elType": "container",
+   "isInner": false,
+   "elements": [
+    {
+     "id": "deef38c",
+     "elType": "container",
+     "isInner": false,
+     "elements": [
+      {
+       "id": "dd21711",
+       "elType": "container",
+       "isInner": true,
+       "elements": [
+        {
+         "id": "08733ee",
+         "elType": "widget",
+         "widgetType": "heading",
+         "isInner": false,
+         "elements": [],
+         "settings": {
+          "_css_classes": "fd-hero-title",
+          "title": "Hand-laced wheels that stay true",
+          "header_size": "h1",
+          "title_color": "#2B1638",
+          "typography_typography": "custom",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 120,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "px",
+           "size": 108,
+           "sizes": []
+          },
+          "typography_letter_spacing": {
+           "unit": "px",
+           "size": -1,
+           "sizes": []
+          },
+          "typography_font_family": "Sofia Sans Extra Condensed",
+          "typography_font_weight": "800",
+          "typography_font_size_mobile": {
+           "unit": "px",
+           "size": 68,
+           "sizes": []
+          },
+          "typography_line_height_mobile": {
+           "unit": "px",
+           "size": 62,
+           "sizes": []
+          },
+          "typography_letter_spacing_mobile": {
+           "unit": "px",
+           "size": -0.5,
+           "sizes": []
+          },
+          "_element_width": "initial",
+          "_element_custom_width": {
+           "unit": "px",
+           "size": 560,
+           "sizes": []
+          },
+          "_element_width_mobile": "initial",
+          "_element_custom_width_mobile": {
+           "unit": "%",
+           "size": 100,
+           "sizes": []
+          }
+         }
+        },
+        {
+         "id": "1d771a7",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "isInner": false,
+         "elements": [],
+         "settings": {
+          "_css_classes": "fd-hero-lead",
+          "editor": "<p>We build each wheel around your hub, your weight and the roads you ride. It leaves with a spoke tension chart, signed by the person who laced it.</p>",
+          "text_color": "#2B1638",
+          "typography_typography": "custom",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 20,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "px",
+           "size": 32,
+           "sizes": []
+          },
+          "typography_letter_spacing": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "typography_font_family": "Sofia Sans",
+          "typography_font_weight": "400",
+          "typography_font_size_mobile": {
+           "unit": "px",
+           "size": 18,
+           "sizes": []
+          },
+          "typography_line_height_mobile": {
+           "unit": "px",
+           "size": 28,
+           "sizes": []
+          },
+          "typography_letter_spacing_mobile": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "_element_width": "initial",
+          "_element_custom_width": {
+           "unit": "px",
+           "size": 500,
+           "sizes": []
+          },
+          "_element_width_mobile": "initial",
+          "_element_custom_width_mobile": {
+           "unit": "%",
+           "size": 100,
+           "sizes": []
+          }
+         }
+        },
+        {
+         "id": "f459d93",
+         "elType": "widget",
+         "widgetType": "button",
+         "isInner": false,
+         "elements": [],
+         "settings": {
+          "_css_classes": "fd-hero-button fd-arrow",
+          "text": "Book a build",
+          "link": {
+           "url": "mailto:hello@crosslace.example",
+           "is_external": "",
+           "nofollow": ""
+          },
+          "selected_icon": {
+           "value": {
+            "id": 1,
+            "url": "https://raw.githubusercontent.com/flavioricardo/figma-elementor-fidelity/main/demo/images/arrow.svg"
+           },
+           "library": "svg"
+          },
+          "icon_align": "row-reverse",
+          "icon_indent": {
+           "unit": "px",
+           "size": 12,
+           "sizes": []
+          },
+          "typography_typography": "custom",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 17,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "px",
+           "size": 24,
+           "sizes": []
+          },
+          "typography_letter_spacing": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "typography_font_family": "Sofia Sans",
+          "typography_font_weight": "600",
+          "typography_font_size_mobile": {
+           "unit": "px",
+           "size": 17,
+           "sizes": []
+          },
+          "typography_line_height_mobile": {
+           "unit": "px",
+           "size": 24,
+           "sizes": []
+          },
+          "typography_letter_spacing_mobile": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "button_text_color": "#FFFFFF",
+          "hover_color": "#FFFFFF",
+          "background_background": "classic",
+          "background_color": "#2B1638",
+          "button_background_hover_background": "classic",
+          "button_background_hover_color": "#4A2A5E",
+          "border_radius": {
+           "unit": "px",
+           "top": "28",
+           "right": "28",
+           "bottom": "28",
+           "left": "28",
+           "isLinked": false
+          },
+          "text_padding": {
+           "unit": "px",
+           "top": "16",
+           "right": "24",
+           "bottom": "16",
+           "left": "28",
+           "isLinked": false
+          },
+          "align_mobile": "justify",
+          "_element_width": "auto",
+          "_element_width_mobile": "inherit"
+         }
+        }
+       ],
+       "settings": {
+        "content_width": "full",
+        "flex_gap": {
+         "unit": "px",
+         "column": "32",
+         "row": "32",
+         "isLinked": true,
+         "size": 32
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": false
+        },
+        "padding_mobile": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": false
+        },
+        "css_classes": "fd-hero-text",
+        "width": {
+         "unit": "px",
+         "size": 560,
+         "sizes": []
+        },
+        "width_mobile": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "width_tablet": {
+         "unit": "px",
+         "size": 440,
+         "sizes": []
+        },
+        "flex_gap_mobile": {
+         "unit": "px",
+         "column": "24",
+         "row": "24",
+         "isLinked": true,
+         "size": 24
+        }
+       }
+      },
+      {
+       "id": "19e821e",
+       "elType": "widget",
+       "widgetType": "image",
+       "isInner": false,
+       "elements": [],
+       "settings": {
+        "_css_classes": "fd-hero-wheel",
+        "image": {
+         "id": 5,
+         "url": "https://raw.githubusercontent.com/flavioricardo/figma-elementor-fidelity/main/demo/images/wheel-three-cross.svg",
+         "alt": "",
+         "source": "library",
+         "size": ""
+        },
+        "image_size": "full"
+       }
+      }
+     ],
+     "settings": {
+      "content_width": "boxed",
+      "flex_gap": {
+       "unit": "px",
+       "column": "0",
+       "row": "0",
+       "isLinked": true,
+       "size": 0
+      },
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "40",
+       "bottom": "0",
+       "left": "40",
+       "isLinked": false
+      },
+      "padding_mobile": {
+       "unit": "px",
+       "top": "32",
+       "right": "20",
+       "bottom": "0",
+       "left": "20",
+       "isLinked": false
+      },
+      "css_classes": "fd-hero",
+      "background_background": "classic",
+      "background_color": "#8ED4C5",
+      "min_height": {
+       "unit": "px",
+       "size": 680,
+       "sizes": []
+      },
+      "min_height_mobile": {
+       "unit": "px",
+       "size": 800,
+       "sizes": []
+      },
+      "boxed_width": {
+       "unit": "px",
+       "size": 1200,
+       "sizes": []
+      },
+      "flex_direction": "row",
+      "flex_direction_mobile": "column",
+      "flex_align_items": "center",
+      "flex_align_items_mobile": "flex-start"
+     }
+    },
+    {
+     "id": "223d252",
+     "elType": "container",
+     "isInner": false,
+     "elements": [
+      {
+       "id": "e4ee07b",
+       "elType": "container",
+       "isInner": true,
+       "elements": [
+        {
+         "id": "34bf55c",
+         "elType": "widget",
+         "widgetType": "heading",
+         "isInner": false,
+         "elements": [],
+         "settings": {
+          "_css_classes": "fd-builds-title",
+          "title": "Three ways to lace a wheel",
+          "header_size": "h2",
+          "title_color": "#2B1638",
+          "typography_typography": "custom",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 72,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "px",
+           "size": 72,
+           "sizes": []
+          },
+          "typography_letter_spacing": {
+           "unit": "px",
+           "size": -0.5,
+           "sizes": []
+          },
+          "typography_font_family": "Sofia Sans Extra Condensed",
+          "typography_font_weight": "800",
+          "typography_font_size_mobile": {
+           "unit": "px",
+           "size": 48,
+           "sizes": []
+          },
+          "typography_line_height_mobile": {
+           "unit": "px",
+           "size": 48,
+           "sizes": []
+          },
+          "typography_letter_spacing_mobile": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "_element_width": "initial",
+          "_element_custom_width": {
+           "unit": "px",
+           "size": 600,
+           "sizes": []
+          },
+          "_element_width_mobile": "initial",
+          "_element_custom_width_mobile": {
+           "unit": "px",
+           "size": 240,
+           "sizes": []
+          }
+         }
+        },
+        {
+         "id": "6142de4",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "isInner": false,
+         "elements": [],
+         "settings": {
+          "_css_classes": "fd-builds-intro",
+          "editor": "<p>The pattern decides how a wheel carries load and braking. Tell us how you ride and we will help you pick.</p>",
+          "text_color": "#5D4B68",
+          "typography_typography": "custom",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 18,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "px",
+           "size": 28,
+           "sizes": []
+          },
+          "typography_letter_spacing": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "typography_font_family": "Sofia Sans",
+          "typography_font_weight": "400",
+          "typography_font_size_mobile": {
+           "unit": "px",
+           "size": 16,
+           "sizes": []
+          },
+          "typography_line_height_mobile": {
+           "unit": "px",
+           "size": 26,
+           "sizes": []
+          },
+          "typography_letter_spacing_mobile": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "_element_width": "initial",
+          "_element_custom_width": {
+           "unit": "px",
+           "size": 488,
+           "sizes": []
+          },
+          "_element_width_mobile": "initial",
+          "_element_custom_width_mobile": {
+           "unit": "%",
+           "size": 100,
+           "sizes": []
+          }
+         }
+        }
+       ],
+       "settings": {
+        "content_width": "full",
+        "flex_gap": {
+         "unit": "px",
+         "column": "24",
+         "row": "24",
+         "isLinked": true,
+         "size": 24
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": false
+        },
+        "padding_mobile": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": false
+        },
+        "css_classes": "fd-builds-heading",
+        "flex_direction": "row",
+        "flex_direction_mobile": "column",
+        "flex_justify_content": "space-between",
+        "flex_align_items": "flex-end",
+        "flex_align_items_mobile": "flex-start",
+        "flex_gap_mobile": {
+         "unit": "px",
+         "column": "16",
+         "row": "16",
+         "isLinked": true,
+         "size": 16
+        }
+       }
+      },
+      {
+       "id": "6e5b500",
+       "elType": "container",
+       "isInner": true,
+       "elements": [
+        {
+         "id": "e135b19",
+         "elType": "container",
+         "isInner": true,
+         "elements": [
+          {
+           "id": "3913628",
+           "elType": "widget",
+           "widgetType": "image",
+           "isInner": false,
+           "elements": [],
+           "settings": {
+            "_css_classes": "fd-card-1-wheel",
+            "image": {
+             "id": 4,
+             "url": "https://raw.githubusercontent.com/flavioricardo/figma-elementor-fidelity/main/demo/images/wheel-radial.svg",
+             "alt": "",
+             "source": "library",
+             "size": ""
+            },
+            "image_size": "full",
+            "_element_width": "initial",
+            "_element_custom_width": {
+             "unit": "px",
+             "size": 320,
+             "sizes": []
+            },
+            "_element_width_mobile": "initial",
+            "_element_custom_width_mobile": {
+             "unit": "px",
+             "size": 96,
+             "sizes": []
+            },
+            "width": {
+             "unit": "px",
+             "size": 320,
+             "sizes": []
+            },
+            "width_mobile": {
+             "unit": "px",
+             "size": 96,
+             "sizes": []
+            }
+           }
+          },
+          {
+           "id": "96a167c",
+           "elType": "container",
+           "isInner": true,
+           "elements": [
+            {
+             "id": "89ce1a2",
+             "elType": "widget",
+             "widgetType": "heading",
+             "isInner": false,
+             "elements": [],
+             "settings": {
+              "_css_classes": "fd-card-1-title",
+              "title": "Radial",
+              "header_size": "h3",
+              "title_color": "#2B1638",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 40,
+               "sizes": []
+              },
+              "typography_line_height": {
+               "unit": "px",
+               "size": 44,
+               "sizes": []
+              },
+              "typography_letter_spacing": {
+               "unit": "px",
+               "size": 0,
+               "sizes": []
+              },
+              "typography_font_family": "Sofia Sans Extra Condensed",
+              "typography_font_weight": "800",
+              "typography_font_size_mobile": {
+               "unit": "px",
+               "size": 32,
+               "sizes": []
+              },
+              "typography_line_height_mobile": {
+               "unit": "px",
+               "size": 36,
+               "sizes": []
+              },
+              "typography_letter_spacing_mobile": {
+               "unit": "px",
+               "size": 0,
+               "sizes": []
+              },
+              "_element_width": "initial",
+              "_element_custom_width": {
+               "unit": "px",
+               "size": 384,
+               "sizes": []
+              },
+              "_element_width_mobile": "initial",
+              "_element_custom_width_mobile": {
+               "unit": "%",
+               "size": 100,
+               "sizes": []
+              }
+             }
+            },
+            {
+             "id": "caba19c",
+             "elType": "widget",
+             "widgetType": "text-editor",
+             "isInner": false,
+             "elements": [],
+             "settings": {
+              "_css_classes": "fd-card-description",
+              "editor": "<p>Straight from hub to rim. Light and stiff, for front wheels with rim brakes.</p>",
+              "text_color": "#5D4B68",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 18,
+               "sizes": []
+              },
+              "typography_line_height": {
+               "unit": "px",
+               "size": 28,
+               "sizes": []
+              },
+              "typography_letter_spacing": {
+               "unit": "px",
+               "size": 0,
+               "sizes": []
+              },
+              "typography_font_family": "Sofia Sans",
+              "typography_font_weight": "400",
+              "typography_font_size_mobile": {
+               "unit": "px",
+               "size": 16,
+               "sizes": []
+              },
+              "typography_line_height_mobile": {
+               "unit": "px",
+               "size": 26,
+               "sizes": []
+              },
+              "typography_letter_spacing_mobile": {
+               "unit": "px",
+               "size": 0,
+               "sizes": []
+              },
+              "_element_width": "initial",
+              "_element_custom_width": {
+               "unit": "px",
+               "size": 384,
+               "sizes": []
+              },
+              "_element_width_mobile": "initial",
+              "_element_custom_width_mobile": {
+               "unit": "%",
+               "size": 100,
+               "sizes": []
+              }
+             }
+            },
+            {
+             "id": "df7cd63",
+             "elType": "widget",
+             "widgetType": "text-editor",
+             "isInner": false,
+             "elements": [],
+             "settings": {
+              "_css_classes": "fd-card-spec",
+              "editor": "<p>20 spokes, from $390</p>",
+              "text_color": "#2B1638",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 18,
+               "sizes": []
+              },
+              "typography_line_height": {
+               "unit": "px",
+               "size": 28,
+               "sizes": []
+              },
+              "typography_letter_spacing": {
+               "unit": "px",
+               "size": 0,
+               "sizes": []
+              },
+              "typography_font_family": "Sofia Sans",
+              "typography_font_weight": "400",
+              "typography_font_size_mobile": {
+               "unit": "px",
+               "size": 16,
+               "sizes": []
+              },
+              "typography_line_height_mobile": {
+               "unit": "px",
+               "size": 26,
+               "sizes": []
+              },
+              "typography_letter_spacing_mobile": {
+               "unit": "px",
+               "size": 0,
+               "sizes": []
+              },
+              "_element_width": "initial",
+              "_element_custom_width": {
+               "unit": "px",
+               "size": 384,
+               "sizes": []
+              },
+              "_element_width_mobile": "initial",
+              "_element_custom_width_mobile": {
+               "unit": "%",
+               "size": 100,
+               "sizes": []
+              }
+             }
+            }
+           ],
+           "settings": {
+            "content_width": "full",
+            "flex_gap": {
+             "unit": "px",
+             "column": "12",
+             "row": "12",
+             "isLinked": true,
+             "size": 12
+            },
+            "padding": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": false
+            },
+            "padding_mobile": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": false
+            },
+            "css_classes": "fd-card-1-text",
+            "width": {
+             "unit": "px",
+             "size": 384,
+             "sizes": []
+            },
+            "width_mobile": {
+             "unit": "custom",
+             "size": "calc(100% - 116px)",
+             "sizes": []
+            },
+            "flex_gap_mobile": {
+             "unit": "px",
+             "column": "8",
+             "row": "8",
+             "isLinked": true,
+             "size": 8
+            }
+           }
+          }
+         ],
+         "settings": {
+          "content_width": "full",
+          "flex_gap": {
+           "unit": "px",
+           "column": "32",
+           "row": "32",
+           "isLinked": true,
+           "size": 32
+          },
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": false
+          },
+          "padding_mobile": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": false
+          },
+          "css_classes": "fd-card-1",
+          "width": {
+           "unit": "px",
+           "size": 384,
+           "sizes": []
+          },
+          "width_mobile": {
+           "unit": "%",
+           "size": 100,
+           "sizes": []
+          },
+          "flex_direction": "column",
+          "flex_direction_mobile": "row",
+          "flex_align_items": "flex-start",
+          "flex_gap_mobile": {
+           "unit": "px",
+           "column": "20",
+           "row": "20",
+           "isLinked": true,
+           "size": 20
+          }
+         }
+        },
+        {
+         "id": "8d096ec",
+         "elType": "container",
+         "isInner": true,
+         "elements": [
+          {
+           "id": "cda6565",
+           "elType": "widget",
+           "widgetType": "image",
+           "isInner": false,
+           "elements": [],
+           "settings": {
+            "_css_classes": "fd-card-2-wheel",
+            "image": {
+             "id": 6,
+             "url": "https://raw.githubusercontent.com/flavioricardo/figma-elementor-fidelity/main/demo/images/wheel-two-cross.svg",
+             "alt": "",
+             "source": "library",
+             "size": ""
+            },
+            "image_size": "full",
+            "_element_width": "initial",
+            "_element_custom_width": {
+             "unit": "px",
+             "size": 320,
+             "sizes": []
+            },
+            "_element_width_mobile": "initial",
+            "_element_custom_width_mobile": {
+             "unit": "px",
+             "size": 96,
+             "sizes": []
+            },
+            "width": {
+             "unit": "px",
+             "size": 320,
+             "sizes": []
+            },
+            "width_mobile": {
+             "unit": "px",
+             "size": 96,
+             "sizes": []
+            }
+           }
+          },
+          {
+           "id": "5ef80eb",
+           "elType": "container",
+           "isInner": true,
+           "elements": [
+            {
+             "id": "541bb0b",
+             "elType": "widget",
+             "widgetType": "heading",
+             "isInner": false,
+             "elements": [],
+             "settings": {
+              "_css_classes": "fd-card-2-title",
+              "title": "Two-cross",
+              "header_size": "h3",
+              "title_color": "#2B1638",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 40,
+               "sizes": []
+              },
+              "typography_line_height": {
+               "unit": "px",
+               "size": 44,
+               "sizes": []
+              },
+              "typography_letter_spacing": {
+               "unit": "px",
+               "size": 0,
+               "sizes": []
+              },
+              "typography_font_family": "Sofia Sans Extra Condensed",
+              "typography_font_weight": "800",
+              "typography_font_size_mobile": {
+               "unit": "px",
+               "size": 32,
+               "sizes": []
+              },
+              "typography_line_height_mobile": {
+               "unit": "px",
+               "size": 36,
+               "sizes": []
+              },
+              "typography_letter_spacing_mobile": {
+               "unit": "px",
+               "size": 0,
+               "sizes": []
+              },
+              "_element_width": "initial",
+              "_element_custom_width": {
+               "unit": "px",
+               "size": 384,
+               "sizes": []
+              },
+              "_element_width_mobile": "initial",
+              "_element_custom_width_mobile": {
+               "unit": "%",
+               "size": 100,
+               "sizes": []
+              }
+             }
+            },
+            {
+             "id": "3aae1a6",
+             "elType": "widget",
+             "widgetType": "text-editor",
+             "isInner": false,
+             "elements": [],
+             "settings": {
+              "_css_classes": "fd-card-description",
+              "editor": "<p>Each spoke crosses two others. Takes disc brakes, for fast road and gravel bikes.</p>",
+              "text_color": "#5D4B68",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 18,
+               "sizes": []
+              },
+              "typography_line_height": {
+               "unit": "px",
+               "size": 28,
+               "sizes": []
+              },
+              "typography_letter_spacing": {
+               "unit": "px",
+               "size": 0,
+               "sizes": []
+              },
+              "typography_font_family": "Sofia Sans",
+              "typography_font_weight": "400",
+              "typography_font_size_mobile": {
+               "unit": "px",
+               "size": 16,
+               "sizes": []
+              },
+              "typography_line_height_mobile": {
+               "unit": "px",
+               "size": 26,
+               "sizes": []
+              },
+              "typography_letter_spacing_mobile": {
+               "unit": "px",
+               "size": 0,
+               "sizes": []
+              },
+              "_element_width": "initial",
+              "_element_custom_width": {
+               "unit": "px",
+               "size": 384,
+               "sizes": []
+              },
+              "_element_width_mobile": "initial",
+              "_element_custom_width_mobile": {
+               "unit": "%",
+               "size": 100,
+               "sizes": []
+              }
+             }
+            },
+            {
+             "id": "7c1c6c3",
+             "elType": "widget",
+             "widgetType": "text-editor",
+             "isInner": false,
+             "elements": [],
+             "settings": {
+              "_css_classes": "fd-card-spec",
+              "editor": "<p>28 spokes, from $440</p>",
+              "text_color": "#2B1638",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 18,
+               "sizes": []
+              },
+              "typography_line_height": {
+               "unit": "px",
+               "size": 28,
+               "sizes": []
+              },
+              "typography_letter_spacing": {
+               "unit": "px",
+               "size": 0,
+               "sizes": []
+              },
+              "typography_font_family": "Sofia Sans",
+              "typography_font_weight": "400",
+              "typography_font_size_mobile": {
+               "unit": "px",
+               "size": 16,
+               "sizes": []
+              },
+              "typography_line_height_mobile": {
+               "unit": "px",
+               "size": 26,
+               "sizes": []
+              },
+              "typography_letter_spacing_mobile": {
+               "unit": "px",
+               "size": 0,
+               "sizes": []
+              },
+              "_element_width": "initial",
+              "_element_custom_width": {
+               "unit": "px",
+               "size": 384,
+               "sizes": []
+              },
+              "_element_width_mobile": "initial",
+              "_element_custom_width_mobile": {
+               "unit": "%",
+               "size": 100,
+               "sizes": []
+              }
+             }
+            }
+           ],
+           "settings": {
+            "content_width": "full",
+            "flex_gap": {
+             "unit": "px",
+             "column": "12",
+             "row": "12",
+             "isLinked": true,
+             "size": 12
+            },
+            "padding": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": false
+            },
+            "padding_mobile": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": false
+            },
+            "css_classes": "fd-card-2-text",
+            "width": {
+             "unit": "px",
+             "size": 384,
+             "sizes": []
+            },
+            "width_mobile": {
+             "unit": "custom",
+             "size": "calc(100% - 116px)",
+             "sizes": []
+            },
+            "flex_gap_mobile": {
+             "unit": "px",
+             "column": "8",
+             "row": "8",
+             "isLinked": true,
+             "size": 8
+            }
+           }
+          }
+         ],
+         "settings": {
+          "content_width": "full",
+          "flex_gap": {
+           "unit": "px",
+           "column": "32",
+           "row": "32",
+           "isLinked": true,
+           "size": 32
+          },
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": false
+          },
+          "padding_mobile": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": false
+          },
+          "css_classes": "fd-card-2",
+          "width": {
+           "unit": "px",
+           "size": 384,
+           "sizes": []
+          },
+          "width_mobile": {
+           "unit": "%",
+           "size": 100,
+           "sizes": []
+          },
+          "flex_direction": "column",
+          "flex_direction_mobile": "row",
+          "flex_align_items": "flex-start",
+          "flex_gap_mobile": {
+           "unit": "px",
+           "column": "20",
+           "row": "20",
+           "isLinked": true,
+           "size": 20
+          }
+         }
+        },
+        {
+         "id": "1e80047",
+         "elType": "container",
+         "isInner": true,
+         "elements": [
+          {
+           "id": "81d71c0",
+           "elType": "widget",
+           "widgetType": "image",
+           "isInner": false,
+           "elements": [],
+           "settings": {
+            "_css_classes": "fd-card-3-wheel",
+            "image": {
+             "id": 5,
+             "url": "https://raw.githubusercontent.com/flavioricardo/figma-elementor-fidelity/main/demo/images/wheel-three-cross.svg",
+             "alt": "",
+             "source": "library",
+             "size": ""
+            },
+            "image_size": "full",
+            "_element_width": "initial",
+            "_element_custom_width": {
+             "unit": "px",
+             "size": 320,
+             "sizes": []
+            },
+            "_element_width_mobile": "initial",
+            "_element_custom_width_mobile": {
+             "unit": "px",
+             "size": 96,
+             "sizes": []
+            },
+            "width": {
+             "unit": "px",
+             "size": 320,
+             "sizes": []
+            },
+            "width_mobile": {
+             "unit": "px",
+             "size": 96,
+             "sizes": []
+            }
+           }
+          },
+          {
+           "id": "61c10f8",
+           "elType": "container",
+           "isInner": true,
+           "elements": [
+            {
+             "id": "8cace2d",
+             "elType": "widget",
+             "widgetType": "heading",
+             "isInner": false,
+             "elements": [],
+             "settings": {
+              "_css_classes": "fd-card-3-title",
+              "title": "Three-cross",
+              "header_size": "h3",
+              "title_color": "#2B1638",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 40,
+               "sizes": []
+              },
+              "typography_line_height": {
+               "unit": "px",
+               "size": 44,
+               "sizes": []
+              },
+              "typography_letter_spacing": {
+               "unit": "px",
+               "size": 0,
+               "sizes": []
+              },
+              "typography_font_family": "Sofia Sans Extra Condensed",
+              "typography_font_weight": "800",
+              "typography_font_size_mobile": {
+               "unit": "px",
+               "size": 32,
+               "sizes": []
+              },
+              "typography_line_height_mobile": {
+               "unit": "px",
+               "size": 36,
+               "sizes": []
+              },
+              "typography_letter_spacing_mobile": {
+               "unit": "px",
+               "size": 0,
+               "sizes": []
+              },
+              "_element_width": "initial",
+              "_element_custom_width": {
+               "unit": "px",
+               "size": 384,
+               "sizes": []
+              },
+              "_element_width_mobile": "initial",
+              "_element_custom_width_mobile": {
+               "unit": "%",
+               "size": 100,
+               "sizes": []
+              }
+             }
+            },
+            {
+             "id": "edb0301",
+             "elType": "widget",
+             "widgetType": "text-editor",
+             "isInner": false,
+             "elements": [],
+             "settings": {
+              "_css_classes": "fd-card-description",
+              "editor": "<p>Each spoke crosses three others. The strongest choice for touring and cargo.</p>",
+              "text_color": "#5D4B68",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 18,
+               "sizes": []
+              },
+              "typography_line_height": {
+               "unit": "px",
+               "size": 28,
+               "sizes": []
+              },
+              "typography_letter_spacing": {
+               "unit": "px",
+               "size": 0,
+               "sizes": []
+              },
+              "typography_font_family": "Sofia Sans",
+              "typography_font_weight": "400",
+              "typography_font_size_mobile": {
+               "unit": "px",
+               "size": 16,
+               "sizes": []
+              },
+              "typography_line_height_mobile": {
+               "unit": "px",
+               "size": 26,
+               "sizes": []
+              },
+              "typography_letter_spacing_mobile": {
+               "unit": "px",
+               "size": 0,
+               "sizes": []
+              },
+              "_element_width": "initial",
+              "_element_custom_width": {
+               "unit": "px",
+               "size": 384,
+               "sizes": []
+              },
+              "_element_width_mobile": "initial",
+              "_element_custom_width_mobile": {
+               "unit": "%",
+               "size": 100,
+               "sizes": []
+              }
+             }
+            },
+            {
+             "id": "8f5b007",
+             "elType": "widget",
+             "widgetType": "text-editor",
+             "isInner": false,
+             "elements": [],
+             "settings": {
+              "_css_classes": "fd-card-spec",
+              "editor": "<p>32 spokes, from $460</p>",
+              "text_color": "#2B1638",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 18,
+               "sizes": []
+              },
+              "typography_line_height": {
+               "unit": "px",
+               "size": 28,
+               "sizes": []
+              },
+              "typography_letter_spacing": {
+               "unit": "px",
+               "size": 0,
+               "sizes": []
+              },
+              "typography_font_family": "Sofia Sans",
+              "typography_font_weight": "400",
+              "typography_font_size_mobile": {
+               "unit": "px",
+               "size": 16,
+               "sizes": []
+              },
+              "typography_line_height_mobile": {
+               "unit": "px",
+               "size": 26,
+               "sizes": []
+              },
+              "typography_letter_spacing_mobile": {
+               "unit": "px",
+               "size": 0,
+               "sizes": []
+              },
+              "_element_width": "initial",
+              "_element_custom_width": {
+               "unit": "px",
+               "size": 384,
+               "sizes": []
+              },
+              "_element_width_mobile": "initial",
+              "_element_custom_width_mobile": {
+               "unit": "%",
+               "size": 100,
+               "sizes": []
+              }
+             }
+            }
+           ],
+           "settings": {
+            "content_width": "full",
+            "flex_gap": {
+             "unit": "px",
+             "column": "12",
+             "row": "12",
+             "isLinked": true,
+             "size": 12
+            },
+            "padding": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": false
+            },
+            "padding_mobile": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": false
+            },
+            "css_classes": "fd-card-3-text",
+            "width": {
+             "unit": "px",
+             "size": 384,
+             "sizes": []
+            },
+            "width_mobile": {
+             "unit": "custom",
+             "size": "calc(100% - 116px)",
+             "sizes": []
+            },
+            "flex_gap_mobile": {
+             "unit": "px",
+             "column": "8",
+             "row": "8",
+             "isLinked": true,
+             "size": 8
+            }
+           }
+          }
+         ],
+         "settings": {
+          "content_width": "full",
+          "flex_gap": {
+           "unit": "px",
+           "column": "32",
+           "row": "32",
+           "isLinked": true,
+           "size": 32
+          },
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": false
+          },
+          "padding_mobile": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": false
+          },
+          "css_classes": "fd-card-3",
+          "width": {
+           "unit": "px",
+           "size": 384,
+           "sizes": []
+          },
+          "width_mobile": {
+           "unit": "%",
+           "size": 100,
+           "sizes": []
+          },
+          "flex_direction": "column",
+          "flex_direction_mobile": "row",
+          "flex_align_items": "flex-start",
+          "flex_gap_mobile": {
+           "unit": "px",
+           "column": "20",
+           "row": "20",
+           "isLinked": true,
+           "size": 20
+          }
+         }
+        }
+       ],
+       "settings": {
+        "content_width": "full",
+        "flex_gap": {
+         "unit": "px",
+         "column": "24",
+         "row": "24",
+         "isLinked": true,
+         "size": 24
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": false
+        },
+        "padding_mobile": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": false
+        },
+        "css_classes": "fd-cards",
+        "flex_direction": "row",
+        "flex_direction_mobile": "column",
+        "flex_gap_mobile": {
+         "unit": "px",
+         "column": "40",
+         "row": "40",
+         "isLinked": true,
+         "size": 40
+        }
+       }
+      }
+     ],
+     "settings": {
+      "content_width": "boxed",
+      "flex_gap": {
+       "unit": "px",
+       "column": "72",
+       "row": "72",
+       "isLinked": true,
+       "size": 72
+      },
+      "padding": {
+       "unit": "px",
+       "top": "120",
+       "right": "40",
+       "bottom": "120",
+       "left": "40",
+       "isLinked": false
+      },
+      "padding_mobile": {
+       "unit": "px",
+       "top": "72",
+       "right": "20",
+       "bottom": "72",
+       "left": "20",
+       "isLinked": false
+      },
+      "css_classes": "fd-builds",
+      "_element_id": "builds",
+      "boxed_width": {
+       "unit": "px",
+       "size": 1200,
+       "sizes": []
+      },
+      "padding_tablet": {
+       "unit": "px",
+       "top": "96",
+       "right": "40",
+       "bottom": "96",
+       "left": "40",
+       "isLinked": false
+      },
+      "flex_gap_mobile": {
+       "unit": "px",
+       "column": "40",
+       "row": "40",
+       "isLinked": true,
+       "size": 40
+      }
+     }
+    },
+    {
+     "id": "c1f4fbc",
+     "elType": "container",
+     "isInner": false,
+     "elements": [
+      {
+       "id": "ed8dbdc",
+       "elType": "container",
+       "isInner": true,
+       "elements": [
+        {
+         "id": "eaf0a75",
+         "elType": "widget",
+         "widgetType": "heading",
+         "isInner": false,
+         "elements": [],
+         "settings": {
+          "_css_classes": "fd-questions-title",
+          "title": "Before you book",
+          "header_size": "h2",
+          "title_color": "#2B1638",
+          "typography_typography": "custom",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 72,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "px",
+           "size": 72,
+           "sizes": []
+          },
+          "typography_letter_spacing": {
+           "unit": "px",
+           "size": -0.5,
+           "sizes": []
+          },
+          "typography_font_family": "Sofia Sans Extra Condensed",
+          "typography_font_weight": "800",
+          "typography_font_size_mobile": {
+           "unit": "px",
+           "size": 48,
+           "sizes": []
+          },
+          "typography_line_height_mobile": {
+           "unit": "px",
+           "size": 48,
+           "sizes": []
+          },
+          "typography_letter_spacing_mobile": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "_element_width": "initial",
+          "_element_custom_width": {
+           "unit": "px",
+           "size": 384,
+           "sizes": []
+          },
+          "_element_width_mobile": "initial",
+          "_element_custom_width_mobile": {
+           "unit": "%",
+           "size": 100,
+           "sizes": []
+          }
+         }
+        },
+        {
+         "id": "96e2737",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "isInner": false,
+         "elements": [],
+         "settings": {
+          "_css_classes": "fd-questions-contact",
+          "editor": "<p>Anything else? Write to hello@crosslace.example</p>",
+          "text_color": "#5D4B68",
+          "typography_typography": "custom",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 18,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "px",
+           "size": 28,
+           "sizes": []
+          },
+          "typography_letter_spacing": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "typography_font_family": "Sofia Sans",
+          "typography_font_weight": "400",
+          "typography_font_size_mobile": {
+           "unit": "px",
+           "size": 16,
+           "sizes": []
+          },
+          "typography_line_height_mobile": {
+           "unit": "px",
+           "size": 26,
+           "sizes": []
+          },
+          "typography_letter_spacing_mobile": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "_element_width": "initial",
+          "_element_custom_width": {
+           "unit": "px",
+           "size": 300,
+           "sizes": []
+          },
+          "_element_width_mobile": "initial",
+          "_element_custom_width_mobile": {
+           "unit": "%",
+           "size": 100,
+           "sizes": []
+          }
+         }
+        }
+       ],
+       "settings": {
+        "content_width": "full",
+        "flex_gap": {
+         "unit": "px",
+         "column": "16",
+         "row": "16",
+         "isLinked": true,
+         "size": 16
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": false
+        },
+        "padding_mobile": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": false
+        },
+        "css_classes": "fd-questions-heading",
+        "width": {
+         "unit": "px",
+         "size": 384,
+         "sizes": []
+        },
+        "width_mobile": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        }
+       }
+      },
+      {
+       "id": "ff0823c",
+       "elType": "widget",
+       "widgetType": "nested-accordion",
+       "isInner": false,
+       "elements": [
+        {
+         "id": "78c4117",
+         "elType": "container",
+         "isInner": true,
+         "elements": [
+          {
+           "id": "d240049",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "isInner": false,
+           "elements": [],
+           "settings": {
+            "_css_classes": "fd-answer-1",
+            "editor": "<p>Yes. Ship them or bring them in. We measure both before we order spokes, and call you if a part is too worn to build on.</p>",
+            "text_color": "#5D4B68",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 18,
+             "sizes": []
+            },
+            "typography_line_height": {
+             "unit": "px",
+             "size": 28,
+             "sizes": []
+            },
+            "typography_letter_spacing": {
+             "unit": "px",
+             "size": 0,
+             "sizes": []
+            },
+            "typography_font_family": "Sofia Sans",
+            "typography_font_weight": "400",
+            "typography_font_size_mobile": {
+             "unit": "px",
+             "size": 16,
+             "sizes": []
+            },
+            "typography_line_height_mobile": {
+             "unit": "px",
+             "size": 26,
+             "sizes": []
+            },
+            "typography_letter_spacing_mobile": {
+             "unit": "px",
+             "size": 0,
+             "sizes": []
+            },
+            "_element_width": "initial",
+            "_element_custom_width": {
+             "unit": "px",
+             "size": 690,
+             "sizes": []
+            },
+            "_element_width_mobile": "initial",
+            "_element_custom_width_mobile": {
+             "unit": "%",
+             "size": 100,
+             "sizes": []
+            }
+           }
+          }
+         ],
+         "settings": {
+          "content_width": "full",
+          "flex_gap": {
+           "unit": "px",
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "size": 0
+          },
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": false
+          },
+          "padding_mobile": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": false
+          },
+          "css_classes": "fd-answer-box-1",
+          "_title": "item #1"
+         }
+        },
+        {
+         "id": "c067245",
+         "elType": "container",
+         "isInner": true,
+         "elements": [
+          {
+           "id": "5d4f78d",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "isInner": false,
+           "elements": [],
+           "settings": {
+            "_css_classes": "fd-answer-2",
+            "editor": "<p>About ten working days once we have your parts. We call you when the wheel is ready to collect or ship.</p>",
+            "text_color": "#5D4B68",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 18,
+             "sizes": []
+            },
+            "typography_line_height": {
+             "unit": "px",
+             "size": 28,
+             "sizes": []
+            },
+            "typography_letter_spacing": {
+             "unit": "px",
+             "size": 0,
+             "sizes": []
+            },
+            "typography_font_family": "Sofia Sans",
+            "typography_font_weight": "400",
+            "typography_font_size_mobile": {
+             "unit": "px",
+             "size": 16,
+             "sizes": []
+            },
+            "typography_line_height_mobile": {
+             "unit": "px",
+             "size": 26,
+             "sizes": []
+            },
+            "typography_letter_spacing_mobile": {
+             "unit": "px",
+             "size": 0,
+             "sizes": []
+            },
+            "_element_width": "initial",
+            "_element_custom_width": {
+             "unit": "px",
+             "size": 690,
+             "sizes": []
+            },
+            "_element_width_mobile": "initial",
+            "_element_custom_width_mobile": {
+             "unit": "%",
+             "size": 100,
+             "sizes": []
+            }
+           }
+          }
+         ],
+         "settings": {
+          "content_width": "full",
+          "flex_gap": {
+           "unit": "px",
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "size": 0
+          },
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": false
+          },
+          "padding_mobile": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": false
+          },
+          "css_classes": "fd-answer-box-2",
+          "_title": "item #2"
+         }
+        },
+        {
+         "id": "7967819",
+         "elType": "container",
+         "isInner": true,
+         "elements": [
+          {
+           "id": "e8c38f9",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "isInner": false,
+           "elements": [],
+           "settings": {
+            "_css_classes": "fd-answer-3",
+            "editor": "<p>Usually once. Spokes settle in the first 300 km, so bring the wheel back after that and we true it for free.</p>",
+            "text_color": "#5D4B68",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 18,
+             "sizes": []
+            },
+            "typography_line_height": {
+             "unit": "px",
+             "size": 28,
+             "sizes": []
+            },
+            "typography_letter_spacing": {
+             "unit": "px",
+             "size": 0,
+             "sizes": []
+            },
+            "typography_font_family": "Sofia Sans",
+            "typography_font_weight": "400",
+            "typography_font_size_mobile": {
+             "unit": "px",
+             "size": 16,
+             "sizes": []
+            },
+            "typography_line_height_mobile": {
+             "unit": "px",
+             "size": 26,
+             "sizes": []
+            },
+            "typography_letter_spacing_mobile": {
+             "unit": "px",
+             "size": 0,
+             "sizes": []
+            },
+            "_element_width": "initial",
+            "_element_custom_width": {
+             "unit": "px",
+             "size": 690,
+             "sizes": []
+            },
+            "_element_width_mobile": "initial",
+            "_element_custom_width_mobile": {
+             "unit": "%",
+             "size": 100,
+             "sizes": []
+            }
+           }
+          }
+         ],
+         "settings": {
+          "content_width": "full",
+          "flex_gap": {
+           "unit": "px",
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "size": 0
+          },
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": false
+          },
+          "padding_mobile": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": false
+          },
+          "css_classes": "fd-answer-box-3",
+          "_title": "item #3"
+         }
+        },
+        {
+         "id": "ec5c4eb",
+         "elType": "container",
+         "isInner": true,
+         "elements": [
+          {
+           "id": "cca6855",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "isInner": false,
+           "elements": [],
+           "settings": {
+            "_css_classes": "fd-answer-4",
+            "editor": "<p>Two-cross and three-cross. A radial wheel cannot take the twist that a disc brake puts on the hub.</p>",
+            "text_color": "#5D4B68",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 18,
+             "sizes": []
+            },
+            "typography_line_height": {
+             "unit": "px",
+             "size": 28,
+             "sizes": []
+            },
+            "typography_letter_spacing": {
+             "unit": "px",
+             "size": 0,
+             "sizes": []
+            },
+            "typography_font_family": "Sofia Sans",
+            "typography_font_weight": "400",
+            "typography_font_size_mobile": {
+             "unit": "px",
+             "size": 16,
+             "sizes": []
+            },
+            "typography_line_height_mobile": {
+             "unit": "px",
+             "size": 26,
+             "sizes": []
+            },
+            "typography_letter_spacing_mobile": {
+             "unit": "px",
+             "size": 0,
+             "sizes": []
+            },
+            "_element_width": "initial",
+            "_element_custom_width": {
+             "unit": "px",
+             "size": 690,
+             "sizes": []
+            },
+            "_element_width_mobile": "initial",
+            "_element_custom_width_mobile": {
+             "unit": "%",
+             "size": 100,
+             "sizes": []
+            }
+           }
+          }
+         ],
+         "settings": {
+          "content_width": "full",
+          "flex_gap": {
+           "unit": "px",
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "size": 0
+          },
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": false
+          },
+          "padding_mobile": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": false
+          },
+          "css_classes": "fd-answer-box-4",
+          "_title": "item #4"
+         }
+        }
+       ],
+       "settings": {
+        "_css_classes": "fd-accordion",
+        "items": [
+         {
+          "_id": "67c31e1",
+          "item_title": "Can I send my own hubs and rims?"
+         },
+         {
+          "_id": "4e702d8",
+          "item_title": "How long does a build take?"
+         },
+         {
+          "_id": "cbc7e02",
+          "item_title": "Do new wheels need a second truing?"
+         },
+         {
+          "_id": "9f06640",
+          "item_title": "Which builds work with disc brakes?"
+         }
+        ],
+        "accordion_item_title_icon": {
+         "value": {
+          "id": 3,
+          "url": "https://raw.githubusercontent.com/flavioricardo/figma-elementor-fidelity/main/demo/images/plus.svg"
+         },
+         "library": "svg"
+        },
+        "accordion_item_title_icon_active": {
+         "value": {
+          "id": 2,
+          "url": "https://raw.githubusercontent.com/flavioricardo/figma-elementor-fidelity/main/demo/images/minus.svg"
+         },
+         "library": "svg"
+        },
+        "title_tag": "h3",
+        "accordion_item_title_position_horizontal": "stretch",
+        "accordion_item_title_icon_position": "end",
+        "content_border_border": "none",
+        "default_state": "expanded",
+        "accordion_item_title_space_between": {
+         "unit": "px",
+         "size": 0,
+         "sizes": []
+        },
+        "accordion_item_title_distance_from_content": {
+         "unit": "px",
+         "size": 12,
+         "sizes": []
+        },
+        "icon_size": {
+         "unit": "px",
+         "size": 20,
+         "sizes": []
+        },
+        "normal_title_color": "#2B1638",
+        "hover_title_color": "#2B1638",
+        "active_title_color": "#2B1638",
+        "title_typography_typography": "custom",
+        "title_typography_font_size": {
+         "unit": "px",
+         "size": 22,
+         "sizes": []
+        },
+        "title_typography_line_height": {
+         "unit": "px",
+         "size": 32,
+         "sizes": []
+        },
+        "title_typography_letter_spacing": {
+         "unit": "px",
+         "size": 0,
+         "sizes": []
+        },
+        "title_typography_font_family": "Sofia Sans",
+        "title_typography_font_weight": "600",
+        "title_typography_font_size_mobile": {
+         "unit": "px",
+         "size": 18,
+         "sizes": []
+        },
+        "title_typography_line_height_mobile": {
+         "unit": "px",
+         "size": 26,
+         "sizes": []
+        },
+        "title_typography_letter_spacing_mobile": {
+         "unit": "px",
+         "size": 0,
+         "sizes": []
+        },
+        "_element_width": "initial",
+        "_element_custom_width": {
+         "unit": "px",
+         "size": 690,
+         "sizes": []
+        },
+        "_element_width_mobile": "initial",
+        "_element_custom_width_mobile": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        }
+       }
+      }
+     ],
+     "settings": {
+      "content_width": "boxed",
+      "flex_gap": {
+       "unit": "px",
+       "column": "24",
+       "row": "24",
+       "isLinked": true,
+       "size": 24
+      },
+      "padding": {
+       "unit": "px",
+       "top": "120",
+       "right": "40",
+       "bottom": "120",
+       "left": "40",
+       "isLinked": false
+      },
+      "padding_mobile": {
+       "unit": "px",
+       "top": "72",
+       "right": "20",
+       "bottom": "72",
+       "left": "20",
+       "isLinked": false
+      },
+      "css_classes": "fd-questions",
+      "_element_id": "questions",
+      "background_background": "classic",
+      "background_color": "#E8F5F1",
+      "boxed_width": {
+       "unit": "px",
+       "size": 1200,
+       "sizes": []
+      },
+      "padding_tablet": {
+       "unit": "px",
+       "top": "96",
+       "right": "40",
+       "bottom": "96",
+       "left": "40",
+       "isLinked": false
+      },
+      "flex_direction": "row",
+      "flex_direction_mobile": "column",
+      "flex_justify_content": "space-between",
+      "flex_align_items": "flex-start",
+      "flex_gap_mobile": {
+       "unit": "px",
+       "column": "24",
+       "row": "24",
+       "isLinked": true,
+       "size": 24
+      }
+     }
+    },
+    {
+     "id": "9835646",
+     "elType": "container",
+     "isInner": false,
+     "elements": [
+      {
+       "id": "25639c7",
+       "elType": "container",
+       "isInner": true,
+       "elements": [
+        {
+         "id": "44d0ceb",
+         "elType": "container",
+         "isInner": true,
+         "elements": [
+          {
+           "id": "64831d2",
+           "elType": "widget",
+           "widgetType": "heading",
+           "isInner": false,
+           "elements": [],
+           "settings": {
+            "_css_classes": "fd-closing-title",
+            "title": "Bring a hub.<br>Leave with a wheel.",
+            "header_size": "h2",
+            "title_color": "#FFFFFF",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 72,
+             "sizes": []
+            },
+            "typography_line_height": {
+             "unit": "px",
+             "size": 72,
+             "sizes": []
+            },
+            "typography_letter_spacing": {
+             "unit": "px",
+             "size": -0.5,
+             "sizes": []
+            },
+            "typography_font_family": "Sofia Sans Extra Condensed",
+            "typography_font_weight": "800",
+            "typography_font_size_mobile": {
+             "unit": "px",
+             "size": 48,
+             "sizes": []
+            },
+            "typography_line_height_mobile": {
+             "unit": "px",
+             "size": 48,
+             "sizes": []
+            },
+            "typography_letter_spacing_mobile": {
+             "unit": "px",
+             "size": 0,
+             "sizes": []
+            },
+            "_element_width": "initial",
+            "_element_custom_width": {
+             "unit": "px",
+             "size": 640,
+             "sizes": []
+            },
+            "_element_width_mobile": "initial",
+            "_element_custom_width_mobile": {
+             "unit": "%",
+             "size": 100,
+             "sizes": []
+            }
+           }
+          },
+          {
+           "id": "22f1280",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "isInner": false,
+           "elements": [],
+           "settings": {
+            "_css_classes": "fd-closing-hours",
+            "editor": "<p>Drop-off is open Tuesday to Saturday, 9 to 5.</p>",
+            "text_color": "#8ED4C5",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 18,
+             "sizes": []
+            },
+            "typography_line_height": {
+             "unit": "px",
+             "size": 28,
+             "sizes": []
+            },
+            "typography_letter_spacing": {
+             "unit": "px",
+             "size": 0,
+             "sizes": []
+            },
+            "typography_font_family": "Sofia Sans",
+            "typography_font_weight": "400",
+            "typography_font_size_mobile": {
+             "unit": "px",
+             "size": 16,
+             "sizes": []
+            },
+            "typography_line_height_mobile": {
+             "unit": "px",
+             "size": 26,
+             "sizes": []
+            },
+            "typography_letter_spacing_mobile": {
+             "unit": "px",
+             "size": 0,
+             "sizes": []
+            },
+            "_element_width": "initial",
+            "_element_custom_width": {
+             "unit": "px",
+             "size": 640,
+             "sizes": []
+            },
+            "_element_width_mobile": "initial",
+            "_element_custom_width_mobile": {
+             "unit": "%",
+             "size": 100,
+             "sizes": []
+            }
+           }
+          }
+         ],
+         "settings": {
+          "content_width": "full",
+          "flex_gap": {
+           "unit": "px",
+           "column": "16",
+           "row": "16",
+           "isLinked": true,
+           "size": 16
+          },
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": false
+          },
+          "padding_mobile": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": false
+          },
+          "css_classes": "fd-closing-text",
+          "width": {
+           "unit": "px",
+           "size": 640,
+           "sizes": []
+          },
+          "width_mobile": {
+           "unit": "%",
+           "size": 100,
+           "sizes": []
+          }
+         }
+        },
+        {
+         "id": "c6f1ecb",
+         "elType": "widget",
+         "widgetType": "button",
+         "isInner": false,
+         "elements": [],
+         "settings": {
+          "_css_classes": "fd-closing-button fd-arrow",
+          "text": "Book a build",
+          "link": {
+           "url": "mailto:hello@crosslace.example",
+           "is_external": "",
+           "nofollow": ""
+          },
+          "selected_icon": {
+           "value": {
+            "id": 1,
+            "url": "https://raw.githubusercontent.com/flavioricardo/figma-elementor-fidelity/main/demo/images/arrow.svg"
+           },
+           "library": "svg"
+          },
+          "icon_align": "row-reverse",
+          "icon_indent": {
+           "unit": "px",
+           "size": 12,
+           "sizes": []
+          },
+          "typography_typography": "custom",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 17,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "px",
+           "size": 24,
+           "sizes": []
+          },
+          "typography_letter_spacing": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "typography_font_family": "Sofia Sans",
+          "typography_font_weight": "600",
+          "typography_font_size_mobile": {
+           "unit": "px",
+           "size": 17,
+           "sizes": []
+          },
+          "typography_line_height_mobile": {
+           "unit": "px",
+           "size": 24,
+           "sizes": []
+          },
+          "typography_letter_spacing_mobile": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "button_text_color": "#2B1638",
+          "hover_color": "#2B1638",
+          "background_background": "classic",
+          "background_color": "#8ED4C5",
+          "button_background_hover_background": "classic",
+          "button_background_hover_color": "#FFFFFF",
+          "border_radius": {
+           "unit": "px",
+           "top": "28",
+           "right": "28",
+           "bottom": "28",
+           "left": "28",
+           "isLinked": false
+          },
+          "text_padding": {
+           "unit": "px",
+           "top": "16",
+           "right": "24",
+           "bottom": "16",
+           "left": "28",
+           "isLinked": false
+          },
+          "align_mobile": "justify",
+          "_element_width": "auto",
+          "_element_width_mobile": "inherit"
+         }
+        }
+       ],
+       "settings": {
+        "content_width": "full",
+        "flex_gap": {
+         "unit": "px",
+         "column": "48",
+         "row": "48",
+         "isLinked": true,
+         "size": 48
+        },
+        "padding": {
+         "unit": "px",
+         "top": "72",
+         "right": "72",
+         "bottom": "72",
+         "left": "72",
+         "isLinked": false
+        },
+        "padding_mobile": {
+         "unit": "px",
+         "top": "64",
+         "right": "20",
+         "bottom": "64",
+         "left": "20",
+         "isLinked": false
+        },
+        "css_classes": "fd-closing",
+        "background_background": "classic",
+        "background_color": "#2B1638",
+        "border_radius": {
+         "unit": "px",
+         "top": "32",
+         "right": "32",
+         "bottom": "32",
+         "left": "32",
+         "isLinked": false
+        },
+        "border_radius_mobile": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": false
+        },
+        "padding_tablet": {
+         "unit": "px",
+         "top": "48",
+         "right": "48",
+         "bottom": "48",
+         "left": "48",
+         "isLinked": false
+        },
+        "flex_direction": "row",
+        "flex_direction_mobile": "column",
+        "flex_justify_content": "space-between",
+        "flex_align_items": "center",
+        "flex_align_items_mobile": "flex-start",
+        "flex_gap_mobile": {
+         "unit": "px",
+         "column": "32",
+         "row": "32",
+         "isLinked": true,
+         "size": 32
+        }
+       }
+      }
+     ],
+     "settings": {
+      "content_width": "boxed",
+      "flex_gap": {
+       "unit": "px",
+       "column": "0",
+       "row": "0",
+       "isLinked": true,
+       "size": 0
+      },
+      "padding": {
+       "unit": "px",
+       "top": "120",
+       "right": "40",
+       "bottom": "120",
+       "left": "40",
+       "isLinked": false
+      },
+      "padding_mobile": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": false
+      },
+      "css_classes": "fd-closing-section",
+      "_element_id": "visit",
+      "boxed_width": {
+       "unit": "px",
+       "size": 1200,
+       "sizes": []
+      },
+      "padding_tablet": {
+       "unit": "px",
+       "top": "96",
+       "right": "40",
+       "bottom": "96",
+       "left": "40",
+       "isLinked": false
+      }
+     }
+    }
+   ],
+   "settings": {
+    "content_width": "full",
+    "flex_gap": {
+     "unit": "px",
+     "column": "0",
+     "row": "0",
+     "isLinked": true,
+     "size": 0
+    },
+    "padding": {
+     "unit": "px",
+     "top": "0",
+     "right": "0",
+     "bottom": "0",
+     "left": "0",
+     "isLinked": false
+    },
+    "padding_mobile": {
+     "unit": "px",
+     "top": "0",
+     "right": "0",
+     "bottom": "0",
+     "left": "0",
+     "isLinked": false
+    },
+    "css_classes": "fd-main",
+    "html_tag": "main"
+   }
+  },
+  {
+   "id": "f4f0261",
+   "elType": "container",
+   "isInner": false,
+   "elements": [
+    {
+     "id": "025ac83",
+     "elType": "widget",
+     "widgetType": "html",
+     "isInner": false,
+     "elements": [],
+     "settings": {
+      "_css_classes": "fd-footer-logo",
+      "_element_width": "auto",
+      "html": "<a class=\"fd-logo\" href=\"#top\"><svg class=\"fd-logo-mark\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M12 2A10 10 0 1 1 12 22A10 10 0 1 1 12 2ZM5 5L14 21M19 5L10 21M3 10.5H21\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span class=\"fd-logo-name\">Crosslace</span></a>"
+     }
+    },
+    {
+     "id": "bca5ce4",
+     "elType": "widget",
+     "widgetType": "text-editor",
+     "isInner": false,
+     "elements": [],
+     "settings": {
+      "_css_classes": "fd-footer-address",
+      "editor": "<p>14 Mill Lane, Unit 3</p>",
+      "text_color": "#5D4B68",
+      "typography_typography": "custom",
+      "typography_font_size": {
+       "unit": "px",
+       "size": 18,
+       "sizes": []
+      },
+      "typography_line_height": {
+       "unit": "px",
+       "size": 28,
+       "sizes": []
+      },
+      "typography_letter_spacing": {
+       "unit": "px",
+       "size": 0,
+       "sizes": []
+      },
+      "typography_font_family": "Sofia Sans",
+      "typography_font_weight": "400",
+      "typography_font_size_mobile": {
+       "unit": "px",
+       "size": 16,
+       "sizes": []
+      },
+      "typography_line_height_mobile": {
+       "unit": "px",
+       "size": 26,
+       "sizes": []
+      },
+      "typography_letter_spacing_mobile": {
+       "unit": "px",
+       "size": 0,
+       "sizes": []
+      },
+      "_element_width": "auto",
+      "_element_width_mobile": "auto"
+     }
+    },
+    {
+     "id": "0cc55ac",
+     "elType": "widget",
+     "widgetType": "text-editor",
+     "isInner": false,
+     "elements": [],
+     "settings": {
+      "_css_classes": "fd-footer-note",
+      "editor": "<p>Fictional shop, made for the figma-elementor-fidelity demo.</p>",
+      "text_color": "#5D4B68",
+      "typography_typography": "custom",
+      "typography_font_size": {
+       "unit": "px",
+       "size": 18,
+       "sizes": []
+      },
+      "typography_line_height": {
+       "unit": "px",
+       "size": 28,
+       "sizes": []
+      },
+      "typography_letter_spacing": {
+       "unit": "px",
+       "size": 0,
+       "sizes": []
+      },
+      "typography_font_family": "Sofia Sans",
+      "typography_font_weight": "400",
+      "typography_font_size_mobile": {
+       "unit": "px",
+       "size": 16,
+       "sizes": []
+      },
+      "typography_line_height_mobile": {
+       "unit": "px",
+       "size": 26,
+       "sizes": []
+      },
+      "typography_letter_spacing_mobile": {
+       "unit": "px",
+       "size": 0,
+       "sizes": []
+      },
+      "_element_width": "auto",
+      "_element_width_mobile": "auto"
+     }
+    }
+   ],
+   "settings": {
+    "content_width": "boxed",
+    "flex_gap": {
+     "unit": "px",
+     "column": "24",
+     "row": "24",
+     "isLinked": true,
+     "size": 24
+    },
+    "padding": {
+     "unit": "px",
+     "top": "0",
+     "right": "40",
+     "bottom": "72",
+     "left": "40",
+     "isLinked": false
+    },
+    "padding_mobile": {
+     "unit": "px",
+     "top": "48",
+     "right": "20",
+     "bottom": "48",
+     "left": "20",
+     "isLinked": false
+    },
+    "css_classes": "fd-footer",
+    "html_tag": "footer",
+    "boxed_width": {
+     "unit": "px",
+     "size": 1200,
+     "sizes": []
+    },
+    "flex_direction": "row",
+    "flex_direction_mobile": "column",
+    "flex_justify_content": "space-between",
+    "flex_align_items": "center",
+    "flex_align_items_mobile": "flex-start"
+   }
+  }
+ ],
+ "page_settings": {
+  "template": "elementor_canvas",
+  "hide_title": "yes"
+ },
+ "version": "0.4",
+ "title": "Crosslace",
+ "type": "page"
+}

@@ -7,12 +7,14 @@
 //   box?:  { x, y, w, h },            px, from the top left of the page
 //   type?: { family, size, weight, lineHeight, letterSpacing, webfont?: true },
 //   color?, background?,              any CSS color
+//   stroke?, fill?,                   icon colors, or "none"; select the <svg>
 //   accept?: { "box.h": "reason" }    known deviations, kept in the report
 // }] }
 // Only the given properties are checked. Boxes use the tolerance; type and color
 // must be equal. A selector must match exactly one visible element.
 window.measureFrame = function measureFrame(spec) {
   const KNOWN = { box: ['x', 'y', 'w', 'h'], type: ['family', 'size', 'weight', 'lineHeight', 'letterSpacing', 'webfont'] };
+  const COLORS = ['color', 'background', 'stroke', 'fill'];
   const ROUNDING = 0.05; // browsers and Figma round fractional type values differently
   const width = document.documentElement.clientWidth;
   if (spec.width !== width) throw new Error(`spec is for ${spec.width}, page is ${width}`);
@@ -49,9 +51,9 @@ window.measureFrame = function measureFrame(spec) {
       }
     }
     if (element.type?.family && element.type.webfont !== false) wanted.push(['type.webfont', 'loaded']);
-    for (const key of ['color', 'background']) {
+    for (const key of COLORS) {
       if (element[key] == null) continue;
-      if (!CSS.supports('color', element[key])) fail(`invalid color ${element[key]}`);
+      if (element[key] !== 'none' && !CSS.supports('color', element[key])) fail(`invalid color ${element[key]}`);
       wanted.push([key, element[key]]);
     }
     if (!wanted.length) fail('nothing to measure');
@@ -61,6 +63,15 @@ window.measureFrame = function measureFrame(spec) {
     }
     return wanted;
   }
+
+  /** An icon takes its color from its shapes. Shapes that differ are all listed. */
+  const shapeColors = (element, key) => {
+    const shapes = [...element.querySelectorAll('path, circle, ellipse, rect, line, polyline, polygon')]
+      .filter((shape) => !shape.closest('defs, clipPath, mask')); // Figma exports a white clip rect
+    const colors = new Set((shapes.length ? shapes : [element]).map((shape) => getComputedStyle(shape)[key]));
+    if (colors.size > 1) colors.delete('none');
+    return [...colors].join(' and ');
+  };
 
   function actualValues(element) {
     const rect = element.getBoundingClientRect(), style = getComputedStyle(element);
@@ -74,11 +85,15 @@ window.measureFrame = function measureFrame(spec) {
       'type.size': px(style.fontSize), 'type.weight': Number(style.fontWeight), 'type.lineHeight': px(style.lineHeight),
       'type.letterSpacing': style.letterSpacing === 'normal' ? 0 : px(style.letterSpacing),
       color: style.color, background: style.backgroundColor,
+      stroke: shapeColors(element, 'stroke'), fill: shapeColors(element, 'fill'),
     };
   }
 
   function compare(prop, expected, actual) {
-    if (prop === 'color' || prop === 'background') return { ok: pixel(expected) === pixel(actual), delta: null };
+    if (COLORS.includes(prop)) {
+      const comparable = [expected, actual].every((color) => CSS.supports('color', color));
+      return { ok: comparable ? pixel(expected) === pixel(actual) : expected === actual, delta: null };
+    }
     if (prop === 'type.family') return { ok: sameFamily(expected, actual), delta: null };
     if (typeof expected !== 'number' || typeof actual !== 'number') return { ok: expected === actual, delta: null };
     const delta = round(actual - expected);
