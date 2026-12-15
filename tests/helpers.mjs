@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 
-export const scripts = fileURLToPath(new URL('../skills/figma-elementor-fidelity/scripts/', import.meta.url));
+export const scripts = fileURLToPath(new URL('../skills/elementor-from-figma/scripts/', import.meta.url));
 const fixtures = fileURLToPath(new URL('./fixtures/', import.meta.url));
 
 /** Serves tests/fixtures; /moved redirects to page.html and /slow.svg answers after 300 ms. */

@@ -273,7 +273,7 @@
           "selected_icon": {
            "value": {
             "id": 1,
-            "url": "https://raw.githubusercontent.com/flavioricardo/figma-elementor-fidelity/main/demo/images/arrow.svg"
+            "url": "https://raw.githubusercontent.com/flavioricardo/elementor-from-figma/main/demo/images/arrow.svg"
            },
            "library": "svg"
           },
@@ -404,7 +404,7 @@
         "_css_classes": "fd-hero-wheel",
         "image": {
          "id": 5,
-         "url": "https://raw.githubusercontent.com/flavioricardo/figma-elementor-fidelity/main/demo/images/wheel-three-cross.svg",
+         "url": "https://raw.githubusercontent.com/flavioricardo/elementor-from-figma/main/demo/images/wheel-three-cross.svg",
          "alt": "",
          "source": "library",
          "size": ""
@@ -648,7 +648,7 @@
             "_css_classes": "fd-card-1-wheel",
             "image": {
              "id": 4,
-             "url": "https://raw.githubusercontent.com/flavioricardo/figma-elementor-fidelity/main/demo/images/wheel-radial.svg",
+             "url": "https://raw.githubusercontent.com/flavioricardo/elementor-from-figma/main/demo/images/wheel-radial.svg",
              "alt": "",
              "source": "library",
              "size": ""
@@ -965,7 +965,7 @@
             "_css_classes": "fd-card-2-wheel",
             "image": {
              "id": 6,
-             "url": "https://raw.githubusercontent.com/flavioricardo/figma-elementor-fidelity/main/demo/images/wheel-two-cross.svg",
+             "url": "https://raw.githubusercontent.com/flavioricardo/elementor-from-figma/main/demo/images/wheel-two-cross.svg",
              "alt": "",
              "source": "library",
              "size": ""
@@ -1282,7 +1282,7 @@
             "_css_classes": "fd-card-3-wheel",
             "image": {
              "id": 5,
-             "url": "https://raw.githubusercontent.com/flavioricardo/figma-elementor-fidelity/main/demo/images/wheel-three-cross.svg",
+             "url": "https://raw.githubusercontent.com/flavioricardo/elementor-from-figma/main/demo/images/wheel-three-cross.svg",
              "alt": "",
              "source": "library",
              "size": ""
@@ -2234,14 +2234,14 @@
         "accordion_item_title_icon": {
          "value": {
           "id": 3,
-          "url": "https://raw.githubusercontent.com/flavioricardo/figma-elementor-fidelity/main/demo/images/plus.svg"
+          "url": "https://raw.githubusercontent.com/flavioricardo/elementor-from-figma/main/demo/images/plus.svg"
          },
          "library": "svg"
         },
         "accordion_item_title_icon_active": {
          "value": {
           "id": 2,
-          "url": "https://raw.githubusercontent.com/flavioricardo/figma-elementor-fidelity/main/demo/images/minus.svg"
+          "url": "https://raw.githubusercontent.com/flavioricardo/elementor-from-figma/main/demo/images/minus.svg"
          },
          "library": "svg"
         },
@@ -2557,7 +2557,7 @@
           "selected_icon": {
            "value": {
             "id": 1,
-            "url": "https://raw.githubusercontent.com/flavioricardo/figma-elementor-fidelity/main/demo/images/arrow.svg"
+            "url": "https://raw.githubusercontent.com/flavioricardo/elementor-from-figma/main/demo/images/arrow.svg"
            },
            "library": "svg"
           },

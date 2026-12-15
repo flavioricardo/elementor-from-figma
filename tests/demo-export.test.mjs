@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const demo = (file) => fileURLToPath(new URL(`../demo/${file}`, import.meta.url));
-const IMAGES = 'https://raw.githubusercontent.com/flavioricardo/figma-elementor-fidelity/main/demo/images/';
+const IMAGES = 'https://raw.githubusercontent.com/flavioricardo/elementor-from-figma/main/demo/images/';
 const source = () => readFileSync(demo('home.json'), 'utf8');
 
 test('home.json is what the generator writes', () => {
@@ -51,7 +51,7 @@ test('the demo README repeats the measured numbers', () => {
 });
 
 test('the mobile menu closes when a link is chosen', async () => {
-  const { openPage } = await import('../skills/figma-elementor-fidelity/scripts/cdp.mjs');
+  const { openPage } = await import('../skills/elementor-from-figma/scripts/cdp.mjs');
   const header = JSON.parse(source()).content.find((element) => element.settings.css_classes === 'fd-header');
   const { html } = header.elements.find((element) => element.settings._css_classes === 'fd-header-menu').settings;
   const page = await openPage(`data:text/html,${encodeURIComponent(`<meta name="viewport" content="width=device-width">${html}`)}`, { width: 360 });

@@ -1,4 +1,4 @@
-# STATE — figma-elementor-fidelity
+# STATE — elementor-from-figma
 
 > **Convenção deste arquivo:** só fato vivo — o que é verdade hoje e o que está
 > aberto. Histórico de como chegamos aqui vive no `git log`. Ao fechar uma
@@ -8,8 +8,8 @@
 
 ## Status
 
-- **Fase:** 0.1.0 pronta. Instalação por plugin e por `npx skills` e importação da demo num WordPress limpo conferidas em 2026-12-15.
-- **No ar:** https://github.com/flavioricardo/figma-elementor-fidelity (público).
+- **Fase:** 0.2.0 pronta (nome trocado de `figma-elementor-fidelity` em 2026-12-15). Instalação por plugin e por `npx skills` e importação da demo num WordPress limpo conferidas em 2026-12-15.
+- **No ar:** https://github.com/flavioricardo/elementor-from-figma (público).
 
 ## Decisões
 

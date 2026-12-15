@@ -5,12 +5,12 @@ import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { openPage } from '../../skills/figma-elementor-fidelity/scripts/cdp.mjs';
+import { openPage } from '../../skills/elementor-from-figma/scripts/cdp.mjs';
 
 const url = process.argv[2];
 if (!url) throw new Error('usage: node make-results.mjs <url>');
 const path = (file) => fileURLToPath(new URL(file, import.meta.url));
-const script = (file) => path(`../../skills/figma-elementor-fidelity/scripts/${file}`);
+const script = (file) => path(`../../skills/elementor-from-figma/scripts/${file}`);
 const result = (file) => path(`../results/${file}`);
 const node = (...args) => spawnSync(process.execPath, args, { encoding: 'utf8', maxBuffer: 1e8 });
 // macOS and many Linux systems only have python3.

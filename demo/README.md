@@ -26,6 +26,9 @@ looking at them.
 Built with WordPress 7.2, Elementor 4.4.3 and Hello Elementor 3.5.2. Importing
 `home.json` into a clean site with the same versions gave the same result.
 
+The footer still shows `figma-elementor-fidelity`, the skill's name when the demo
+was made.
+
 ## Import it
 
 1. Turn on Elementor > Settings > Advanced > **Enable Unfiltered File Uploads**.

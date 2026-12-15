@@ -1,5 +1,5 @@
 {
-  "name": "figma-elementor-fidelity",
+  "name": "elementor-from-figma",
   "owner": {
     "name": "Flávio Meira",
     "url": "https://github.com/flavioricardo"
@@ -9,10 +9,10 @@
   },
   "plugins": [
     {
-      "name": "figma-elementor-fidelity",
+      "name": "elementor-from-figma",
       "source": "./",
       "description": "Build Elementor pages from Figma, measure the result against the design, and record every deviation. Includes WP-CLI and Chrome scripts for editing, measuring, screenshots, accessibility and migration checks.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "category": "design",
       "keywords": [
         "wordpress",
