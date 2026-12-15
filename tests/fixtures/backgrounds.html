@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<style>
+  body { margin: 0; }
+  div { height: 1000px; }
+  /* Like Elementor: the background stays off until the container is on screen. */
+  .photo { background-image: url(/slow.svg?element); }
+  .shade::before { content: ""; display: block; height: 100px; background-image: url(/slow.svg?pseudo); }
+  .lazy, .lazy::before { background-image: none !important; }
+  .hidden { display: none; background-image: url(/slow.svg?hidden); }
+</style>
+<div></div><div></div>
+<div class="photo lazy"></div>
+<div class="shade lazy"></div>
+<div class="hidden"></div>
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    for (const { isIntersecting, target } of entries) if (isIntersecting) target.classList.remove('lazy');
+  });
+  document.querySelectorAll('.lazy').forEach((element) => observer.observe(element));
+</script>

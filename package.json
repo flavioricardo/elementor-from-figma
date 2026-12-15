@@ -1,6 +1,6 @@
 {
   "name": "elementor-from-figma",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "Development tooling for the elementor-from-figma agent skill. Not published to npm.",
   "license": "MIT",

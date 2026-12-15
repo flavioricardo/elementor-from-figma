@@ -10,15 +10,22 @@
 //   stroke?, fill?,                   icon colors, or "none"; select the <svg>
 //   accept?: { "box.h": "reason" }    known deviations, kept in the report
 // }] }
-// Only the given properties are checked. Boxes use the tolerance; type and color
+// Only the given properties are checked, and any other key is refused. Boxes use the tolerance; type and color
 // must be equal. A selector must match exactly one visible element.
 window.measureFrame = function measureFrame(spec) {
   const KNOWN = { box: ['x', 'y', 'w', 'h'], type: ['family', 'size', 'weight', 'lineHeight', 'letterSpacing', 'webfont'] };
   const COLORS = ['color', 'background', 'stroke', 'fill'];
+  const SPEC = ['frame', 'width', 'tolerance', 'elements'];
+  const ELEMENT = ['name', 'selector', 'node', 'box', 'type', ...COLORS, 'accept'];
+  /** A typo, or a value this tool cannot check, must not pass as "nothing off". */
+  const refuseUnknown = (object, known, where) => {
+    for (const key of Object.keys(object)) if (!known.includes(key)) throw new Error(`${where}: unknown property ${key}`);
+  };
   const ROUNDING = 0.05; // browsers and Figma round fractional type values differently
   const width = document.documentElement.clientWidth;
   if (spec.width !== width) throw new Error(`spec is for ${spec.width}, page is ${width}`);
   if (!spec.elements?.length) throw new Error('spec has no elements');
+  refuseUnknown(spec, SPEC, 'spec');
 
   const round = (value) => Math.round(value * 100) / 100;
   const family = (value) => value.split(',')[0].trim().replace(/^["']|["']$/g, '');
@@ -43,6 +50,7 @@ window.measureFrame = function measureFrame(spec) {
   /** Lists [prop, expected] pairs and rejects specs that would silently check nothing. */
   function expectations(element) {
     const fail = (message) => { throw new Error(`${element.name}: ${message}`); };
+    refuseUnknown(element, ELEMENT, element.name);
     const wanted = [];
     for (const group of ['box', 'type']) {
       for (const [key, value] of Object.entries(element[group] ?? {})) {

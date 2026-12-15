@@ -31,30 +31,47 @@ function efw_backup_dir(): string {
 	return $dir;
 }
 
-/** Dumps both Elementor metas of a post to a dated JSON file. Returns the path. */
+/** Dumps both Elementor metas of a post to a new dated JSON file. Returns the path. */
 function efw_backup( int $id ): string {
-	$file = sprintf( '%s/elementor-%d-%s.json', efw_backup_dir(), $id, gmdate( 'Ymd-His' ) );
+	$base = sprintf( '%s/elementor-%d-%s', efw_backup_dir(), $id, gmdate( 'Ymd-His' ) );
+	$file = "$base.json";
+	// Two saves can fall in the same second: never write over an earlier backup.
+	for ( $n = 2; file_exists( $file ); $n++ ) {
+		$file = "$base-$n.json";
+	}
 	$dump = [
 		'post_id'                  => $id,
 		'date'                     => gmdate( 'c' ),
 		'_elementor_data'          => get_post_meta( $id, '_elementor_data', true ),
 		'_elementor_page_settings' => get_post_meta( $id, '_elementor_page_settings', true ),
 	];
-	if ( false === file_put_contents( $file, wp_json_encode( $dump, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) ) ) {
+	$json   = wp_json_encode( $dump, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
+	$handle = $json ? fopen( $file, 'x' ) : false;
+	if ( ! $handle || fwrite( $handle, $json ) !== strlen( $json ) || ! fclose( $handle ) ) {
 		WP_CLI::error( "backup failed: $file" );
 	}
 	return $file;
 }
 
-/** Restores a backup written by efw_backup(). */
+/** Restores a backup written by efw_backup(), after backing up what the page has now. */
 function efw_restore( string $file ): int {
 	$dump = json_decode( (string) file_get_contents( $file ), true );
-	if ( ! is_array( $dump ) || empty( $dump['post_id'] ) ) {
+	if ( ! is_array( $dump ) || empty( $dump['post_id'] ) || ! isset( $dump['_elementor_data'], $dump['_elementor_page_settings'] ) ) {
 		WP_CLI::error( "not an efw backup: $file" );
 	}
-	$id = (int) $dump['post_id'];
-	update_post_meta( $id, '_elementor_data', wp_slash( $dump['_elementor_data'] ) );
-	update_post_meta( $id, '_elementor_page_settings', wp_slash( $dump['_elementor_page_settings'] ?: [] ) );
+	$data = $dump['_elementor_data'];
+	// '' is a page that had no Elementor data when it was backed up.
+	if ( '' !== $data && ! is_array( is_string( $data ) ? json_decode( $data, true ) : $data ) ) {
+		WP_CLI::error( "the Elementor data in this backup is broken: $file" );
+	}
+	$id       = (int) $dump['post_id'];
+	$settings = $dump['_elementor_page_settings'] ?: [];
+	$current  = efw_backup( $id );
+	update_post_meta( $id, '_elementor_data', wp_slash( $data ) );
+	update_post_meta( $id, '_elementor_page_settings', wp_slash( $settings ) );
+	if ( get_post_meta( $id, '_elementor_data', true ) !== $data || get_post_meta( $id, '_elementor_page_settings', true ) !== $settings ) {
+		WP_CLI::error( "read-back mismatch on post $id — its content before this restore is in $current" );
+	}
 	return $id;
 }
 
