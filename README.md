@@ -110,7 +110,7 @@ There is no telemetry, no account and no npm dependency.
 
 I'm Flávio Meira, a front-end and WordPress developer. I take freelance WordPress
 work, such as Figma to Elementor builds:
-[message me on LinkedIn](https://www.linkedin.com/in/flavioricardo/).
+[write to me at fmeira.dev](https://fmeira.dev/#contact).
 
 Found a bug or a trap that is missing?
 [Open an issue](https://github.com/flavioricardo/figma-elementor-fidelity/issues).
