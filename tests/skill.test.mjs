@@ -56,3 +56,31 @@ test('referenced files exist', () => {
     }
   }
 });
+
+test('15 linkable traps', () => {
+  const traps = read(join(skill, 'references/css-traps.md'));
+  const entries = [...traps.matchAll(/^<a id="([a-z0-9-]+)"><\/a>\n\n### .+\n([\s\S]*?)(?=^<a id=|(?![\s\S]))/gm)];
+  const ids = entries.map(([, id]) => id);
+  assert.equal(ids.length, 15);
+  assert.equal(traps.match(/^### /gm).length, 15);
+  assert.equal(new Set(ids).size, 15);
+  for (const id of ['stroke-icons', 'boxed-container-padding', 'stale-cache']) assert.ok(ids.includes(id), id);
+  for (const [, id, body] of entries) {
+    for (const part of ['Symptom', 'Cause', 'Fix']) assert.ok(body.includes(`**${part}:**`), `${id} has no ${part}`);
+  }
+});
+
+test('trap links resolve', () => {
+  const traps = read(join(skill, 'references/css-traps.md'));
+  for (const file of markdown) {
+    for (const [, id] of read(file).matchAll(/css-traps\.md#([\w-]+)/g)) assert.ok(traps.includes(`<a id="${id}">`), `${file}: #${id}`);
+  }
+});
+
+test('no pixel-perfect promise', () => {
+  for (const file of files) assert.doesNotMatch(read(file), /pixel[- ]perfect/i, file);
+});
+
+test('keeps Elementor triggers', () => {
+  for (const word of ['Figma', 'Elementor', 'WordPress', 'cache']) assert.ok(field('description').includes(word), word);
+});
