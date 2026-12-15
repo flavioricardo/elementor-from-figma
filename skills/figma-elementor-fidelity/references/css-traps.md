@@ -82,10 +82,13 @@ the list with a loop when it is long.
 **Symptom:** recoloring an arrow or check icon does nothing, or fills it solid.
 
 **Cause:** the icon is an open path drawn with `stroke` and `fill="none"`.
-Setting `fill` on the path fills the open shape.
+Setting `fill` on the path fills the open shape. The Button widget does it by
+itself: its hover text color is also applied as `fill` on the icon's `svg`.
 
-**Fix:** recolor with `path { stroke: ... }` and leave `fill` alone. Check every
-button and icon, in the default and `:hover` states, the first time you see it.
+**Fix:** recolor with `path { stroke: ... }` and leave `fill` alone. In a button,
+add `fill: none !important` on the `svg`, or the arrow fills up on hover only.
+Put `stroke` and `fill` of each icon in the measurement spec, and look at every
+button and icon in the `:hover` state, which the spec does not cover.
 
 <a id="icon-stroke-scaling"></a>
 

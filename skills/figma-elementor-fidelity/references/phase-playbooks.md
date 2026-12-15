@@ -66,6 +66,12 @@ desktop layout "shrunk". Scope every fix `@media(max-width:<bp>)` /
 a structural data edit (adding/removing widgets) renders on BOTH breakpoints;
 hide per-breakpoint when only one design wants it.
 
+**A clean spec only proves the width it measured.** A column that is 320px in a
+360px frame fills the screen: build it as `100%`, not `320px`, or it stays narrow
+on a 412px phone while the spec still passes. Once both frames are clean, run
+`scripts/shoot.mjs` at 320, 412, 768, 1024 and 1280 too: it reports horizontal
+overflow, and the captures show columns that did not grow or shrink.
+
 ### Elementor traps
 
 Read [css-traps.md](css-traps.md) before styling the first section: 14 CSS traps
