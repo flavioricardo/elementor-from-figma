@@ -138,3 +138,11 @@ test('CLI --md prints a table', async () => {
   assert.ok(stdout.includes('| Box \\| main | box.w | 300 | 300 | 0 | ok |'), stdout);
   assert.ok(stdout.includes('| Box \\| main | box.h | 70 | 80 | 10 | accepted: longer copy |'), stdout);
 });
+
+test('a key the tool does not know is refused, not ignored', async () => {
+  const known = { name: 'Title', selector: '.title', type: { size: 56 } };
+  for (const key of ['colour', 'radius', 'padding', 'Box']) {
+    await assert.rejects(measure(spec({ ...known, [key]: 1 })), new RegExp(`Title: unknown property ${key}`));
+  }
+  await assert.rejects(measure({ ...spec(known), tolerence: 5 }), /spec: unknown property tolerence/);
+});

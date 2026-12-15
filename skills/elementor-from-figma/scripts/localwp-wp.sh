@@ -56,4 +56,24 @@ else
   ini+=(-d "mysqli.default_socket=$sock" -d "pdo_mysql.default_socket=$sock")
 fi
 
-exec "$php" "${ini[@]}" "$phar" --path="$path/app/public" "$@"
+args=("$@"); public="$path/app/public"
+if [ "$plat" = win64 ]; then
+  # Git Bash rewrites every argument that starts with "/" for a Windows program:
+  # `search-replace <old> /wp-content` would write C:/Program Files/Git/wp-content
+  # to the database. Turn that off and convert only real file paths.
+  export MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*'
+  winpath() {
+    case "$1" in /*) ;; *) printf '%s' "$1"; return ;; esac
+    local parent; parent=$(dirname -- "$1")
+    if [ -f "$1" ] || { [ "$parent" != / ] && [ -d "$parent" ]; }; then cygpath -m -- "$1"; else printf '%s' "$1"; fi
+  }
+  phar=$(winpath "$phar"); public=$(winpath "$public")
+  for i in "${!args[@]}"; do
+    case "${args[i]}" in
+      --*=/*) args[i]="${args[i]%%=*}=$(winpath "${args[i]#*=}")" ;;
+      /*) args[i]=$(winpath "${args[i]}") ;;
+    esac
+  done
+fi
+
+exec "$php" "${ini[@]}" "$phar" --path="$public" ${args[@]+"${args[@]}"}

@@ -61,8 +61,8 @@ doesn't this section match the design?", "the client still sees the old version"
 ## What it does
 
 - **Extracts** the exact values of each Figma layer into a spec.
-- **Builds** in Elementor, section by section. It asks before it changes the site
-  and backs up page data before each write.
+- **Builds** in Elementor, section by section. It asks before it changes the site.
+  The bundled WP-CLI scripts back up the page before each write.
 - **Measures** the page at the width of each frame, and captures it for your review.
 - **Checks before launch:** accessibility, horizontal overflow, caches, old
   addresses left in Elementor data, and search engines still blocked.

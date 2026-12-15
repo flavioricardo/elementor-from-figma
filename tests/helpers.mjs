@@ -11,7 +11,7 @@ const fixtures = fileURLToPath(new URL('./fixtures/', import.meta.url));
 export async function serve() {
   const server = createServer(async (request, response) => {
     if (request.url === '/moved') return response.writeHead(302, { location: '/page.html' }).end();
-    if (request.url === '/slow.svg') {
+    if (request.url.split('?')[0] === '/slow.svg') {
       await new Promise((resolve) => setTimeout(resolve, 300));
       return response.writeHead(200, { 'content-type': 'image/svg+xml' })
         .end('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="red"/></svg>');

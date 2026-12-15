@@ -33,6 +33,14 @@ test('waits for lazy images', async () => {
   } finally { await page.close(); }
 });
 
+test('waits for backgrounds that start loading during the scroll', async () => {
+  const page = await open(`${site.url}/backgrounds.html`, { width: 1440 });
+  try {
+    const loaded = await page.evaluate('performance.getEntriesByType("resource").filter((entry) => entry.name.includes("slow.svg")).map((entry) => new URL(entry.name).search).sort()');
+    assert.deepEqual([...new Set(loaded)], ['?element', '?pseudo']);
+  } finally { await page.close(); }
+});
+
 test('evaluate rejects when the page throws', async () => {
   const page = await open(`${site.url}/page.html`, { width: 1440 });
   try {

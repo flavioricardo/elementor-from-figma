@@ -89,8 +89,8 @@ export async function connect(port) {
   };
 }
 
-// Runs in the page: scrolls through it, then waits for images, fonts and
-// entrance animations, so a capture never shows a half-loaded page.
+// Runs in the page: scrolls through it, then waits for images, backgrounds, fonts
+// and entrance animations, so a capture never shows a half-loaded page.
 async function settle() {
   const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
   for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight) {
@@ -106,6 +106,15 @@ async function settle() {
       image.addEventListener('error', resolve, { once: true });
     });
   }));
+  // Elementor turns on the backgrounds further down only during the scroll above,
+  // and document.images does not list them.
+  const backgrounds = new Set([...document.querySelectorAll('*')]
+    .filter((element) => element.getClientRects().length)
+    .flatMap((element) => [null, '::before', '::after'].map((pseudo) => getComputedStyle(element, pseudo).backgroundImage))
+    .flatMap((value) => [...value.matchAll(/url\("((?:[^"\\]|\\.)*)"\)/g)].map((match) => match[1].replace(/\\(.)/g, '$1'))));
+  await Promise.all([...backgrounds].map((source) => new Promise((resolve) => {
+    Object.assign(new Image(), { onload: resolve, onerror: resolve, src: source });
+  })));
   await document.fonts.ready;
   await Promise.all(document.getAnimations()
     .filter((animation) => animation.playState === 'running' && Number.isFinite(animation.effect?.getComputedTiming().endTime))
@@ -149,7 +158,7 @@ export async function openPage(url, { width, height = 900 }) {
     if (laidOut !== width) {
       throw new Error(`${url}: asked ${width}, page laid out at ${laidOut} (is <meta name="viewport"> missing?)`);
     }
-    await withTimeout(evaluate(`(${settle})()`), SETTLE_TIMEOUT, 'images, fonts and animations');
+    await withTimeout(evaluate(`(${settle})()`), SETTLE_TIMEOUT, 'images, backgrounds, fonts and animations');
 
     return {
       url: await evaluate('location.href'),
