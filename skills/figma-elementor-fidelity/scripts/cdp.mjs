@@ -64,7 +64,7 @@ async function launch() {
 }
 
 /** Opens a tab and a protocol connection to it: { send, on, close }. */
-async function connect(port) {
+export async function connect(port) {
   // A new tab, because the initial one may not be listed yet right after launch.
   const response = await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' });
   const socket = new WebSocket((await response.json()).webSocketDebuggerUrl);
