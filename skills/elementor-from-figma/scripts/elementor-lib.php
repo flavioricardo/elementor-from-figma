@@ -2,8 +2,8 @@
 /**
  * Helpers for editing Elementor pages through `wp eval-file`.
  *
- * In your own eval-file: require __DIR__ . '/elementor-lib.php';
- * (WP-CLI rewrites __DIR__ to the file's real directory.)
+ * In your own eval-file, use the full path, because your file is not in this folder:
+ *   require '/path/to/skills/elementor-from-figma/scripts/elementor-lib.php';
  *
  *   $data = efw_get_data( 42 );
  *   $el   = &efw_find_or_fail( $data, 'hero01' );
@@ -33,6 +33,9 @@ function efw_backup_dir(): string {
 
 /** Dumps both Elementor metas of a post to a new dated JSON file. Returns the path. */
 function efw_backup( int $id ): string {
+	if ( ! get_post( $id ) ) {
+		WP_CLI::error( "post $id does not exist" );
+	}
 	$base = sprintf( '%s/elementor-%d-%s', efw_backup_dir(), $id, gmdate( 'Ymd-His' ) );
 	$file = "$base.json";
 	// Two saves can fall in the same second: never write over an earlier backup.

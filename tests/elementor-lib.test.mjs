@@ -11,7 +11,7 @@ import { scripts } from './helpers.mjs';
 const php = process.env.PHP ?? 'php';
 const missing = !process.env.CI && spawnSync(php, ['-v']).error ? 'PHP not found' : false;
 
-test('a backup is never overwritten and a restore never loses the page', { skip: missing }, () => {
+test('backups, restores and CSS changes are safe', { skip: missing }, () => {
   const dir = mkdtempSync(join(tmpdir(), 'efw-'));
   try {
     const result = spawnSync(php, ['-d', 'display_errors=stderr', fileURLToPath(new URL('./fixtures/elementor-lib.php', import.meta.url)), join(scripts, 'elementor-lib.php')],
@@ -23,6 +23,11 @@ test('a backup is never overwritten and a restore never loses the page', { skip:
       restore_saved_later_work: true,
       refused: { 'no data': true, 'no settings': true, 'broken data': true },
       back_to_empty: true,
+      wrong_id_refused: true,
+      wrong_id_clean: true,
+      no_elementor_data_warns: true,
+      free_elementor_warns: true,
+      pro_is_appended: true,
     });
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });

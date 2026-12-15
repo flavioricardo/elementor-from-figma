@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.2 (2026-12-15)
+
+- A font counts as loaded only if one of its files loads. A copy installed on your
+  computer no longer hides a missing file.
+- A page that redirects to an error page now fails, and a page that never answers
+  fails after 30 seconds.
+- `shoot.mjs` and `measure.mjs` report redirects and images that did not load.
+- The page scripts refuse a post ID that does not exist.
+- `elementor-css-append.php` warns when Elementor Pro is not active.
+- `warm.sh` exits 1 if any URL failed.
+- The docs show how to load `elementor-lib.php` from a file outside the skill folder.
+- If you run `measureFrame(spec)` in DevTools, put `await` before it.
+
 ## 0.2.1 (2026-12-15)
 
 Update if you use the WP-CLI scripts: the first three fixes protect page data.

@@ -7,9 +7,10 @@ import { join } from 'node:path';
 export const scripts = fileURLToPath(new URL('../skills/elementor-from-figma/scripts/', import.meta.url));
 const fixtures = fileURLToPath(new URL('./fixtures/', import.meta.url));
 
-/** Serves tests/fixtures; /moved redirects to page.html and /slow.svg answers after 300 ms. */
+/** Serves tests/fixtures; /moved redirects to page.html, /slow.svg answers after 300 ms and /silent never does. */
 export async function serve() {
   const server = createServer(async (request, response) => {
+    if (request.url === '/silent') return;
     if (request.url === '/moved') return response.writeHead(302, { location: '/page.html' }).end();
     if (request.url.split('?')[0] === '/slow.svg') {
       await new Promise((resolve) => setTimeout(resolve, 300));
@@ -24,7 +25,7 @@ export async function serve() {
     }
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-  return { url: `http://127.0.0.1:${server.address().port}`, close: () => new Promise((resolve) => server.close(resolve)) };
+  return { url: `http://127.0.0.1:${server.address().port}`, close: () => new Promise((resolve) => { server.close(resolve); server.closeAllConnections(); }) };
 }
 
 /** Runs a bundled script with node and collects its output. */

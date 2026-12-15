@@ -90,7 +90,8 @@ export async function connect(port) {
 }
 
 // Runs in the page: scrolls through it, then waits for images, backgrounds, fonts
-// and entrance animations, so a capture never shows a half-loaded page.
+// and entrance animations, so a capture never shows a half-loaded page. Returns the
+// addresses of the visible images that failed to load.
 async function settle() {
   const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
   for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight) {
@@ -111,22 +112,27 @@ async function settle() {
   const backgrounds = new Set([...document.querySelectorAll('*')]
     .filter((element) => element.getClientRects().length)
     .flatMap((element) => [null, '::before', '::after'].map((pseudo) => getComputedStyle(element, pseudo).backgroundImage))
-    .flatMap((value) => [...value.matchAll(/url\("((?:[^"\\]|\\.)*)"\)/g)].map((match) => match[1].replace(/\\(.)/g, '$1'))));
+    .flatMap((value) => [...value.matchAll(/url\("((?:[^"\\]|\\.)+)"\)/g)].map((match) => match[1].replace(/\\(.)/g, '$1'))));
+  const failed = new Set([...document.images]
+    .filter((image) => image.currentSrc && image.complete && !image.naturalWidth && image.getClientRects().length)
+    .map((image) => image.currentSrc));
   await Promise.all([...backgrounds].map((source) => new Promise((resolve) => {
-    Object.assign(new Image(), { onload: resolve, onerror: resolve, src: source });
+    Object.assign(new Image(), { onload: resolve, onerror: () => { failed.add(source); resolve(); }, src: source });
   })));
   await document.fonts.ready;
   await Promise.all(document.getAnimations()
     .filter((animation) => animation.playState === 'running' && Number.isFinite(animation.effect?.getComputedTiming().endTime))
     .map((animation) => animation.finished.catch(() => {})));
+  return [...failed];
 }
 
 /**
  * Opens a URL at an exact layout width and waits until it is fully rendered.
  * Throws if the page cannot be loaded or is laid out at another width.
- * Page: { url, overflow, evaluate(expression), screenshot(file, height?), close() }
+ * Page: { url, notes, overflow, evaluate(expression), screenshot(file, height?), close() }
+ * `notes` lists what the reader must know: a redirect, images that did not load.
  */
-export async function openPage(url, { width, height = 900 }) {
+export async function openPage(url, { width, height = 900, loadTimeout = LOAD_TIMEOUT }) {
   const chrome = await launch();
   let session;
   const close = async () => { session?.close(); await chrome.stop(); };
@@ -139,18 +145,26 @@ export async function openPage(url, { width, height = 900 }) {
       return result.value;
     };
 
-    let status = 0;
-    on('Network.responseReceived', ({ type, response }) => { if (type === 'Document' && !status) status = response.status; });
+    // The last document of each frame: a page can redirect after it has loaded.
+    const documents = new Map();
+    on('Network.responseReceived', ({ type, response, frameId }) => { if (type === 'Document') documents.set(frameId, response); });
     await send('Page.enable');
     await send('Network.enable');
     await send('Security.setIgnoreCertificateErrors', { ignore: true }); // local sites use self-signed certificates
     await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 768 });
 
     const loaded = new Promise((resolve) => on('Page.loadEventFired', resolve));
-    const { errorText } = await send('Page.navigate', { url });
-    if (errorText) throw new Error(`${url}: ${errorText}`);
-    await withTimeout(loaded, LOAD_TIMEOUT, `${url} to load`);
-    if (status >= 400) throw new Error(`${url}: HTTP ${status}`);
+    // Page.navigate itself waits for the first bytes of the response.
+    const mainFrame = await withTimeout(send('Page.navigate', { url }).then(async ({ errorText, frameId }) => {
+      if (errorText) throw new Error(`${url}: ${errorText}`);
+      await loaded;
+      return frameId;
+    }), loadTimeout, `${url} to load`);
+    const refuseErrorPage = () => {
+      const { status, url: address } = documents.get(mainFrame) ?? {};
+      if (status >= 400) throw new Error(`${address}: HTTP ${status}`);
+    };
+    refuseErrorPage();
 
     // Not innerWidth: on mobile it grows with content that overflows sideways,
     // which is a defect of the page to report, not a wrong layout width.
@@ -158,10 +172,17 @@ export async function openPage(url, { width, height = 900 }) {
     if (laidOut !== width) {
       throw new Error(`${url}: asked ${width}, page laid out at ${laidOut} (is <meta name="viewport"> missing?)`);
     }
-    await withTimeout(evaluate(`(${settle})()`), SETTLE_TIMEOUT, 'images, backgrounds, fonts and animations');
+    const failed = await withTimeout(evaluate(`(${settle})()`), SETTLE_TIMEOUT, 'images, backgrounds, fonts and animations');
+
+    const finalUrl = await evaluate('location.href');
+    refuseErrorPage();
 
     return {
-      url: await evaluate('location.href'),
+      url: finalUrl,
+      notes: [
+        ...(finalUrl === new URL(url).href ? [] : [`redirected to ${finalUrl}`]),
+        ...(failed.length ? [`${failed.length} image${failed.length > 1 ? 's' : ''} did not load: ${failed.join(' ')}`] : []),
+      ],
       overflow: await evaluate('document.documentElement.scrollWidth') - width,
       evaluate,
       /** Saves a PNG of the whole page, or of its first `clipHeight` pixels. */

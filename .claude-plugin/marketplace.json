@@ -12,7 +12,7 @@
       "name": "elementor-from-figma",
       "source": "./",
       "description": "Build Elementor pages from Figma, measure the result against the design, and record every deviation. Includes WP-CLI and Chrome scripts for editing, measuring, screenshots, accessibility and migration checks.",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "category": "design",
       "keywords": [
         "wordpress",
