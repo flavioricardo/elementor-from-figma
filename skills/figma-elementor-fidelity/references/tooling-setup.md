@@ -88,9 +88,12 @@ which HTML the user is actually being served.
 ## Visual verification kit
 
 - **Renderer of record: headless Chrome.** Browser panes/emulators can be stuck
-  at a wrong width or zoom. `scripts/shoot.sh <dir> <url> 1440x3000 360x3000`
-  (finds Chrome on Windows/macOS/Linux; captures the window, so size the
-  height to the page). Compare against the Figma frame export per section.
+  at a wrong width or zoom, and so can `chrome --window-size=360`: Chrome has a
+  minimum window width (500px on Windows), so the "mobile" image is a cropped
+  500px layout. `node scripts/shoot.mjs <dir> <url>` sets the width through the
+  DevTools Protocol, captures the full page at 1440 and 360, and fails if the
+  page is laid out at any other width. Compare against the Figma frame export
+  per section.
 - **Numbers from the DOM, pixels from screenshots.** Measure boxes with
   `getBoundingClientRect`/`getComputedStyle` in a driven browser — EXCEPT:
   - `getComputedStyle(container).backgroundImage` may report `none` while the
@@ -107,7 +110,7 @@ which HTML the user is actually being served.
   - To measure text width, use a rendered element (`getBoundingClientRect`),
     NOT `canvas.measureText` — it ignores `letter-spacing`.
 - **Prove "zero visual impact" with a pixel-diff**, not by eyeballing: capture
-  before/after screenshots (`shoot.sh`) and run
+  before/after screenshots (`shoot.mjs`) and run
   `scripts/pixel-diff.py before.png after.png diff.png` — "identical" (exit 0)
   = 0 changed pixels; otherwise it prints the changed bbox and marks it red.
   This is the acceptance test for a11y/refactor batches that must not alter

@@ -166,6 +166,7 @@ Tooling specifics (current MCP stack, config samples, troubleshooting):
 ## Bundled scripts (`scripts/`, relative to this skill)
 
 PHP files run with `wp eval-file <file> <args>` (via `localwp-wp.sh` on Local).
+`.mjs` files run with `node` (22+) and need Chrome.
 
 | Script | Does |
 |---|---|
@@ -176,7 +177,8 @@ PHP files run with `wp eval-file <file> <args>` (via `localwp-wp.sh` on Local).
 | `elementor-css-append.php <id> <marker> <css-file>` | Marker-guarded append to page custom_css (exact-marker match), lists legacy markers/@media, backs up, flushes |
 | `elementor-flush.php` | Elementor CSS + element cache + object cache + every page-cache plugin found (Breeze, WP-Optimize, Rocket, LiteSpeed, W3TC, Super Cache, SiteGround, Fastest, Autoptimize) |
 | `warm.sh <url>…` | 2 hits per clean URL, prints cache headers/footer; refuses query strings |
-| `shoot.sh <dir> <url> [WxH…]` | Headless Chrome screenshots at the reference widths |
+| `shoot.mjs <dir> <url> [W[xH]…]` | Full-page Chrome screenshots at the exact reference widths (default 1440 and 360); fails if the page is laid out at another width |
+| `cdp.mjs` | Shared module behind the Node scripts: opens a page in Chrome at an exact width |
 | `pixel-diff.py a.png b.png [diff.png]` | "identical" or changed bbox + pixel count — the zero-visual-impact proof |
 | `spacing-sweep.js` | Run in the page: y/height/gap/padding per top-level section (header, page, footer) + horizontal overflow |
 | `a11y-audit.js` | Run in the page: lang, landmarks, headings, alt, labels, unnamed/mouse-only interactive, icon targets <24px, contrast |

@@ -108,7 +108,7 @@ system from the Figma master canvas coordinates (frame margins, first-section
 landing Y, inter-section gaps), then run `scripts/spacing-sweep.js` in the
 page at each reference width: per top-level section (header, page, footer)
 `y/h/gapAbove/padding/inner padding`, plus horizontal overflow. Numbers, not
-eyeballs. Headless screenshots of every page at both widths (`shoot.sh`),
+eyeballs. Headless screenshots of every page at both widths (`shoot.mjs`),
 stitched into contact sheets, for the visual pass.
 
 **Regression rule:** after ANY fix batch, re-verify the OTHER breakpoint and at
