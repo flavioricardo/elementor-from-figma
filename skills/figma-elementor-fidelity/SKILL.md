@@ -1,0 +1,244 @@
+---
+name: figma-elementor-fidelity
+description: >-
+  Use when building, redesigning, laying out, or fixing a WordPress/Elementor
+  site — especially with Figma designs, MCP servers, theme builder, global
+  styles, or a design-to-Elementor handoff. Also use for fidelity/QA passes,
+  "user still sees the old version" cache mysteries, and CSS override debugging
+  on an existing Elementor build. Trigger even when the user does not say "MCP"
+  or "skill": "build my WordPress site", "turn my Figma into Elementor", "help
+  me lay out these pages in Elementor", "connect Claude to my WP site". Do NOT
+  use for plain content writing with no layout/building component, or for
+  non-WordPress site builders.
+license: MIT
+metadata:
+  version: "0.1.0"
+---
+
+# WordPress + Elementor + Figma Interactive Build Workflow
+
+## What this skill is for
+
+This skill turns Claude into a **build partner** for a WordPress/Elementor site, not
+an autopilot. The site is constructed **interactively**: Claude walks the user
+through numbered phases, and at each phase it (1) asks targeted configuration
+questions, (2) renders a **decision artifact** that records the answers, and
+(3) waits for explicit confirmation before running any action that mutates the
+site.
+
+WordPress tooling has broad, real access to the site — pages, global settings,
+plugins, the database. A wrong assumption executed silently can damage a live
+site. The governing principle: **surface every decision, confirm, then act.**
+
+## Core operating principles (apply in every phase)
+
+1. **Staging/local first, always.** Never point mutation tools at a production
+   site until the flow has been validated on staging or a local clone. Confirm
+   which environment the user is on before the first write.
+2. **Search before you configure.** The WordPress MCP ecosystem changes on a
+   scale of months (plugins get deprecated, endpoints move, APIs land in core).
+   NEVER generate plugin names, package names, endpoint URLs, or `.mcp.json`
+   samples from memory. In Phase 0, web-search the current canonical plugin and
+   proxy, and verify package existence (npm registry, GitHub release assets)
+   before handing the user install commands. Config produced from memory is a
+   bug, not a draft.
+3. **Ask before you assume.** If a configuration value (colors, breakpoints,
+   container widths, plugin choices, credential scope) is not already known, ask.
+   Group related questions into one coherent set.
+4. **One decision artifact per phase.** Each phase ends with a rendered Markdown
+   "config card" capturing what was decided. If the project keeps a decision
+   log, the card's decisions and pending actions get committed there — the log
+   is the canonical record, chat is not.
+5. **Confirm, then execute.** Read/inspect tools before write tools. Never chain
+   destructive actions without a checkpoint.
+6. **Validate the write path in Phase 0, not Phase 3.** Discovering the MCP
+   server exposes only read abilities *after* promising an MCP-driven build is a
+   planning failure. Before closing Phase 0, list the discovered
+   tools/abilities and confirm at least one write path exists for pages/content.
+   Check write paths in this order and record which one the build uses:
+   (a) **Elementor's official MCP** (since 2026-09: Elementor + Pro ≥ 4.3,
+   wp-admin → Elementor → Elementor MCP). It builds **Atomic (V4) elements**,
+   global classes and variables — confirm via discovery that it can edit the
+   element types the site actually uses (classic widgets/containers may not be
+   covered). (b) Other abilities exposed through the WordPress MCP Adapter.
+   (c) Fallback: Claude Code + WP-CLI editing `_elementor_data` with the
+   bundled `scripts/` (backup, write, flush built in).
+7. **Verify with scripts, not eyeballs — and reuse the bundled ones.** At every
+   checkpoint that depends on machine state, run (or hand the user) a script
+   that prints ✅/❌ per check instead of asking them to inspect manually.
+   Before writing a new script, check `scripts/` (table below): the mechanical
+   procedures of this workflow already exist there, tested. Rewriting them per
+   project is where the subtle bugs come back.
+8. **Build in slices.** Section-by-section, page-by-page. After each slice, the
+   user reviews in the live Elementor editor before the next.
+9. **Pixel-perfect is the target, not "close enough."** Every slice is built to
+   match the Figma frame exactly at the design's reference widths (desktop and
+   mobile): spacing, sizes, typography scale, radii, colors via tokens, and
+   alignment are taken from the extracted node values — never eyeballed.
+   Any intentional deviation (technical constraint, missing asset, client
+   request) is written in the build log with its reason; undocumented
+   deviation is a defect.
+10. **Claude reviews its own work visually, in the browser, and fixes it.**
+   The human is the last reviewer, not the first. After writing a slice,
+   Claude opens the rendered page in a browser tool (e.g. Claude in Chrome or
+   any available browser/screenshot MCP), captures it at the desktop and
+   mobile reference widths, and compares against the Figma node screenshot.
+   Differences found (spacing, type, color, alignment, wrapping) are fixed
+   and re-verified in further iterations — repeat until the render matches or
+   the remaining gap is documented as an intentional deviation. Only then is
+   the slice handed to the user for review. If no browser tool is available
+   in the session, say so and ask the user for a screenshot instead of
+   skipping the visual check.
+11. **Discover, don't guess, tool names.** Call MCP discovery first; never
+   hardcode a tool name or widget schema from memory.
+12. **Flush the whole cache stack after every write, then warm with CLEAN
+   URLs.** Elementor caches compiled CSS (meta + files) and page-cache plugins
+   (often two at once) cache full HTML; query-string URLs bypass page caches,
+   so a `?warm=` hit warms nothing. A user seeing the pre-fix page while your
+   DOM measures correct means a missed cache layer, not a layout bug.
+   `scripts/elementor-flush.php` then `scripts/warm.sh <clean urls>`.
+13. **A fix that worked once is a rule, not a memory.** When a root cause is
+   found (e.g. stroke-drawn icons must be recolored via `stroke`, never
+   `fill`), immediately audit every sibling element/page/state for the same
+   pattern — same-session. Recurring bugs you already solved are the most
+   expensive kind; the traps table in `references/phase-playbooks.md` (Phase 3)
+   exists to be checked BEFORE styling work, not after the bug.
+
+## Environment note (read before Phase 0)
+
+MCP work happens where MCP servers are configured — typically **Claude Code,
+Claude Desktop, or Cowork**. Web chat can use remote connectors but not local
+`.mcp.json` servers, and cannot reach `localhost`. If the user is in web chat,
+do not fake tool calls: produce the config cards, exact commands, and
+validation scripts for them to run in the right client, and have them report
+results back (screenshots or script output).
+
+**Local-environment gotchas (LocalWP and similar):**
+- The system PHP usually lacks `mysqli` and cannot see Local's database — a
+  globally installed `wp` fails with "missing the MySQL extension" or "Error
+  establishing a database connection" while the site runs fine. Use
+  `scripts/localwp-wp.sh <site> <wp args>`: it reads Local's `sites.json` and
+  runs Local's bundled PHP + wp-cli against the site's DB (socket on
+  macOS/Linux; per-site **TCP port** on Windows, where `DB_HOST` is just
+  `localhost`). The site must be started in Local first.
+- **Prefer DB-free checks first.** Installed plugins are directories:
+  `ls wp-content/plugins`. Config flags: `grep wp-config.php`. `wp core
+  version` reads files only. Save DB-dependent commands for a working shell.
+- Application Passwords over plain HTTP require
+  `define('WP_ENVIRONMENT_TYPE', 'local')` in wp-config.php. Check with grep
+  before debugging auth.
+
+## Credential hygiene
+
+- Credentials (application passwords, tokens) belong in the client's MCP
+  config, never in chat or artifacts.
+- **Screenshots are a leak vector.** When asking the user to run commands or
+  share screens that could show a config file, warn them in advance to redact
+  secrets. If a secret is exposed anyway (pasted or visible in a screenshot),
+  say so immediately and have them rotate it — revoke the application password
+  and generate a new one — as a tracked pending action.
+- Use a dedicated low-privilege user (e.g. `claude-mcp`, role Editor) for MCP
+  auth. Escalate to Administrator only for a named reason, consciously, never
+  as a default. If discovery ran as admin, flag it and switch. Elementor MCP's
+  "Generate Prompt" creates the application password for **whoever is logged
+  in** — log in as the dedicated user before clicking it.
+- Any `.mcp.json` with credentials goes in `.gitignore` before the first commit.
+
+## The phases at a glance
+
+| Phase | Name | Ends with artifact |
+|-------|------|--------------------|
+| 0 | Tooling & environment setup + write-path validation | **Stack Setup Card** |
+| 1 | Design system alignment (Figma ↔ Elementor globals) | **Design System Card** |
+| 2 | Project conventions & guardrails | **Build Conventions Card** |
+| 3 | Section-by-section page build (from Figma) | **Page Build Log** (updated per slice) |
+| 4 | Content, dynamic data & templates | **Content & Templates Card** |
+| 5 | QA, performance, accessibility & go-live | **Launch Readiness Card** |
+
+Run in order for a new build. For an existing site the user may jump in later —
+detect where they are, but still confirm the environment before any write.
+
+Per-phase questions, execution steps, and artifact templates:
+`references/phase-playbooks.md` — read it when entering a phase.
+Tooling specifics (current MCP stack, config samples, troubleshooting):
+`references/tooling-setup.md` — read it during Phase 0 or on any connection issue.
+
+## Bundled scripts (`scripts/`, relative to this skill)
+
+PHP files run with `wp eval-file <file> <args>` (via `localwp-wp.sh` on Local).
+
+| Script | Does |
+|---|---|
+| `localwp-wp.sh <site> …` | WP-CLI for a LocalWP site (Windows/macOS/Linux) |
+| `elementor-lib.php` | `require` it in your own eval-files: `efw_get_data`, `efw_find_or_fail` (by element id), `efw_save_data` (backup → `wp_slash` write → read-back), `efw_get/save_settings`, `efw_restore`, `efw_flush` |
+| `elementor-tree.php <id>` | Compact outline: element ids, types, linked `__globals__`, classes, custom_css size — read this, not the raw JSON |
+| `elementor-backup.php <id>…` / `restore <file>` | Dated JSON dump of both Elementor metas; undo |
+| `elementor-css-append.php <id> <marker> <css-file>` | Marker-guarded append to page custom_css (exact-marker match), lists legacy markers/@media, backs up, flushes |
+| `elementor-flush.php` | Elementor CSS + element cache + object cache + every page-cache plugin found (Breeze, WP-Optimize, Rocket, LiteSpeed, W3TC, Super Cache, SiteGround, Fastest, Autoptimize) |
+| `warm.sh <url>…` | 2 hits per clean URL, prints cache headers/footer; refuses query strings |
+| `shoot.sh <dir> <url> [WxH…]` | Headless Chrome screenshots at the reference widths |
+| `pixel-diff.py a.png b.png [diff.png]` | "identical" or changed bbox + pixel count — the zero-visual-impact proof |
+| `spacing-sweep.js` | Run in the page: y/height/gap/padding per top-level section (header, page, footer) + horizontal overflow |
+| `a11y-audit.js` | Run in the page: lang, landmarks, headings, alt, labels, unnamed/mouse-only interactive, icon targets <24px, contrast |
+| `migration-audit.php <old-host>` | Old host left in Elementor meta/content/options, mu-plugins to copy, admins and app-password users |
+
+Backups land in `EFW_BACKUP_DIR` (required off-Local) or `<site>/app/efw-backups` (outside the
+web root on Local). A one-off edit is a short eval-file that `require`s
+`elementor-lib.php`, mutates via `efw_find_or_fail`, then `efw_save_data` + `efw_flush`.
+
+## How to run a phase (the loop)
+
+1. **Announce the phase** in one sentence.
+2. **Read the matching section** of `references/phase-playbooks.md`.
+3. **Ask the phase's questions** (interactive question tool if available).
+   Don't re-ask things already answered in an earlier artifact.
+4. **Render the decision artifact**, marking inferred values as assumptions.
+   Ask the user to confirm or edit.
+5. **On confirmation, execute** — discovery/read first, then writes — narrating
+   each action in plain language.
+6. **Checkpoint.** Hand the user a validation script (✅/❌) where machine state
+   matters; summarize what now exists; commit decisions and pending
+   actions to the project's decision log if it has one.
+
+Never collapse steps 3–5 into a single silent action.
+
+## Questioning style
+
+Ask like a senior developer scoping a job. Specific and decision-shaped:
+
+- **Good:** "Your Figma uses a 1240px content frame. Set Elementor global
+  content width to 1240px, or keep the 1140px default and scale the design?"
+- **Weak:** "What settings do you want?"
+
+Translate for non-technical users ("should these three cards sit side-by-side
+on desktop and stack on mobile?"). Cap questions at what actually changes the
+build; infer the rest and mark as assumptions.
+
+## The decision artifact
+
+Every artifact contains: **Phase & date/site** header · **Decisions** ·
+**Assumptions** (flagged for override) · **Actions to execute** (exact
+operations, in order, read-before-write) · **Open questions**. Templates in
+`references/phase-playbooks.md`. Short and scannable — working documents, not
+reports.
+
+## Safety rails specific to this stack
+
+- Mutation tools are often disabled by default in WordPress MCP servers. If a
+  capability is missing, tell the user which ability/tool to enable — never
+  work around a guardrail.
+- Administrator accounts are off-limits to user-management tools.
+- Figma REST/MCP export needs a paid Figma tier — flag early on free plans. If
+  the file lives in the *client's* workspace, the client's plan is what counts.
+- Back up before big changes (brand kit apply, bulk settings, template
+  overwrite): confirm a restore point exists.
+
+## When something fails
+
+1. Report the actual error in plain language.
+2. Check `references/tooling-setup.md` for the matching fix (auth format,
+   `.mcp.json` not loading, LocalWP PHP/socket, 404 on endpoint, disabled
+   ability).
+3. Give the concrete next step. Do not silently retry destructive actions. Do
+   not claim success you didn't verify — read back the resulting state before
+   telling the user it worked.

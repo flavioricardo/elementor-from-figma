@@ -1,0 +1,10 @@
+{
+  "name": "figma-elementor-fidelity",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Development tooling for the figma-elementor-fidelity agent skill. Not published to npm.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test \"tests/*.test.mjs\"" }
+}
