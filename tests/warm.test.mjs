@@ -21,3 +21,9 @@ test('warm.sh fails if any page was not warmed, and still tries the rest', async
     assert.match(stdout, /hit 2 200 /);
   }
 });
+
+test('warm.sh does not count a redirect as warmed and says where it goes', async () => {
+  const { code, stdout } = await warm(`${site.url}/moved`);
+  assert.equal(code, 1, stdout);
+  assert.ok(stdout.includes(`redirects to ${site.url}/page.html`), stdout);
+});

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.3 (2026-12-15)
+
+- `warm.sh` no longer counts a redirect as a warmed page. It shows the address to use
+  and exits 1.
+
 ## 0.2.2 (2026-12-15)
 
 - A font counts as loaded only if one of its files loads. A copy installed on your
