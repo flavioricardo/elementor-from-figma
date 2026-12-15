@@ -13,6 +13,8 @@ const path = (file) => fileURLToPath(new URL(file, import.meta.url));
 const script = (file) => path(`../../skills/figma-elementor-fidelity/scripts/${file}`);
 const result = (file) => path(`../results/${file}`);
 const node = (...args) => spawnSync(process.execPath, args, { encoding: 'utf8', maxBuffer: 1e8 });
+// macOS and many Linux systems only have python3.
+const python = spawnSync('python', ['--version']).status === 0 ? 'python' : 'python3';
 mkdirSync(result('.'), { recursive: true });
 
 for (const [name, width] of [['desktop', 1440], ['mobile', 360]]) {
@@ -26,7 +28,7 @@ for (const [name, width] of [['desktop', 1440], ['mobile', 360]]) {
   writeFileSync(result(`${name}.md`), report.stdout);
   if (report.status) process.exitCode = 1;
 
-  execFileSync('python', [script('compare-frame.py'), path(`../figma/${name}.png`), result(`${name}.png`), result(`compare-${name}.png`)]);
+  execFileSync(python, [script('compare-frame.py'), path(`../figma/${name}.png`), result(`${name}.png`), result(`compare-${name}.png`)]);
 }
 
 // 1024 and 768 have no Figma frame: only overflow and accessibility count there.

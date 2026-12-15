@@ -66,6 +66,11 @@ test('icon colors are read from the shapes inside the svg', async () => {
     ['Filled', 'stroke', 'ok'], ['Filled', 'fill', 'off'], ['One shape differs', 'stroke', 'off']]);
 });
 
+test('icon colors ignore clip paths and shapes without that color', async () => {
+  const report = await measure(spec({ name: 'Exported', selector: '.icon-exported', stroke: '#8ED4C5', fill: '#2B1638' }));
+  assert.deepEqual(report.rows.map(({ prop, status }) => [prop, status]), [['stroke', 'ok'], ['fill', 'ok']], JSON.stringify(report.rows));
+});
+
 test('accepted keeps the delta and the reason', async () => {
   const report = await measure(spec({ name: 'Box', selector: '.box', box: { h: 70 }, accept: { 'box.h': 'longer copy' } }));
   assert.deepEqual(report.rows, [{ name: 'Box', prop: 'box.h', expected: 70, actual: 80, delta: 10, status: 'accepted', reason: 'longer copy' }]);

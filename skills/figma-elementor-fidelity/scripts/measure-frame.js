@@ -66,8 +66,11 @@ window.measureFrame = function measureFrame(spec) {
 
   /** An icon takes its color from its shapes. Shapes that differ are all listed. */
   const shapeColors = (element, key) => {
-    const shapes = element.querySelectorAll('path, circle, ellipse, rect, line, polyline, polygon');
-    return [...new Set([...(shapes.length ? shapes : [element])].map((shape) => getComputedStyle(shape)[key]))].join(' and ');
+    const shapes = [...element.querySelectorAll('path, circle, ellipse, rect, line, polyline, polygon')]
+      .filter((shape) => !shape.closest('defs, clipPath, mask')); // Figma exports a white clip rect
+    const colors = new Set((shapes.length ? shapes : [element]).map((shape) => getComputedStyle(shape)[key]));
+    if (colors.size > 1) colors.delete('none');
+    return [...colors].join(' and ');
   };
 
   function actualValues(element) {

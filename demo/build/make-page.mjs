@@ -87,7 +87,7 @@ const page = [
     flex_direction: 'row', flex_direction_mobile: 'row', flex_justify_content: 'space-between', flex_align_items: 'center' }, [
     logo('fd-header-logo'),
     widget('html', 'fd-header-menu', { _element_width: 'auto', html: `<nav class="fd-nav" aria-label="Main">${LINKS}</nav>`
-      + `<details class="fd-menu"><summary class="fd-menu-button" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><nav aria-label="Mobile">${LINKS}</nav></details>` }),
+      + `<details class="fd-menu"><summary class="fd-menu-button" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><nav aria-label="Mobile" onclick="this.parentNode.open = false">${LINKS}</nav></details>` }),
   ]),
 
   section('fd-main', { html_tag: 'main' }, [

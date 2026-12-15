@@ -49,3 +49,15 @@ test('the demo README repeats the measured numbers', () => {
     assert.ok(readme.includes(`| ${label} | ${+ok + +off} | ${ok} | ${off} |`), name);
   }
 });
+
+test('the mobile menu closes when a link is chosen', async () => {
+  const { openPage } = await import('../skills/figma-elementor-fidelity/scripts/cdp.mjs');
+  const header = JSON.parse(source()).content.find((element) => element.settings.css_classes === 'fd-header');
+  const { html } = header.elements.find((element) => element.settings._css_classes === 'fd-header-menu').settings;
+  const page = await openPage(`data:text/html,${encodeURIComponent(`<meta name="viewport" content="width=device-width">${html}`)}`, { width: 360 });
+  try {
+    assert.equal(await page.evaluate("(() => { const menu = document.querySelector('.fd-menu'); menu.open = true; menu.querySelector('nav a').click(); return menu.open; })()"), false);
+  } finally {
+    await page.close();
+  }
+});
