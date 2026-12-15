@@ -178,6 +178,8 @@ PHP files run with `wp eval-file <file> <args>` (via `localwp-wp.sh` on Local).
 | `elementor-flush.php` | Elementor CSS + element cache + object cache + every page-cache plugin found (Breeze, WP-Optimize, Rocket, LiteSpeed, W3TC, Super Cache, SiteGround, Fastest, Autoptimize) |
 | `warm.sh <url>…` | 2 hits per clean URL, prints cache headers/footer; refuses query strings |
 | `shoot.mjs <dir> <url> [W[xH]…]` | Full-page Chrome screenshots at the exact reference widths (default 1440 and 360); fails if the page is laid out at another width |
+| `measure.mjs <url> <spec.json> [--md]` | Compares boxes, type and color of each listed element with its Figma values; prints every deviation and exits 1 unless it is accepted with a reason |
+| `measure-frame.js` | The check behind `measure.mjs`, with the spec format; also runs pasted in DevTools |
 | `cdp.mjs` | Shared module behind the Node scripts: opens a page in Chrome at an exact width |
 | `pixel-diff.py a.png b.png [diff.png]` | "identical" or changed bbox + pixel count — the zero-visual-impact proof |
 | `spacing-sweep.js` | Run in the page: y/height/gap/padding per top-level section (header, page, footer) + horizontal overflow |

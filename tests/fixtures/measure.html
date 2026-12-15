@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measure</title>
+<style>
+@font-face { font-family: "Fixture Sans"; src: local("Arial"), local("Liberation Sans"), local("DejaVu Sans"); }
+body { margin: 0; height: 3000px }
+.box { position: absolute; left: 100px; top: 1200px; width: 300px; height: 80px; background: rgb(16 24 40 / .5) }
+.title { position: absolute; left: 100px; top: 100px; width: 640px; margin: 0; color: #101828;
+  font: 600 56px/64px "Fixture Sans", sans-serif; letter-spacing: -.56px }
+.missing-font { font-family: "Not Served", sans-serif; line-height: normal }
+.only-mobile { display: none }
+</style>
+</head>
+<body>
+<div class="box"></div>
+<h1 class="title">Title</h1>
+<p class="missing-font">Text</p>
+<p class="twice">One</p><p class="twice">Two</p>
+<p class="responsive only-mobile">Mobile</p><p class="responsive">Desktop</p>
+<p class="hidden only-mobile">Hidden</p>
+</body>
+</html>
