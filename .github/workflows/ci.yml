@@ -1,0 +1,47 @@
+# Adaptado do template de flavioricardo/claude-config: acrescenta PHP, shell e
+# Python. CI próprio do projeto; o rollout das regras base não sobrescreve.
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # STATE.md só com fato vivo (regra base). Seção de histórico = erro.
+      - name: STATE.md
+        run: |
+          hist='^#+[[:space:]]*[^[:alnum:]]*(resolvid|feito|hist.{1,2}rico|done|resolved)|^#+.*\b(resolvidas|resolvidos|resolved)\b|^(resolvidas|resolvidos|feito|done)\b[^:]*:[[:space:]]*$'
+          if grep -niE "$hist" STATE.md; then
+            echo "::error file=STATE.md::Seção de histórico no STATE.md. Pendência fechada se apaga; histórico mora no git log."
+            exit 1
+          fi
+          n=$(wc -l < STATE.md)
+          [ "$n" -le 150 ] || echo "::warning file=STATE.md::STATE.md com $n linhas (limite 150)."
+
+      - name: PHP syntax
+        run: find skills -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Shell scripts
+        run: find skills .claude -name '*.sh' -print0 | xargs -0 shellcheck -S warning
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Python
+        run: |
+          pip install pillow
+          python -m compileall -q skills
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tests
+        run: npm ci && npm test
