@@ -49,7 +49,8 @@ sock="$data/run/$id/mysql/mysqld.sock"
 if [ "$plat" = win64 ]; then
   # Windows: Local's MySQL listens on a per-site TCP port, DB_HOST is 'localhost'.
   ini+=(-d "mysqli.default_port=$port" -d "pdo_mysql.default_port=$port")
-  export PATH="$bin:$bin/ImageMagick:$PATH"   # php_imagick.dll dependencies
+  # php_imagick.dll dependencies. The colon of "C:" would split a PATH entry.
+  dlls=$(cygpath -u "$bin"); export PATH="$dlls:$dlls/ImageMagick:$PATH"
 else
   [ "$plat" = linux ] && export LD_LIBRARY_PATH="$bin/shared-libs:$bin/lib"
   ini+=(-d "mysqli.default_socket=$sock" -d "pdo_mysql.default_socket=$sock")
