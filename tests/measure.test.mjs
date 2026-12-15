@@ -108,6 +108,22 @@ test('a weight the page never loaded is off, even if the family is', async () =>
   assert.deepEqual(webfont.map(({ name, status }) => [name, status]), [['Fake', 'off'], ['Regular', 'ok']]);
 });
 
+test('a font installed on this computer does not hide a missing font file', async () => {
+  const text = (family, selector) => ({ name: family, selector, type: { family } });
+  const report = await measure(spec(text('Dead File', '.dead-file'), text('No File', '.no-file'), text('Good File', '.good-file')));
+  assert.deepEqual(report.rows.filter(({ prop }) => prop === 'type.webfont').map(({ name, actual, status }) => [name, actual, status]), [
+    ['Dead File', 'only installed here', 'off'], ['No File', 'only installed here', 'off'], ['Good File', 'loaded', 'ok']]);
+});
+
+test('CLI says when the page it measured is another one', async () => {
+  const file = join(dir, 'moved.json');
+  await writeFile(file, JSON.stringify(spec({ name: 'Top', selector: '.top', box: { w: 1440 } })));
+  const moved = await run('measure.mjs', `${site.url}/moved`, file);
+  assert.match(moved.stderr, /redirected to http:\/\/127\.0\.0\.1:\d+\/page\.html/);
+  assert.equal(JSON.parse(moved.stdout).summary.ok, 1);
+  assert.equal((await run('measure.mjs', `${site.url}/page.html`, file)).stderr, '');
+});
+
 test('specs that would check nothing are rejected', async () => {
   const box = { name: 'Box', selector: '.box' };
   await assert.rejects(measure({ ...spec(box), width: 360 }), /spec is for 360, page is 1440/);

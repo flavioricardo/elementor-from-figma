@@ -5,8 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Measure</title>
 <style>
-@font-face { font-family: "Fixture Sans"; font-weight: 100 900; src: local("Arial"), local("Liberation Sans"), local("DejaVu Sans"); }
-@font-face { font-family: "One Weight"; font-weight: 400; src: local("Arial"), local("Liberation Sans"), local("DejaVu Sans"); }
+@font-face { font-family: "Fixture Sans"; font-weight: 100 900; src: url(/boxes.ttf); }
+@font-face { font-family: "One Weight"; font-weight: 400; src: url(/boxes.ttf); }
+@font-face { font-family: "Dead File"; src: local("Arial"), local("Liberation Sans"), local("DejaVu Sans"), url(/missing.ttf); }
+@font-face { font-family: "No File"; src: local("Arial"), local("Liberation Sans"), local("DejaVu Sans"); }
+@font-face { font-family: "Good File"; src: local("Arial"), local("Liberation Sans"), local("DejaVu Sans"), url(/boxes.ttf); }
+.dead-file { font-family: "Dead File" } .no-file { font-family: "No File" } .good-file { font-family: "Good File" }
 .fake-bold { font: 600 20px/24px "One Weight", sans-serif }
 .real-regular { font: 400 20px/24px "One Weight", sans-serif }
 body { margin: 0; height: 3000px }
@@ -22,6 +26,7 @@ body { margin: 0; height: 3000px }
 <h1 class="title">Title</h1>
 <p class="missing-font">Text</p>
 <p class="fake-bold">Fake bold</p><p class="real-regular">Regular</p>
+<p class="dead-file">Dead</p><p class="no-file">None</p><p class="good-file">Good</p>
 <p class="twice">One</p><p class="twice">Two</p>
 <p class="responsive only-mobile">Mobile</p><p class="responsive">Desktop</p>
 <p class="hidden only-mobile">Hidden</p>

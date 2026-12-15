@@ -71,6 +71,28 @@ test('redirect reported', async () => {
   assert.match(result.stdout, /redirected to http:\/\/127\.0\.0\.1:\d+\/page\.html/);
 });
 
+for (const kind of ['meta', 'script']) {
+  test(`a ${kind} redirect to an error page fails without an image`, async () => {
+    const out = join(dir, `to-missing-${kind}`);
+    const result = await run('shoot.mjs', out, `${site.url}/to-missing-${kind}.html`, '1440');
+    assert.equal(result.code, 1, result.stdout);
+    assert.match(result.stderr, /\/missing: HTTP 404/);
+    assert.deepEqual(await readdir(out).catch(() => []), []);
+  });
+}
+
+test('images that did not load are listed', async () => {
+  const result = await run('shoot.mjs', join(dir, 'broken'), `${site.url}/broken-images.html`, '1440');
+  assert.equal(result.code, 0, result.stderr);
+  assert.match(result.stdout, /2 images did not load: /);
+  assert.ok(result.stdout.includes(`${site.url}/missing.jpg`) && result.stdout.includes(`${site.url}/missing-background.jpg`), result.stdout);
+  assert.doesNotMatch((await run('shoot.mjs', join(dir, 'fine'), `${site.url}/page.html`, '1440')).stdout, /did not load/);
+});
+
+test('a page that never answers fails', { timeout: 15_000 }, async () => {
+  await assert.rejects(open(`${site.url}/silent`, { width: 1440, loadTimeout: 1000 }), /timed out after 1s waiting for .*\/silent to load/);
+});
+
 test('unreachable page fails', async () => {
   const result = await run('shoot.mjs', join(dir, 'down'), 'http://127.0.0.1:1/', '1440');
   assert.equal(result.code, 1);

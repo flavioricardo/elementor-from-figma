@@ -23,7 +23,7 @@ for (const size of sizes.length ? sizes : ['1440', '360']) {
     const file = join(outDir, `${slug}-${width}.png`);
     const image = await page.screenshot(file, height);
     console.log(`✅ ${file} ${image.width}x${image.height}`);
-    if (page.url !== new URL(url).href) console.log(`   redirected to ${page.url}`);
+    for (const note of page.notes) console.log(`   ${note}`);
     if (page.overflow > 0) console.log(`   page overflows sideways by ${page.overflow}px`);
   } catch (error) {
     console.error(`❌ ${width}: ${error.message}`);

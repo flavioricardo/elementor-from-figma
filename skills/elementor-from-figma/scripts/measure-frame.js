@@ -1,6 +1,6 @@
 // Measures rendered elements against the values of their Figma nodes.
 // Runs in the page: `measure.mjs` loads it, or paste it in DevTools and call
-// measureFrame(spec). Returns { frame, width, rows, summary }.
+// await measureFrame(spec). Resolves to { frame, width, rows, summary }.
 //
 // spec: { frame, width, tolerance?: 2, elements: [{
 //   name, selector, node?,
@@ -10,9 +10,9 @@
 //   stroke?, fill?,                   icon colors, or "none"; select the <svg>
 //   accept?: { "box.h": "reason" }    known deviations, kept in the report
 // }] }
-// Only the given properties are checked, and any other key is refused. Boxes use the tolerance; type and color
-// must be equal. A selector must match exactly one visible element.
-window.measureFrame = function measureFrame(spec) {
+// Only the given properties are checked, and any other key is refused. Boxes use the
+// tolerance; type and color must be equal. A selector must match exactly one visible element.
+window.measureFrame = async function measureFrame(spec) {
   const KNOWN = { box: ['x', 'y', 'w', 'h'], type: ['family', 'size', 'weight', 'lineHeight', 'letterSpacing', 'webfont'] };
   const COLORS = ['color', 'background', 'stroke', 'fill'];
   const SPEC = ['frame', 'width', 'tolerance', 'elements'];
@@ -36,6 +36,37 @@ window.measureFrame = function measureFrame(spec) {
     const [min, max = min] = declared.split(' ').map((value) => ({ normal: 400, bold: 700 })[value] ?? Number(value));
     return weight >= min && weight <= max;
   };
+
+  /** Every @font-face rule of the page that scripts may read. */
+  const fontFaces = [...document.styleSheets].flatMap(function read(sheet) {
+    let rules = [];
+    try { rules = [...sheet.cssRules]; } catch { /* a stylesheet from another site */ }
+    return rules.flatMap((rule) => {
+      if (rule instanceof CSSFontFaceRule) return [{ style: rule.style, base: sheet.href ?? document.baseURI }];
+      if (rule.styleSheet) return read(rule.styleSheet);
+      return rule.cssRules ? read({ cssRules: rule.cssRules, href: sheet.href }) : [];
+    });
+  });
+
+  /** Whether one of the files of an @font-face rule loads, whatever is installed here. */
+  const loadsFile = async ({ style, base }) => {
+    const files = [...style.getPropertyValue('src').matchAll(/url\("([^"]+)"\)/g)].map((match) => new URL(match[1], base).href);
+    const loads = await Promise.all(files.map((file) => Promise.race([
+      new FontFace('measure-frame check', `url("${file}")`).load().then(() => true, () => false),
+      new Promise((resolve) => { setTimeout(resolve, 10_000, false); }),
+    ])));
+    return loads.includes(true);
+  };
+
+  /** "loaded" only if visitors get the font too: local() uses a copy installed on this computer. */
+  async function webfont(style) {
+    const matches = (name, weight) => sameFamily(name, style.fontFamily) && coversWeight(weight, Number(style.fontWeight));
+    // The weight counts too: with only 400 loaded, the browser fakes a 600.
+    if (![...document.fonts].some((font) => font.status === 'loaded' && matches(font.family, font.weight))) return 'not loaded';
+    const faces = fontFaces.filter((face) => matches(face.style.getPropertyValue('font-family'), face.style.getPropertyValue('font-weight') || '400'));
+    if (!faces.some((face) => /\blocal\(/.test(face.style.getPropertyValue('src')))) return 'loaded';
+    return (await Promise.all(faces.map((face) => face.loads ??= loadsFile(face)))).includes(true) ? 'loaded' : 'only installed here';
+  }
 
   const context = Object.assign(document.createElement('canvas'), { width: 1, height: 1 })
     .getContext('2d', { willReadFrequently: true });
@@ -84,12 +115,9 @@ window.measureFrame = function measureFrame(spec) {
   function actualValues(element) {
     const rect = element.getBoundingClientRect(), style = getComputedStyle(element);
     const px = (value) => (value === 'normal' ? value : round(parseFloat(value)));
-    // The weight counts too: with only 400 loaded, the browser fakes a 600.
-    const loaded = [...document.fonts].some((font) => font.status === 'loaded' &&
-      sameFamily(font.family, style.fontFamily) && coversWeight(font.weight, Number(style.fontWeight)));
     return {
       'box.x': round(rect.left + scrollX), 'box.y': round(rect.top + scrollY), 'box.w': round(rect.width), 'box.h': round(rect.height),
-      'type.family': family(style.fontFamily), 'type.webfont': loaded ? 'loaded' : 'not loaded',
+      'type.family': family(style.fontFamily),
       'type.size': px(style.fontSize), 'type.weight': Number(style.fontWeight), 'type.lineHeight': px(style.lineHeight),
       'type.letterSpacing': style.letterSpacing === 'normal' ? 0 : px(style.letterSpacing),
       color: style.color, background: style.backgroundColor,
@@ -109,7 +137,7 @@ window.measureFrame = function measureFrame(spec) {
   }
 
   const summary = { ok: 0, off: 0, accepted: 0, missing: 0, ambiguous: 0 };
-  const rows = spec.elements.flatMap((element) => {
+  const rows = (await Promise.all(spec.elements.map(async (element) => {
     const wanted = expectations(element);
     // Elementor keeps per-breakpoint copies in the DOM with display:none.
     const visible = [...document.querySelectorAll(element.selector)].filter((match) => match.getClientRects().length);
@@ -118,13 +146,14 @@ window.measureFrame = function measureFrame(spec) {
         delta: null, status: visible.length ? 'ambiguous' : 'missing' }];
     }
     const actual = actualValues(visible[0]);
+    if (wanted.some(([prop]) => prop === 'type.webfont')) actual['type.webfont'] = await webfont(getComputedStyle(visible[0]));
     return wanted.map(([prop, expected]) => {
       const { ok, delta } = compare(prop, expected, actual[prop]);
       const reason = ok ? undefined : element.accept?.[prop];
       return { name: element.name, prop, expected, actual: actual[prop], delta,
         status: ok ? 'ok' : reason ? 'accepted' : 'off', ...(reason && { reason }) };
     });
-  });
+  }))).flat();
   for (const { status } of rows) summary[status] += 1;
   return { frame: spec.frame, width, rows, summary };
 };

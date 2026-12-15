@@ -14,7 +14,7 @@ description: >-
   component, or for non-WordPress site builders.
 license: MIT
 metadata:
-  version: "0.2.1"
+  version: "0.2.2"
 ---
 
 # Figma to Elementor, measured
@@ -194,7 +194,7 @@ PHP files run with `wp eval-file <file> <args>` (via `localwp-wp.sh` on Local).
 | `elementor-backup.php <id>…` / `restore <file>` | Dated JSON dump of both Elementor metas; undo |
 | `elementor-css-append.php <id> <marker> <css-file>` | Marker-guarded append to page custom_css (exact-marker match), lists legacy markers/@media, backs up, flushes |
 | `elementor-flush.php` | Elementor CSS + element cache + object cache + every page-cache plugin found (Breeze, WP-Optimize, Rocket, LiteSpeed, W3TC, Super Cache, SiteGround, Fastest, Autoptimize) |
-| `warm.sh <url>…` | 2 hits per clean URL, prints cache headers/footer; refuses query strings |
+| `warm.sh <url>…` | 2 hits per clean URL, prints cache headers/footer; refuses query strings; exits 1 if any URL failed |
 | `shoot.mjs <dir> <url> [W[xH]…]` | Full-page Chrome screenshots at the exact reference widths (default 1440 and 360); fails if the page is laid out at another width |
 | `measure.mjs <url> <spec.json> [--md]` | Compares boxes, type, color and icon stroke/fill of each listed element with its Figma values; prints every deviation and exits 1 unless it is accepted with a reason |
 | `measure-frame.js` | The check behind `measure.mjs`, with the spec format; also runs pasted in DevTools |
@@ -207,7 +207,7 @@ PHP files run with `wp eval-file <file> <args>` (via `localwp-wp.sh` on Local).
 
 Backups land in `EFW_BACKUP_DIR` (required off-Local) or `<site>/app/efw-backups` (outside the
 web root on Local). A one-off edit is a short eval-file that `require`s
-`elementor-lib.php`, mutates via `efw_find_or_fail`, then `efw_save_data` + `efw_flush`.
+`elementor-lib.php` by its full path in this skill's folder, mutates via `efw_find_or_fail`, then `efw_save_data` + `efw_flush`.
 
 ## How to run a phase (the loop)
 

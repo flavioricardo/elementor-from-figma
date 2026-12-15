@@ -13,4 +13,7 @@ if ( ! $args ) {
 }
 foreach ( $args as $id ) {
 	WP_CLI::log( efw_backup( (int) $id ) );
+	if ( ! get_post_meta( (int) $id, '_elementor_data', true ) ) {
+		WP_CLI::warning( "post $id has no Elementor data" );
+	}
 }

@@ -25,4 +25,7 @@ if ( preg_match( '#/\*\s*' . preg_quote( $marker, '#' ) . '\s*(:|\*/)#', $css ) 
 }
 $settings['custom_css'] = rtrim( $css ) . "\n\n/* $marker */\n" . trim( (string) file_get_contents( $file ) ) . "\n/* /$marker */\n";
 WP_CLI::log( 'backup: ' . efw_save_settings( $id, $settings ) );
+if ( ! defined( 'ELEMENTOR_PRO_VERSION' ) ) {
+	WP_CLI::warning( 'Elementor Pro is not active: the page ignores custom_css. Put the rules in a <style> tag inside an HTML widget.' );
+}
 WP_CLI::success( 'appended; purged: ' . implode( ', ', efw_flush() ) );
