@@ -1,0 +1,895 @@
+{
+  "frame": "Desktop / 1440",
+  "width": 1440,
+  "tolerance": 2,
+  "elements": [
+    {
+      "name": "Header",
+      "node": "3:3",
+      "selector": ".fd-header",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 96
+      },
+      "background": "#8ED4C5"
+    },
+    {
+      "name": "Header / Logo / Mark",
+      "node": "3:5",
+      "selector": ".fd-header .fd-logo-mark",
+      "box": {
+        "x": 120,
+        "y": 34,
+        "w": 28,
+        "h": 28
+      }
+    },
+    {
+      "name": "Header / Logo / Name",
+      "node": "3:7",
+      "selector": ".fd-header .fd-logo-name",
+      "box": {
+        "x": 158,
+        "y": 28,
+        "w": 111,
+        "h": 40
+      },
+      "type": {
+        "family": "Sofia Sans Extra Condensed",
+        "size": 36,
+        "weight": 800,
+        "lineHeight": 40,
+        "letterSpacing": 0
+      },
+      "color": "#2B1638"
+    },
+    {
+      "name": "Header / Navigation / Builds",
+      "node": "3:9",
+      "selector": ".fd-nav a:nth-of-type(1)",
+      "box": {
+        "x": 1087,
+        "y": 36,
+        "w": 45,
+        "h": 24
+      },
+      "type": {
+        "family": "Sofia Sans",
+        "size": 17,
+        "weight": 600,
+        "lineHeight": 24,
+        "letterSpacing": 0
+      },
+      "color": "#2B1638"
+    },
+    {
+      "name": "Header / Navigation / Questions",
+      "node": "3:10",
+      "selector": ".fd-nav a:nth-of-type(2)",
+      "box": {
+        "x": 1172,
+        "y": 36,
+        "w": 75,
+        "h": 24
+      },
+      "type": {
+        "family": "Sofia Sans",
+        "size": 17,
+        "weight": 600,
+        "lineHeight": 24,
+        "letterSpacing": 0
+      },
+      "color": "#2B1638"
+    },
+    {
+      "name": "Header / Navigation / Visit",
+      "node": "3:11",
+      "selector": ".fd-nav a:nth-of-type(3)",
+      "box": {
+        "x": 1287,
+        "y": 36,
+        "w": 33,
+        "h": 24
+      },
+      "type": {
+        "family": "Sofia Sans",
+        "size": 17,
+        "weight": 600,
+        "lineHeight": 24,
+        "letterSpacing": 0
+      },
+      "color": "#2B1638"
+    },
+    {
+      "name": "Hero",
+      "node": "3:12",
+      "selector": ".fd-hero",
+      "box": {
+        "x": 0,
+        "y": 96,
+        "w": 1440,
+        "h": 680
+      },
+      "background": "#8ED4C5"
+    },
+    {
+      "name": "Hero / Hero text / Title",
+      "node": "3:14",
+      "selector": ".fd-hero-title h1",
+      "box": {
+        "x": 120,
+        "y": 166,
+        "w": 560,
+        "h": 324
+      },
+      "type": {
+        "family": "Sofia Sans Extra Condensed",
+        "size": 120,
+        "weight": 800,
+        "lineHeight": 108,
+        "letterSpacing": -1
+      },
+      "color": "#2B1638"
+    },
+    {
+      "name": "Hero / Hero text / Lead",
+      "node": "3:15",
+      "selector": ".fd-hero-lead p",
+      "box": {
+        "x": 120,
+        "y": 522,
+        "w": 500,
+        "h": 96
+      },
+      "type": {
+        "family": "Sofia Sans",
+        "size": 20,
+        "weight": 400,
+        "lineHeight": 32,
+        "letterSpacing": 0
+      },
+      "color": "#2B1638"
+    },
+    {
+      "name": "Hero / Hero text / Book a build",
+      "node": "3:16",
+      "selector": ".fd-hero-button a",
+      "box": {
+        "x": 120,
+        "y": 650,
+        "w": 173,
+        "h": 56
+      },
+      "background": "#2B1638"
+    },
+    {
+      "name": "Hero / Hero text / Book a build / Label",
+      "node": "I3:16;2:57",
+      "selector": ".fd-hero-button .elementor-button-text",
+      "box": {
+        "x": 148,
+        "y": 666,
+        "w": 89,
+        "h": 24
+      },
+      "type": {
+        "family": "Sofia Sans",
+        "size": 17,
+        "weight": 600,
+        "lineHeight": 24,
+        "letterSpacing": 0
+      },
+      "color": "#FFFFFF"
+    },
+    {
+      "name": "Hero / Hero text / Book a build / Arrow",
+      "node": "I3:16;2:58",
+      "selector": ".fd-hero-button svg",
+      "box": {
+        "x": 249,
+        "y": 668,
+        "w": 20,
+        "h": 20
+      }
+    },
+    {
+      "name": "Hero / Hero wheel",
+      "node": "3:20",
+      "selector": ".fd-hero-wheel img",
+      "box": {
+        "x": 688,
+        "y": 136,
+        "w": 920,
+        "h": 920
+      }
+    },
+    {
+      "name": "Builds",
+      "node": "3:29",
+      "selector": ".fd-builds",
+      "box": {
+        "x": 0,
+        "y": 776,
+        "w": 1440,
+        "h": 888
+      }
+    },
+    {
+      "name": "Builds / Builds heading / Title",
+      "node": "3:31",
+      "selector": ".fd-builds-title h2",
+      "box": {
+        "x": 120,
+        "y": 896,
+        "w": 600,
+        "h": 72
+      },
+      "type": {
+        "family": "Sofia Sans Extra Condensed",
+        "size": 72,
+        "weight": 800,
+        "lineHeight": 72,
+        "letterSpacing": -0.5
+      },
+      "color": "#2B1638"
+    },
+    {
+      "name": "Builds / Builds heading / Intro",
+      "node": "3:32",
+      "selector": ".fd-builds-intro p",
+      "box": {
+        "x": 832,
+        "y": 912,
+        "w": 488,
+        "h": 56
+      },
+      "type": {
+        "family": "Sofia Sans",
+        "size": 18,
+        "weight": 400,
+        "lineHeight": 28,
+        "letterSpacing": 0
+      },
+      "color": "#5D4B68"
+    },
+    {
+      "name": "Builds / Cards / Card Radial",
+      "node": "3:34",
+      "selector": ".fd-card-1",
+      "box": {
+        "x": 120,
+        "y": 1040,
+        "w": 384,
+        "h": 504
+      }
+    },
+    {
+      "name": "Builds / Cards / Card Radial / Wheel",
+      "node": "I3:34;2:74",
+      "selector": ".fd-card-1 img",
+      "box": {
+        "x": 120,
+        "y": 1040,
+        "w": 320,
+        "h": 320
+      }
+    },
+    {
+      "name": "Builds / Cards / Card Radial / Text / Title",
+      "node": "I3:34;2:84",
+      "selector": ".fd-card-1 h3",
+      "box": {
+        "x": 120,
+        "y": 1392,
+        "w": 384,
+        "h": 44
+      },
+      "type": {
+        "family": "Sofia Sans Extra Condensed",
+        "size": 40,
+        "weight": 800,
+        "lineHeight": 44,
+        "letterSpacing": 0
+      },
+      "color": "#2B1638"
+    },
+    {
+      "name": "Builds / Cards / Card Radial / Text / Description",
+      "node": "I3:34;2:85",
+      "selector": ".fd-card-1 .fd-card-description p",
+      "box": {
+        "x": 120,
+        "y": 1448,
+        "w": 384,
+        "h": 56
+      },
+      "type": {
+        "family": "Sofia Sans",
+        "size": 18,
+        "weight": 400,
+        "lineHeight": 28,
+        "letterSpacing": 0
+      },
+      "color": "#5D4B68"
+    },
+    {
+      "name": "Builds / Cards / Card Radial / Text / Spec",
+      "node": "I3:34;2:86",
+      "selector": ".fd-card-1 .fd-card-spec p",
+      "box": {
+        "x": 120,
+        "y": 1516,
+        "w": 384,
+        "h": 28
+      },
+      "type": {
+        "family": "Sofia Sans",
+        "size": 18,
+        "weight": 400,
+        "lineHeight": 28,
+        "letterSpacing": 0
+      },
+      "color": "#2B1638"
+    },
+    {
+      "name": "Builds / Cards / Card Two-cross",
+      "node": "3:56",
+      "selector": ".fd-card-2",
+      "box": {
+        "x": 528,
+        "y": 1040,
+        "w": 384,
+        "h": 504
+      }
+    },
+    {
+      "name": "Builds / Cards / Card Two-cross / Wheel",
+      "node": "I3:56;2:74",
+      "selector": ".fd-card-2 img",
+      "box": {
+        "x": 528,
+        "y": 1040,
+        "w": 320,
+        "h": 320
+      }
+    },
+    {
+      "name": "Builds / Cards / Card Two-cross / Text / Title",
+      "node": "I3:56;2:84",
+      "selector": ".fd-card-2 h3",
+      "box": {
+        "x": 528,
+        "y": 1392,
+        "w": 384,
+        "h": 44
+      },
+      "type": {
+        "family": "Sofia Sans Extra Condensed",
+        "size": 40,
+        "weight": 800,
+        "lineHeight": 44,
+        "letterSpacing": 0
+      },
+      "color": "#2B1638"
+    },
+    {
+      "name": "Builds / Cards / Card Two-cross / Text / Description",
+      "node": "I3:56;2:85",
+      "selector": ".fd-card-2 .fd-card-description p",
+      "box": {
+        "x": 528,
+        "y": 1448,
+        "w": 384,
+        "h": 56
+      },
+      "type": {
+        "family": "Sofia Sans",
+        "size": 18,
+        "weight": 400,
+        "lineHeight": 28,
+        "letterSpacing": 0
+      },
+      "color": "#5D4B68"
+    },
+    {
+      "name": "Builds / Cards / Card Two-cross / Text / Spec",
+      "node": "I3:56;2:86",
+      "selector": ".fd-card-2 .fd-card-spec p",
+      "box": {
+        "x": 528,
+        "y": 1516,
+        "w": 384,
+        "h": 28
+      },
+      "type": {
+        "family": "Sofia Sans",
+        "size": 18,
+        "weight": 400,
+        "lineHeight": 28,
+        "letterSpacing": 0
+      },
+      "color": "#2B1638"
+    },
+    {
+      "name": "Builds / Cards / Card Three-cross",
+      "node": "3:70",
+      "selector": ".fd-card-3",
+      "box": {
+        "x": 936,
+        "y": 1040,
+        "w": 384,
+        "h": 504
+      }
+    },
+    {
+      "name": "Builds / Cards / Card Three-cross / Wheel",
+      "node": "I3:70;2:74",
+      "selector": ".fd-card-3 img",
+      "box": {
+        "x": 936,
+        "y": 1040,
+        "w": 320,
+        "h": 320
+      }
+    },
+    {
+      "name": "Builds / Cards / Card Three-cross / Text / Title",
+      "node": "I3:70;2:84",
+      "selector": ".fd-card-3 h3",
+      "box": {
+        "x": 936,
+        "y": 1392,
+        "w": 384,
+        "h": 44
+      },
+      "type": {
+        "family": "Sofia Sans Extra Condensed",
+        "size": 40,
+        "weight": 800,
+        "lineHeight": 44,
+        "letterSpacing": 0
+      },
+      "color": "#2B1638"
+    },
+    {
+      "name": "Builds / Cards / Card Three-cross / Text / Description",
+      "node": "I3:70;2:85",
+      "selector": ".fd-card-3 .fd-card-description p",
+      "box": {
+        "x": 936,
+        "y": 1448,
+        "w": 384,
+        "h": 56
+      },
+      "type": {
+        "family": "Sofia Sans",
+        "size": 18,
+        "weight": 400,
+        "lineHeight": 28,
+        "letterSpacing": 0
+      },
+      "color": "#5D4B68"
+    },
+    {
+      "name": "Builds / Cards / Card Three-cross / Text / Spec",
+      "node": "I3:70;2:86",
+      "selector": ".fd-card-3 .fd-card-spec p",
+      "box": {
+        "x": 936,
+        "y": 1516,
+        "w": 384,
+        "h": 28
+      },
+      "type": {
+        "family": "Sofia Sans",
+        "size": 18,
+        "weight": 400,
+        "lineHeight": 28,
+        "letterSpacing": 0
+      },
+      "color": "#2B1638"
+    },
+    {
+      "name": "Questions",
+      "node": "3:84",
+      "selector": ".fd-questions",
+      "box": {
+        "x": 0,
+        "y": 1664,
+        "w": 1440,
+        "h": 636
+      },
+      "background": "#E8F5F1"
+    },
+    {
+      "name": "Questions / Questions heading / Title",
+      "node": "3:86",
+      "selector": ".fd-questions-title h2",
+      "box": {
+        "x": 120,
+        "y": 1784,
+        "w": 384,
+        "h": 72
+      },
+      "type": {
+        "family": "Sofia Sans Extra Condensed",
+        "size": 72,
+        "weight": 800,
+        "lineHeight": 72,
+        "letterSpacing": -0.5
+      },
+      "color": "#2B1638"
+    },
+    {
+      "name": "Questions / Questions heading / Contact",
+      "node": "3:87",
+      "selector": ".fd-questions-contact p",
+      "box": {
+        "x": 120,
+        "y": 1872,
+        "w": 300,
+        "h": 56
+      },
+      "type": {
+        "family": "Sofia Sans",
+        "size": 18,
+        "weight": 400,
+        "lineHeight": 28,
+        "letterSpacing": 0
+      },
+      "color": "#5D4B68"
+    },
+    {
+      "name": "Questions / Accordion / Question 1",
+      "node": "3:89",
+      "selector": ".fd-accordion details:nth-of-type(1)",
+      "box": {
+        "x": 630,
+        "y": 1784,
+        "w": 690,
+        "h": 150
+      }
+    },
+    {
+      "name": "Questions / Accordion / Question 1 / Question row / Question",
+      "node": "I3:89;2:104",
+      "selector": ".fd-accordion details:nth-of-type(1) .e-n-accordion-item-title-text",
+      "box": {
+        "x": 630,
+        "y": 1808,
+        "h": 32
+      },
+      "type": {
+        "family": "Sofia Sans",
+        "size": 22,
+        "weight": 600,
+        "lineHeight": 32,
+        "letterSpacing": 0
+      },
+      "color": "#2B1638"
+    },
+    {
+      "name": "Questions / Accordion / Question 1 / Question row / Toggle",
+      "node": "I3:89;2:105",
+      "selector": ".fd-accordion details:nth-of-type(1) summary svg",
+      "box": {
+        "x": 1300,
+        "y": 1814,
+        "w": 20,
+        "h": 20
+      }
+    },
+    {
+      "name": "Questions / Accordion / Question 2",
+      "node": "3:95",
+      "selector": ".fd-accordion details:nth-of-type(2)",
+      "box": {
+        "x": 630,
+        "y": 1934,
+        "w": 690,
+        "h": 82
+      }
+    },
+    {
+      "name": "Questions / Accordion / Question 2 / Question row / Question",
+      "node": "I3:95;2:110",
+      "selector": ".fd-accordion details:nth-of-type(2) .e-n-accordion-item-title-text",
+      "box": {
+        "x": 630,
+        "y": 1958,
+        "h": 32
+      },
+      "type": {
+        "family": "Sofia Sans",
+        "size": 22,
+        "weight": 600,
+        "lineHeight": 32,
+        "letterSpacing": 0
+      },
+      "color": "#2B1638"
+    },
+    {
+      "name": "Questions / Accordion / Question 2 / Question row / Toggle",
+      "node": "I3:95;2:111",
+      "selector": ".fd-accordion details:nth-of-type(2) summary svg",
+      "box": {
+        "x": 1300,
+        "y": 1964,
+        "w": 20,
+        "h": 20
+      }
+    },
+    {
+      "name": "Questions / Accordion / Question 3",
+      "node": "3:100",
+      "selector": ".fd-accordion details:nth-of-type(3)",
+      "box": {
+        "x": 630,
+        "y": 2016,
+        "w": 690,
+        "h": 82
+      }
+    },
+    {
+      "name": "Questions / Accordion / Question 3 / Question row / Question",
+      "node": "I3:100;2:110",
+      "selector": ".fd-accordion details:nth-of-type(3) .e-n-accordion-item-title-text",
+      "box": {
+        "x": 630,
+        "y": 2040,
+        "h": 32
+      },
+      "type": {
+        "family": "Sofia Sans",
+        "size": 22,
+        "weight": 600,
+        "lineHeight": 32,
+        "letterSpacing": 0
+      },
+      "color": "#2B1638"
+    },
+    {
+      "name": "Questions / Accordion / Question 3 / Question row / Toggle",
+      "node": "I3:100;2:111",
+      "selector": ".fd-accordion details:nth-of-type(3) summary svg",
+      "box": {
+        "x": 1300,
+        "y": 2046,
+        "w": 20,
+        "h": 20
+      }
+    },
+    {
+      "name": "Questions / Accordion / Question 4",
+      "node": "3:105",
+      "selector": ".fd-accordion details:nth-of-type(4)",
+      "box": {
+        "x": 630,
+        "y": 2098,
+        "w": 690,
+        "h": 82
+      }
+    },
+    {
+      "name": "Questions / Accordion / Question 4 / Question row / Question",
+      "node": "I3:105;2:110",
+      "selector": ".fd-accordion details:nth-of-type(4) .e-n-accordion-item-title-text",
+      "box": {
+        "x": 630,
+        "y": 2122,
+        "h": 32
+      },
+      "type": {
+        "family": "Sofia Sans",
+        "size": 22,
+        "weight": 600,
+        "lineHeight": 32,
+        "letterSpacing": 0
+      },
+      "color": "#2B1638"
+    },
+    {
+      "name": "Questions / Accordion / Question 4 / Question row / Toggle",
+      "node": "I3:105;2:111",
+      "selector": ".fd-accordion details:nth-of-type(4) summary svg",
+      "box": {
+        "x": 1300,
+        "y": 2128,
+        "w": 20,
+        "h": 20
+      }
+    },
+    {
+      "name": "Questions / Accordion / Question 1 / Answer",
+      "node": "I3:89;2:107",
+      "selector": ".fd-answer-1 p",
+      "box": {
+        "x": 630,
+        "y": 1852,
+        "w": 690,
+        "h": 56
+      },
+      "type": {
+        "family": "Sofia Sans",
+        "size": 18,
+        "weight": 400,
+        "lineHeight": 28,
+        "letterSpacing": 0
+      },
+      "color": "#5D4B68"
+    },
+    {
+      "name": "Closing / Closing panel",
+      "node": "3:111",
+      "selector": ".fd-closing",
+      "box": {
+        "x": 120,
+        "y": 2420,
+        "w": 1200,
+        "h": 332
+      },
+      "background": "#2B1638"
+    },
+    {
+      "name": "Closing / Closing panel / Closing text / Title",
+      "node": "3:113",
+      "selector": ".fd-closing-title h2",
+      "box": {
+        "x": 192,
+        "y": 2492,
+        "w": 640,
+        "h": 144
+      },
+      "type": {
+        "family": "Sofia Sans Extra Condensed",
+        "size": 72,
+        "weight": 800,
+        "lineHeight": 72,
+        "letterSpacing": -0.5
+      },
+      "color": "#FFFFFF"
+    },
+    {
+      "name": "Closing / Closing panel / Closing text / Hours",
+      "node": "3:114",
+      "selector": ".fd-closing-hours p",
+      "box": {
+        "x": 192,
+        "y": 2652,
+        "w": 640,
+        "h": 28
+      },
+      "type": {
+        "family": "Sofia Sans",
+        "size": 18,
+        "weight": 400,
+        "lineHeight": 28,
+        "letterSpacing": 0
+      },
+      "color": "#8ED4C5"
+    },
+    {
+      "name": "Closing / Closing panel / Book a build",
+      "node": "3:115",
+      "selector": ".fd-closing-button a",
+      "box": {
+        "x": 1075,
+        "y": 2558,
+        "w": 173,
+        "h": 56
+      },
+      "background": "#8ED4C5"
+    },
+    {
+      "name": "Closing / Closing panel / Book a build / Label",
+      "node": "I3:115;2:65",
+      "selector": ".fd-closing-button .elementor-button-text",
+      "box": {
+        "x": 1103,
+        "y": 2574,
+        "w": 89,
+        "h": 24
+      },
+      "type": {
+        "family": "Sofia Sans",
+        "size": 17,
+        "weight": 600,
+        "lineHeight": 24,
+        "letterSpacing": 0
+      },
+      "color": "#2B1638"
+    },
+    {
+      "name": "Closing / Closing panel / Book a build / Arrow",
+      "node": "I3:115;2:66",
+      "selector": ".fd-closing-button svg",
+      "box": {
+        "x": 1204,
+        "y": 2576,
+        "w": 20,
+        "h": 20
+      }
+    },
+    {
+      "name": "Footer",
+      "node": "3:119",
+      "selector": ".fd-footer",
+      "box": {
+        "x": 0,
+        "y": 2872,
+        "w": 1440,
+        "h": 112
+      }
+    },
+    {
+      "name": "Footer / Logo / Mark",
+      "node": "3:121",
+      "selector": ".fd-footer .fd-logo-mark",
+      "box": {
+        "x": 120,
+        "y": 2878,
+        "w": 28,
+        "h": 28
+      }
+    },
+    {
+      "name": "Footer / Logo / Name",
+      "node": "3:123",
+      "selector": ".fd-footer .fd-logo-name",
+      "box": {
+        "x": 158,
+        "y": 2872,
+        "w": 111,
+        "h": 40
+      },
+      "type": {
+        "family": "Sofia Sans Extra Condensed",
+        "size": 36,
+        "weight": 800,
+        "lineHeight": 40,
+        "letterSpacing": 0
+      },
+      "color": "#2B1638"
+    },
+    {
+      "name": "Footer / Address",
+      "node": "3:124",
+      "selector": ".fd-footer-address p",
+      "box": {
+        "x": 489,
+        "y": 2878,
+        "w": 144,
+        "h": 28
+      },
+      "type": {
+        "family": "Sofia Sans",
+        "size": 18,
+        "weight": 400,
+        "lineHeight": 28,
+        "letterSpacing": 0
+      },
+      "color": "#5D4B68"
+    },
+    {
+      "name": "Footer / Note",
+      "node": "3:125",
+      "selector": ".fd-footer-note p",
+      "box": {
+        "x": 853,
+        "y": 2878,
+        "w": 467,
+        "h": 28
+      },
+      "type": {
+        "family": "Sofia Sans",
+        "size": 18,
+        "weight": 400,
+        "lineHeight": 28,
+        "letterSpacing": 0
+      },
+      "color": "#5D4B68"
+    }
+  ]
+}

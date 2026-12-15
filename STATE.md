@@ -8,7 +8,7 @@
 
 ## Status
 
-- **Fase:** 0.1.0 em construção. Skill, captura e medição prontas; faltam demo e README.
+- **Fase:** 0.1.0 em construção. Skill, captura e medição prontas; design da demo aprovado; faltam montar a demo no Elementor e o README.
 - **No ar:** nada ainda.
 
 ## Decisões
@@ -21,6 +21,7 @@
 ## Pendências
 
 - [ ] **Liberar o GitHub Actions**: o CI não inicia por pagamento ou limite de gasto da conta → https://github.com/settings/billing | trava: merge dos PRs | [humano]
+- [ ] **Criar no Local os sites** `figma-fidelity-demo` e `figma-fidelity-check` | trava: montagem da demo | [humano]
 - [ ] **Testar o aviso de buscadores de `migration-audit.php`** num site real, com a opção ligada e desligada | trava: site da demo no Local
 
 <!-- Formato: - [ ] **Ação exata** → link direto | trava: … | [humano] se só o Flávio fecha -->
