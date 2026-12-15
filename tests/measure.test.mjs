@@ -83,6 +83,14 @@ test('webfont that the page never loaded is off', async () => {
   assert.equal(row(system, 'type.webfont'), undefined);
 });
 
+test('a weight the page never loaded is off, even if the family is', async () => {
+  const type = { family: 'One Weight' };
+  const report = await measure(spec(
+    { name: 'Fake', selector: '.fake-bold', type }, { name: 'Regular', selector: '.real-regular', type }));
+  const webfont = report.rows.filter(({ prop }) => prop === 'type.webfont');
+  assert.deepEqual(webfont.map(({ name, status }) => [name, status]), [['Fake', 'off'], ['Regular', 'ok']]);
+});
+
 test('specs that would check nothing are rejected', async () => {
   const box = { name: 'Box', selector: '.box' };
   await assert.rejects(measure({ ...spec(box), width: 360 }), /spec is for 360, page is 1440/);

@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Measure</title>
 <style>
-@font-face { font-family: "Fixture Sans"; src: local("Arial"), local("Liberation Sans"), local("DejaVu Sans"); }
+@font-face { font-family: "Fixture Sans"; font-weight: 100 900; src: local("Arial"), local("Liberation Sans"), local("DejaVu Sans"); }
+@font-face { font-family: "One Weight"; font-weight: 400; src: local("Arial"), local("Liberation Sans"), local("DejaVu Sans"); }
+.fake-bold { font: 600 20px/24px "One Weight", sans-serif }
+.real-regular { font: 400 20px/24px "One Weight", sans-serif }
 body { margin: 0; height: 3000px }
 .box { position: absolute; left: 100px; top: 1200px; width: 300px; height: 80px; background: rgb(16 24 40 / .5) }
 .title { position: absolute; left: 100px; top: 100px; width: 640px; margin: 0; color: #101828;
@@ -18,6 +21,7 @@ body { margin: 0; height: 3000px }
 <div class="box"></div>
 <h1 class="title">Title</h1>
 <p class="missing-font">Text</p>
+<p class="fake-bold">Fake bold</p><p class="real-regular">Regular</p>
 <p class="twice">One</p><p class="twice">Two</p>
 <p class="responsive only-mobile">Mobile</p><p class="responsive">Desktop</p>
 <p class="hidden only-mobile">Hidden</p>

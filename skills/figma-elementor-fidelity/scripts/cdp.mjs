@@ -63,10 +63,11 @@ async function launch() {
   }
 }
 
-/** Opens a protocol connection to the first tab: { send, on, close }. */
+/** Opens a tab and a protocol connection to it: { send, on, close }. */
 async function connect(port) {
-  const targets = await (await fetch(`http://127.0.0.1:${port}/json`)).json();
-  const socket = new WebSocket(targets.find((target) => target.type === 'page').webSocketDebuggerUrl);
+  // A new tab, because the initial one may not be listed yet right after launch.
+  const response = await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' });
+  const socket = new WebSocket((await response.json()).webSocketDebuggerUrl);
   await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = () => reject(new Error('cannot connect to Chrome')); });
   const pending = new Map(), listeners = new Map();
   let lastId = 0;
@@ -100,7 +101,10 @@ async function settle() {
   await frame();
   await Promise.all([...document.images].map((image) => {
     image.loading = 'eager';
-    return image.complete || new Promise((resolve) => { image.onload = image.onerror = resolve; });
+    return image.complete || new Promise((resolve) => {
+      image.addEventListener('load', resolve, { once: true });
+      image.addEventListener('error', resolve, { once: true });
+    });
   }));
   await document.fonts.ready;
   await Promise.all(document.getAnimations()

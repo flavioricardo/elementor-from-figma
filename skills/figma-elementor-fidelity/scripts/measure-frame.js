@@ -22,6 +22,12 @@ window.measureFrame = function measureFrame(spec) {
   const family = (value) => value.split(',')[0].trim().replace(/^["']|["']$/g, '');
   const sameFamily = (a, b) => family(a).toLowerCase() === family(b).toLowerCase();
 
+  /** `declared` is a FontFace weight: "600", "bold" or a range like "100 900". */
+  const coversWeight = (declared, weight) => {
+    const [min, max = min] = declared.split(' ').map((value) => ({ normal: 400, bold: 700 })[value] ?? Number(value));
+    return weight >= min && weight <= max;
+  };
+
   const context = Object.assign(document.createElement('canvas'), { width: 1, height: 1 })
     .getContext('2d', { willReadFrequently: true });
   /** Any CSS color as "r,g,b,a", so #101828 equals rgb(16, 24, 40). */
@@ -59,7 +65,9 @@ window.measureFrame = function measureFrame(spec) {
   function actualValues(element) {
     const rect = element.getBoundingClientRect(), style = getComputedStyle(element);
     const px = (value) => (value === 'normal' ? value : round(parseFloat(value)));
-    const loaded = [...document.fonts].some((font) => font.status === 'loaded' && sameFamily(font.family, style.fontFamily));
+    // The weight counts too: with only 400 loaded, the browser fakes a 600.
+    const loaded = [...document.fonts].some((font) => font.status === 'loaded' &&
+      sameFamily(font.family, style.fontFamily) && coversWeight(font.weight, Number(style.fontWeight)));
     return {
       'box.x': round(rect.left + scrollX), 'box.y': round(rect.top + scrollY), 'box.w': round(rect.width), 'box.h': round(rect.height),
       'type.family': family(style.fontFamily), 'type.webfont': loaded ? 'loaded' : 'not loaded',

@@ -28,6 +28,7 @@ test('waits for lazy images', async () => {
   const page = await open(`${site.url}/page.html`, { width: 1440 });
   try {
     assert.ok(await page.evaluate('document.getElementById("lazy").naturalWidth') > 0);
+    assert.equal(await page.evaluate('document.getElementById("lazy").dataset.handled'), 'true');
     assert.equal(await page.evaluate('scrollY'), 0);
   } finally { await page.close(); }
 });
