@@ -96,8 +96,9 @@ There is no telemetry, no account and no npm dependency.
 
 ## Limits
 
-- Tested on Windows with LocalWP. The scripts have macOS and Linux paths that have
-  not been tested.
+- The whole flow was tested on Windows with LocalWP. The capture, measuring and
+  comparison scripts also run on Linux in CI. The WP-CLI wrapper has macOS and
+  Linux paths that have not been tested.
 - The demo uses containers and classic widgets. It does not cover Atomic
   elements (V4).
 - Two paths in the skill need Elementor Pro and are not part of the demo: page

@@ -23,7 +23,8 @@ What the numbers do not cover: hover states, the open mobile menu, the questions
 that start closed, and the widths between the two frames. Those were checked by
 looking at them.
 
-Built with WordPress 7.2, Elementor 4.4.3 and Hello Elementor 3.5.2.
+Built with WordPress 7.2, Elementor 4.4.3 and Hello Elementor 3.5.2. Importing
+`home.json` into a clean site with the same versions gave the same result.
 
 ## Import it
 

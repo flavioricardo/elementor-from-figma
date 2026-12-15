@@ -8,8 +8,8 @@
 
 ## Status
 
-- **Fase:** 0.1.0 em construção. Skill, captura e medição prontas; design da demo aprovado; demo montada no Elementor e medida sem diferença nas duas larguras; README escrito. Falta abrir o repo e testar a instalação.
-- **No ar:** nada ainda.
+- **Fase:** 0.1.0 pronta. Instalação por plugin e por `npx skills` e importação da demo num WordPress limpo conferidas em 2026-12-15.
+- **No ar:** https://github.com/flavioricardo/figma-elementor-fidelity (público).
 
 ## Decisões
 
@@ -21,7 +21,6 @@
 
 ## Pendências
 
-- [ ] **Liberar o GitHub Actions**: o CI não inicia por pagamento ou limite de gasto da conta → https://github.com/settings/billing | trava: merge dos PRs | [humano]
-- [ ] **Criar no Local o site vazio** `figma-fidelity-check` | trava: importar `demo/home.json` num WordPress limpo, o que também exige o repo público | [humano]
+- [ ] **Testar `localwp-wp.sh` em macOS ou Linux** com LocalWP | trava: tirar o aviso dos limites do README
 
 <!-- Formato: - [ ] **Ação exata** → link direto | trava: … | [humano] se só o Flávio fecha -->
