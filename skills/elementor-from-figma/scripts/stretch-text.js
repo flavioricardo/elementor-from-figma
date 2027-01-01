@@ -79,6 +79,7 @@ window.stretchText = async function stretchText({ grow = 1.3, skip = '' } = {}) 
     const text = { left: Math.min(...lines.map((line) => line.left)), right: Math.max(...lines.map((line) => line.right)),
       top: Math.min(...lines.map((line) => line.top)), bottom: Math.max(...lines.map((line) => line.bottom)) };
     const down = parseFloat(getComputedStyle(node.parentElement).fontSize) * LINE;
+    const whole = { ...text };
     const visible = { left: 0, right: pageWidth, top: -Infinity, bottom: Infinity };
     for (const { at, style, rect } of boxes(node.parentElement)) {
       const x = Math.max(text.right - rect.right, rect.left - text.left), y = Math.max(text.bottom - rect.bottom, rect.top - text.top);
@@ -95,11 +96,12 @@ window.stretchText = async function stretchText({ grow = 1.3, skip = '' } = {}) 
       // What a box scrolls or hides is not on the page outside of it.
       if (clipsX) { visible.left = Math.max(visible.left, rect.left); visible.right = Math.min(visible.right, rect.right); }
       if (clipsY) { visible.top = Math.max(visible.top, rect.top); visible.bottom = Math.min(visible.bottom, rect.bottom); }
-      if (scrolls(style.overflowX)) { text.left = Math.max(text.left, rect.left); text.right = Math.min(text.right, rect.right); }
-      if (scrolls(style.overflowY)) { text.top = Math.max(text.top, rect.top); text.bottom = Math.min(text.bottom, rect.bottom); }
+      if (clipsX) { text.left = Math.max(text.left, rect.left); text.right = Math.min(text.right, rect.right); }
+      if (clipsY) { text.top = Math.max(text.top, rect.top); text.bottom = Math.min(text.bottom, rect.bottom); }
+      if (scrolls(style.overflowX)) { whole.left = text.left; whole.right = text.right; }
     }
     // Behind a narrower box that clips, the side of the page is not what hides the text.
-    const past = Math.max(visible.right >= pageWidth - SIDE ? text.right - pageWidth : 0, visible.left <= SIDE ? -text.left : 0);
+    const past = Math.max(visible.right >= pageWidth - SIDE ? whole.right - pageWidth : 0, visible.left <= SIDE ? -whole.left : 0);
     if (past > SIDE) found.set('off screen', `${Math.round(past)}px past the side of the page`);
     const seen = lines.map((line) => ({ left: Math.max(line.left, visible.left), right: Math.min(line.right, visible.right),
       top: Math.max(line.top, visible.top), bottom: Math.min(line.bottom, visible.bottom) }))
@@ -142,7 +144,7 @@ window.stretchText = async function stretchText({ grow = 1.3, skip = '' } = {}) 
     .filter((image) => isVisible(image) && image.getBoundingClientRect().width > 40 && !turned(image))
     .map((element) => ({ element, pin: pinned(element) }));
   const movers = document.getAnimations()
-    .filter(({ effect }) => effect?.target && effect.getComputedTiming().iterations === Infinity
+    .filter(({ effect }) => effect?.target && !effect.pseudoElement && effect.getComputedTiming().iterations === Infinity
       && effect.getKeyframes().some((frame) => ['transform', 'translate', 'left', 'right', 'marginLeft', 'marginRight'].some((name) => name in frame)))
     .map(({ effect }) => effect.target);
 

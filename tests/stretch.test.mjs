@@ -112,6 +112,18 @@ test('a moving strip is counted as not tested', async () => {
   assert.ok(moving >= 3, `${moving}`);
 });
 
+test('an endless animation on a pseudo-element does not move the text', async () => {
+  const { found, moving } = await check(`<style>@keyframes go { to { transform: translateX(50%) } } #a::before { content: ""; position: absolute; animation: go 2s linear infinite }</style>
+    <p id="a" class="line" style="width: 130px">Ten letter</p>`);
+  assert.deepEqual([found, moving], [[['p#a', 'cut']], 0]);
+});
+
+test('a text that was already shortened does not leave the card around it', async () => {
+  const { found } = await check(`<div style="background: #eee; padding: 30px; width: 250px"><p style="display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden">
+    A description that takes three lines of its card here.</p></div>`);
+  assert.deepEqual(found, []);
+});
+
 test('the hidden part of a cropped image covers nothing', async () => {
   const { found } = await check(`<p style="width: 400px" class="line">Twenty characters ok</p><div style="position: absolute; top: 0; left: 420px; width: 300px; height: 90px; overflow: hidden">
     <img alt="" style="position: absolute; left: -140px; width: 500px; height: 90px" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E"></div>`);
