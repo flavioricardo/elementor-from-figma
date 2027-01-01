@@ -26,13 +26,13 @@ const pairs = (findings) => findings.map(({ element, problem }) => [element, pro
 
 test('each text that breaks is reported once, and nothing else is', async () => {
   const { problems, warnings, width, grow } = await stretch();
-  assert.deepEqual(pairs(problems), [['p#cut', 'cut'], ['p#off', 'off screen'], ['p#label', 'over text'],
+  assert.deepEqual(pairs(problems), [['p#cut', 'cut'], ['p#off', 'off screen'], ['p#cut-at-side', 'cut'], ['p#label', 'over text'],
     ['p#photo-text', 'over image'], ['p#box', 'out of box']]);
   assert.deepEqual(pairs(warnings), [['p#ellipsis', 'shortened']]);
   assert.deepEqual([width, grow], [1440, 1.3]);
-  assert.equal(problems[2].text, 'Ten letter');
-  assert.match(problems[2].detail, /\$ 390/);
-  assert.match(problems[3].detail, /img#photo/);
+  assert.equal(problems[3].text, 'Ten letter');
+  assert.match(problems[3].detail, /\$ 390/);
+  assert.match(problems[4].detail, /img#photo/);
 });
 
 test('text grows by the asked amount; logo, prices and skipped text stay', async () => {

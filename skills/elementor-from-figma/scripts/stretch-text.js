@@ -72,7 +72,7 @@ window.stretchText = async function stretchText({ grow = 1.3, skip = '' } = {}) 
     const text = { left: Math.min(...lines.map((line) => line.left)), right: Math.max(...lines.map((line) => line.right)),
       top: Math.min(...lines.map((line) => line.top)), bottom: Math.max(...lines.map((line) => line.bottom)) };
     const down = parseFloat(getComputedStyle(node.parentElement).fontSize) * LINE;
-    const window_ = { left: 0, right: pageWidth, top: -Infinity, bottom: Infinity };
+    const visible = { left: 0, right: pageWidth, top: -Infinity, bottom: Infinity };
     for (const { at, style, rect } of boxes(node.parentElement)) {
       const x = Math.max(text.right - rect.right, rect.left - text.left), y = Math.max(text.bottom - rect.bottom, rect.top - text.top);
       const by = `${Math.round(Math.max(x, y))}px`;
@@ -86,15 +86,16 @@ window.stretchText = async function stretchText({ grow = 1.3, skip = '' } = {}) 
         || (parseFloat(style.borderTopWidth) > 0 && parseFloat(style.borderLeftWidth) > 0);
       if (painted && !clipsX && !clipsY && (x > SIDE || y > down) && !found.has('out of box')) found.set('out of box', `${by} out of ${hint(at)}`);
       // What a box scrolls or hides is not on the page outside of it.
-      if (clipsX) { window_.left = Math.max(window_.left, rect.left); window_.right = Math.min(window_.right, rect.right); }
-      if (clipsY) { window_.top = Math.max(window_.top, rect.top); window_.bottom = Math.min(window_.bottom, rect.bottom); }
+      if (clipsX) { visible.left = Math.max(visible.left, rect.left); visible.right = Math.min(visible.right, rect.right); }
+      if (clipsY) { visible.top = Math.max(visible.top, rect.top); visible.bottom = Math.min(visible.bottom, rect.bottom); }
       if (scrolls(style.overflowX)) { text.left = Math.max(text.left, rect.left); text.right = Math.min(text.right, rect.right); }
       if (scrolls(style.overflowY)) { text.top = Math.max(text.top, rect.top); text.bottom = Math.min(text.bottom, rect.bottom); }
     }
-    const past = Math.max(text.right - pageWidth, -text.left);
+    // Behind a narrower box that clips, the side of the page is not what hides the text.
+    const past = Math.max(visible.right >= pageWidth - SIDE ? text.right - pageWidth : 0, visible.left <= SIDE ? -text.left : 0);
     if (past > SIDE) found.set('off screen', `${Math.round(past)}px past the side of the page`);
-    const seen = lines.map((line) => ({ left: Math.max(line.left, window_.left), right: Math.min(line.right, window_.right),
-      top: Math.max(line.top, window_.top), bottom: Math.min(line.bottom, window_.bottom) }))
+    const seen = lines.map((line) => ({ left: Math.max(line.left, visible.left), right: Math.min(line.right, visible.right),
+      top: Math.max(line.top, visible.top), bottom: Math.min(line.bottom, visible.bottom) }))
       .filter((line) => line.right - line.left > 1 && line.bottom - line.top > 1);
     return { found, seen };
   }
