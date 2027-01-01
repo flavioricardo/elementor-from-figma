@@ -14,7 +14,7 @@ description: >-
   component, or for non-WordPress site builders.
 license: MIT
 metadata:
-  version: "0.2.3"
+  version: "0.3.0"
 ---
 
 # Figma to Elementor, measured

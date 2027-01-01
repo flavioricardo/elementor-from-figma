@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 (2026-12-31)
+
+- New `stretch.mjs`: makes the texts of a page longer, without saving, and lists what
+  gets cut, goes off screen, covers another text or image, or leaves its box.
+- The demo hero grows with its text. Before, a longer text went over the wheel on mobile.
+
 ## 0.2.3 (2026-12-15)
 
 - `warm.sh` no longer counts a redirect as a warmed page. It shows the address to use
