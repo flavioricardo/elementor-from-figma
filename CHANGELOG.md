@@ -7,6 +7,8 @@
   again, `measure.mjs` reports it as off. Before, an accepted gap could grow unnoticed.
 - A reason alone still works, with a note that gives the value to add. An accept that is
   no longer needed gets a note too.
+- `var()`, `inherit` and `currentcolor` are refused as spec colors. They could pass without
+  being compared: use the color itself.
 
 ## 0.3.0 (2026-12-31)
 

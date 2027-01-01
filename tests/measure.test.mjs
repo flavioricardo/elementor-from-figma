@@ -158,6 +158,23 @@ test('CLI says when the page it measured is another one', async () => {
   assert.equal((await run('measure.mjs', `${site.url}/page.html`, file)).stderr, '');
 });
 
+test('a color that cannot be compared is refused, in the spec and in accept', async () => {
+  for (const color of ['var(--brand)', 'inherit', 'currentcolor', 'nope']) {
+    await assert.rejects(measure(spec({ name: 'Title', selector: '.title', color })), /Title: invalid color/, color);
+    await assert.rejects(measure(spec({ name: 'Title', selector: '.title', color: '#ff0000', accept: { color: { reason: 'x', value: color } } })),
+      /Title: accept color: invalid color/, color);
+  }
+  const report = await measure(spec({ name: 'Title', selector: '.title', color: 'rgb(0 0 0 / 50%)' }));
+  assert.equal(report.summary.off, 1);
+});
+
+test('an accepted text value must be text', async () => {
+  await assert.rejects(measure(spec({ name: 'Title', selector: '.title', type: { family: 'Nope', webfont: false }, accept: { 'type.family': { reason: 'x', value: 80 } } })),
+    /Title: accept type\.family: value must be text/);
+  await assert.rejects(measure(spec({ name: 'Title', selector: '.title', color: '#ff0000', accept: { color: { reason: 'x', value: 80 } } })),
+    /Title: accept color: value must be text/);
+});
+
 test('specs that would check nothing are rejected', async () => {
   const box = { name: 'Box', selector: '.box' };
   await assert.rejects(measure({ ...spec(box), width: 360 }), /spec is for 360, page is 1440/);

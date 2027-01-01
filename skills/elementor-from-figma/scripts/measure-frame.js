@@ -80,6 +80,16 @@ window.measureFrame = async function measureFrame(spec) {
     return context.getImageData(0, 0, 1, 1).data.join();
   };
 
+  /** Whether the canvas can read it. It ignores var() and inherit, and keeps the color it had. */
+  const isColor = (value) => {
+    if (!CSS.supports('color', value) || /^currentcolor$/i.test(value.trim())) return false;
+    return ['#000000', '#ffffff'].map((before) => {
+      context.fillStyle = before;
+      context.fillStyle = value;
+      return context.fillStyle;
+    }).every((after, _, all) => after === all[0]);
+  };
+
   /** Lists [prop, expected] pairs and rejects specs that would silently check nothing. */
   function expectations(element) {
     const fail = (message) => { throw new Error(`${element.name}: ${message}`); };
@@ -94,7 +104,7 @@ window.measureFrame = async function measureFrame(spec) {
     if (element.type?.family && element.type.webfont !== false) wanted.push(['type.webfont', 'loaded']);
     for (const key of COLORS) {
       if (element[key] == null) continue;
-      if (element[key] !== 'none' && !CSS.supports('color', element[key])) fail(`invalid color ${element[key]}`);
+      if (element[key] !== 'none' && !isColor(element[key])) fail(`invalid color ${element[key]}`);
       wanted.push([key, element[key]]);
     }
     if (!wanted.length) fail('nothing to measure');
@@ -107,6 +117,9 @@ window.measureFrame = async function measureFrame(spec) {
       refuseUnknown(accept, ['reason', 'value'], `${element.name}: accept ${prop}`);
       if (value == null) fail(`accept ${prop} needs the value the page has`);
       if (typeof expected === 'number' && typeof value !== 'number' && value !== 'normal') fail(`accept ${prop}: value must be a number`);
+      if (typeof expected === 'string' && typeof value !== 'string') fail(`accept ${prop}: value must be text`);
+      // Shapes of an icon that differ are measured as "one color and another".
+      if (COLORS.includes(prop) && !value.split(' and ').every((color) => color === 'none' || isColor(color))) fail(`accept ${prop}: invalid color ${value}`);
     }
     return wanted;
   }
