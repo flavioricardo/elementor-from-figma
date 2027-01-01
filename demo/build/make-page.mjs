@@ -92,7 +92,7 @@ const page = [
 
   section('fd-main', { html_tag: 'main' }, [
   section('fd-hero', { ...background('#8ED4C5'), ...both('min_height', px(680), px(800)), content_width: 'boxed', boxed_width: px(1200),
-    padding: sides(0, 40), padding_mobile: sides(32, 20, 0, 20), flex_direction: 'row', flex_direction_mobile: 'column', flex_align_items: 'center', flex_align_items_mobile: 'flex-start' }, [
+    padding: sides(64, 40), padding_mobile: sides(32, 20, 0, 20), flex_direction: 'row', flex_direction_mobile: 'column', flex_align_items: 'center', flex_align_items_mobile: 'flex-start' }, [
     container('fd-hero-text', { ...both('width', px(560), percent(100)), width_tablet: px(440), ...both('flex_gap', gap(32), gap(24)) }, [
       heading('fd-hero-title', 'Hero / Hero text / Title', 'h1'),
       text('fd-hero-lead', 'Hero / Hero text / Lead'),

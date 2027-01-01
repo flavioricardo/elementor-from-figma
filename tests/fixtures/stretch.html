@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>Longer text</title>
+<style>
+body { margin: 0; height: 1500px; font: 20px/24px monospace }
+body > * { position: absolute; left: 20px; margin: 0 }
+.line { white-space: nowrap }
+.w { width: 250px }
+.clip { overflow: hidden }
+.holder { background: #fee }
+</style>
+</head>
+<!-- WordPress puts wp-custom-logo on the body of every site with a logo. -->
+<body class="wp-custom-logo">
+<!-- These break. Each text has 20 characters, about 240px. -->
+<p id="cut" class="line w clip" style="top: 0">Twenty characters ok</p>
+<p id="off" class="line" style="top: 0; left: calc(100% - 250px)">Twenty characters ok</p>
+<p id="cut-at-side" class="line w clip" style="top: 50px; left: calc(100% - 260px)">Twenty characters ok</p>
+<p id="label" class="line" style="top: 50px">Ten letter</p><p style="top: 50px; left: 150px">$ 390</p>
+<p id="photo-text" class="w" style="top: 100px">Twenty characters ok</p>
+<img id="photo" alt="" class="w" style="top: 126px; height: 50px" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='50'/%3E">
+<p id="box" class="line w holder" style="top: 200px">Twenty characters ok</p>
+
+<!-- This one is shortened on purpose. -->
+<p id="ellipsis" class="line w clip" style="top: 250px; text-overflow: ellipsis">Twenty characters ok</p>
+
+<!-- These hold, or are not the text's fault. -->
+<p id="fluid" class="w holder" style="top: 300px">A paragraph that grows with its text.</p>
+<p id="tight" class="w clip holder" style="top: 450px; line-height: .9">A title with tight lines and no room to spare.</p>
+<p id="scroll" class="line w" style="top: 600px; overflow-x: auto">Twenty characters ok</p>
+<p id="already-cut" class="line clip" style="top: 650px; width: 100px">Twenty characters ok</p>
+<p id="rotated" class="line" style="top: 700px; transform-origin: 0 0; rotate: 10deg">Twenty characters ok</p><p style="top: 718px; left: 280px">$ 100</p>
+<img alt="" class="w" style="top: 800px; height: 60px" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='60'/%3E">
+<p id="on-photo" class="w" style="top: 805px">Twenty characters ok</p>
+<p id="under-bar" class="w" style="top: 300px; left: 620px">Twenty characters ok</p>
+<p id="bar" class="line" style="position: fixed; top: 326px; left: 620px">Pinned bar</p>
+<div class="clip" style="top: 400px; left: 620px; height: 0"><p id="closed" class="w">Closed answer text</p></div>
+<p id="below-closed" style="top: 424px; left: 620px">$ 200</p>
+<div id="wraps" style="top: 500px; left: 620px; width: 200px; line-height: .7"><span style="display: inline-block">Ten letter</span> <span style="display: inline-block">$ 400</span></div>
+<p id="grazes" class="w" style="top: 600px; left: 620px">Twenty characters ok</p><p style="top: 643px; left: 620px">$ 500</p>
+
+<!-- These keep their text. -->
+<p id="logo" class="line clip" style="top: 0; left: 620px; width: 65px">Brand</p>
+<p class="line clip" style="top: 50px; left: 620px; width: 50px"><a id="home" href="/">Home</a></p>
+<p id="price" class="line clip" style="top: 100px; left: 620px; width: 65px">$ 390</p>
+<p id="hidden" style="display: none">Hidden text here</p>
+<p id="rerender" style="top: 150px; left: 620px">Written by a script</p>
+
+<!-- Not logos: a button that goes nowhere yet, and a Portuguese class name. -->
+<a id="todo" href="#" class="catalogo" style="top: 200px; left: 620px">Ten letter</a>
+<script>
+const text = document.querySelector('#rerender').firstChild;
+new MutationObserver(() => { if (text.data !== 'Written by a script') text.data = 'Written by a script'; })
+  .observe(text, { characterData: true });
+</script>
+</body>
+</html>
