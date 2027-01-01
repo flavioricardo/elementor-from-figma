@@ -14,7 +14,7 @@ description: >-
   component, or for non-WordPress site builders.
 license: MIT
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Figma to Elementor, measured
@@ -28,7 +28,9 @@ Every section goes through this loop, at each reference width:
 3. **Measure** with `scripts/measure.mjs <url> <spec.json>`, and capture with
    `scripts/shoot.mjs`.
 4. **Fix** what is off and measure again.
-5. **Record** what stays off in the spec's `accept`, with the reason.
+5. **Record** what stays off in the spec's `accept`, with the reason and the value the page has:
+   `"accept": { "box.h": { "reason": "longer copy", "value": 80 } }`. If that value
+   changes later, the run fails again: fix it, or review the reason and the value.
 
 Boxes and spacing may differ by up to 2px; type and color must be equal. For the
 user's review, `scripts/compare-frame.py` puts frame and page side by side.
@@ -196,7 +198,7 @@ PHP files run with `wp eval-file <file> <args>` (via `localwp-wp.sh` on Local).
 | `elementor-flush.php` | Elementor CSS + element cache + object cache + every page-cache plugin found (Breeze, WP-Optimize, Rocket, LiteSpeed, W3TC, Super Cache, SiteGround, Fastest, Autoptimize) |
 | `warm.sh <url>…` | 2 hits per clean URL, prints cache headers/footer; refuses query strings and redirects; exits 1 if any URL failed |
 | `shoot.mjs <dir> <url> [W[xH]…]` | Full-page Chrome screenshots at the exact reference widths (default 1440 and 360); fails if the page is laid out at another width |
-| `measure.mjs <url> <spec.json> [--md]` | Compares boxes, type, color and icon stroke/fill of each listed element with its Figma values; prints every deviation and exits 1 unless it is accepted with a reason |
+| `measure.mjs <url> <spec.json> [--md]` | Compares boxes, type, color and icon stroke/fill of each listed element with its Figma values; prints every deviation and exits 1 unless it is accepted with a reason and still has the accepted value |
 | `measure-frame.js` | The check behind `measure.mjs`, with the spec format; also runs pasted in DevTools |
 | `stretch.mjs <dir> <url> [W…] [--grow 1.3] [--skip sel]` | Makes the visible texts of the open page longer and lists those now cut, off screen, over another text or image, covered, or out of their box; saves a capture; exits 1 on any |
 | `stretch-text.js` | The check behind `stretch.mjs`, with its rules; also runs pasted in DevTools |

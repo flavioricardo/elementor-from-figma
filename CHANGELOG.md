@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 (2027-01-01)
+
+- An accepted deviation keeps the value it was accepted at:
+  `"accept": { "box.h": { "reason": "longer copy", "value": 80 } }`. If the page changes
+  again, `measure.mjs` reports it as off. Before, an accepted gap could grow unnoticed.
+- A reason alone still works, with a note that gives the value to add. An accept that is
+  no longer needed gets a note too.
+
 ## 0.3.0 (2026-12-31)
 
 - New `stretch.mjs`: makes the texts of a page longer, without saving, and lists what

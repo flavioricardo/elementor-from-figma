@@ -8,10 +8,12 @@
 //   type?: { family, size, weight, lineHeight, letterSpacing, webfont?: true },
 //   color?, background?,              any CSS color
 //   stroke?, fill?,                   icon colors, or "none"; select the <svg>
-//   accept?: { "box.h": "reason" }    known deviations, kept in the report
+//   accept?: { "box.h": { reason, value } }   known deviations, kept in the report;
+//                                     value: what the page had when it was accepted
 // }] }
 // Only the given properties are checked, and any other key is refused. Boxes use the
-// tolerance; type and color must be equal. A selector must match exactly one visible element.
+// tolerance; type and color must be equal. An accepted deviation is off again when the
+// page no longer has its value; a reason alone accepts any value, with a note. A selector must match exactly one visible element.
 window.measureFrame = async function measureFrame(spec) {
   const KNOWN = { box: ['x', 'y', 'w', 'h'], type: ['family', 'size', 'weight', 'lineHeight', 'letterSpacing', 'webfont'] };
   const COLORS = ['color', 'background', 'stroke', 'fill'];
@@ -96,9 +98,15 @@ window.measureFrame = async function measureFrame(spec) {
       wanted.push([key, element[key]]);
     }
     if (!wanted.length) fail('nothing to measure');
-    for (const [prop, reason] of Object.entries(element.accept ?? {})) {
-      if (!wanted.some(([name]) => name === prop)) fail(`accept ${prop} is not measured`);
-      if (!reason?.trim()) fail(`accept ${prop} needs a reason`);
+    for (const [prop, accept] of Object.entries(element.accept ?? {})) {
+      const expected = wanted.find(([name]) => name === prop)?.[1];
+      if (expected === undefined) fail(`accept ${prop} is not measured`);
+      const { reason, value } = typeof accept === 'string' ? { reason: accept } : accept ?? {};
+      if (typeof reason !== 'string' || !reason.trim()) fail(`accept ${prop} needs a reason`);
+      if (typeof accept === 'string') continue;
+      refuseUnknown(accept, ['reason', 'value'], `${element.name}: accept ${prop}`);
+      if (value == null) fail(`accept ${prop} needs the value the page has`);
+      if (typeof expected === 'number' && typeof value !== 'number' && value !== 'normal') fail(`accept ${prop}: value must be a number`);
     }
     return wanted;
   }
@@ -149,9 +157,16 @@ window.measureFrame = async function measureFrame(spec) {
     if (wanted.some(([prop]) => prop === 'type.webfont')) actual['type.webfont'] = await webfont(getComputedStyle(visible[0]));
     return wanted.map(([prop, expected]) => {
       const { ok, delta } = compare(prop, expected, actual[prop]);
-      const reason = ok ? undefined : element.accept?.[prop];
-      return { name: element.name, prop, expected, actual: actual[prop], delta,
-        status: ok ? 'ok' : reason ? 'accepted' : 'off', ...(reason && { reason }) };
+      const row = { name: element.name, prop, expected, actual: actual[prop], delta, status: ok ? 'ok' : 'off' };
+      const accept = element.accept?.[prop];
+      if (!accept) return row;
+      if (ok) return { ...row, note: 'accept can be removed' };
+      if (typeof accept === 'string') {
+        return { ...row, status: 'accepted', reason: accept, note: `any value is accepted: add "value": ${JSON.stringify(actual[prop])}` };
+      }
+      const { reason, value } = accept;
+      if (compare(prop, value, actual[prop]).ok) return { ...row, status: 'accepted', reason };
+      return { ...row, reason, note: `accepted at ${value}, changed since` };
     });
   }))).flat();
   for (const { status } of rows) summary[status] += 1;

@@ -34,7 +34,8 @@ the same values from the rendered page:
 | Hero / Hero text / Book a build / Arrow | stroke | #8ED4C5 | rgb(142, 212, 197) |  | ok |
 
 Positions and sizes may differ by up to 2px. Type and color must be equal. What
-stays off needs a written reason, and the reason goes into the report.
+stays off needs a written reason, and the reason goes into the report. It covers the value
+it was written for: if the page changes again, the check fails.
 
 In the demo, 467 values at 1440px and 444 values at 360px are within tolerance, and
 none is off. See the [full results, what they do not cover, and the template to
