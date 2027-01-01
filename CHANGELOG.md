@@ -3,7 +3,7 @@
 ## 0.3.0 (2026-12-31)
 
 - New `stretch.mjs`: makes the texts of a page longer, without saving, and lists what
-  gets cut, goes off screen, covers another text or image, or leaves its box.
+  gets cut, goes off screen, covers another text or image, gets covered, or leaves its box.
 - The demo hero grows with its text. Before, a longer text went over the wheel on mobile.
 
 ## 0.2.3 (2026-12-15)

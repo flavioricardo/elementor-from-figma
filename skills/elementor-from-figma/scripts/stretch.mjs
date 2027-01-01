@@ -7,7 +7,7 @@
 import { mkdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { openPage } from './cdp.mjs';
+import { MAX_HEIGHT, openPage } from './cdp.mjs';
 
 function usage() {
   console.error('usage: node stretch.mjs <out-dir> <url> [width...] [--grow 1.3] [--skip <selector>]');
@@ -31,17 +31,20 @@ for (const width of (widths.length ? widths : ['1440', '360']).map(Number)) {
     for (const note of page.notes) console.log(`   ${note}`);
     await page.evaluate(await readFile(new URL('./stretch-text.js', import.meta.url), 'utf8'));
     const report = await page.evaluate(`stretchText(${JSON.stringify({ grow, skip: options.values.skip })})`);
-    await mkdir(outDir, { recursive: true });
-    const file = join(outDir, `${slug}-${width}-long.png`);
-    await page.screenshot(file);
     if (!report.stretched) throw new Error('no text was made longer, so nothing was tested');
     const line = ({ problem, text, element, detail }) => `${width} ${problem}: "${text}" (${element}) ${detail}`;
     for (const problem of report.problems) console.log(`❌ ${line(problem)}`);
     for (const warning of report.warnings) console.log(`⚠️ ${line(warning)}`);
-    console.log(`${report.problems.length ? '❌' : '✅'} ${width}: ${count(report.stretched)} made ${Math.round((grow - 1) * 100)}% longer, ${report.problems.length} broke; see ${file}`);
-    if (report.kept) console.log(`   ${count(report.kept)} left alone (logo or --skip)`);
+    console.log(`${report.problems.length ? '❌' : '✅'} ${width}: ${count(report.stretched)} made ${Math.round((grow - 1) * 100)}% longer, ${report.problems.length} broke`);
+    if (report.kept.length) console.log(`   left alone (logo or --skip): ${report.kept.map((text) => `"${text}"`).join(', ')}`);
+    if (report.moving) console.log(`   ${count(report.moving)} in an endless animation, not tested`);
     if (report.rewritten) console.log(`   ${count(report.rewritten)} put back by the page, not tested`);
     if (report.problems.length) process.exitCode = 1;
+    await mkdir(outDir, { recursive: true });
+    const file = join(outDir, `${slug}-${width}-long.png`);
+    const tooTall = await page.evaluate('document.documentElement.scrollHeight') > MAX_HEIGHT;
+    await page.screenshot(file, tooTall ? MAX_HEIGHT : undefined);
+    console.log(`   open ${file}${tooTall ? ` (only the first ${MAX_HEIGHT}px)` : ''}`);
   } catch (error) {
     console.error(`❌ ${width}: ${error.message}`);
     process.exitCode = 1;

@@ -3,15 +3,18 @@
 // await stretchText(). Nothing is saved; reload to get the page back.
 //
 // options: { grow?: 1.3 (30% longer), skip?: a CSS selector of texts to leave alone }
-// Resolves to { width, grow, stretched, kept, rewritten, problems, warnings }.
+// Resolves to { width, grow, stretched, kept, moving, rewritten, problems, warnings }.
 //   problems   { problem, text, element, detail }, at most one per text. `problem` is
-//              off screen, cut, over text, over image or out of box
+//              off screen, cut, over text, over image (or video, map, form field),
+//              covered (by a section or box) or out of box
 //   warnings   texts shortened on purpose, by an ellipsis or a line limit
-//   kept       logo and skipped texts; rewritten: texts the page put back, not tested
+//   kept       the logo and skipped texts
+//   moving     how many texts run in an endless animation, like a ticker: not tested
+//   rewritten  how many texts the page put back: not tested
 // Only what was fine before is listed. It does not judge looks: see the capture.
 window.stretchText = async function stretchText({ grow = 1.3, skip = '' } = {}) {
   if (!(grow > 1)) throw new Error(`grow must be more than 1, got ${grow}`);
-  if (skip) document.querySelector(skip); // an invalid selector throws here
+  if (skip && !document.querySelector(skip)) throw new Error(`skip matches nothing: ${skip}`);
   const SIDE = 2; // px a text may pass a box sideways
   const LINE = 0.35; // share of a line that may pass or cover: letters are smaller than their line
   const pageWidth = document.documentElement.clientWidth;
@@ -29,11 +32,15 @@ window.stretchText = async function stretchText({ grow = 1.3, skip = '' } = {}) 
   const LOGO = /(?:^|[-_\s])logo(?![a-z])|Logo(?![a-z])/;
   const isHomeLink = (element) => {
     if (element.tagName !== 'A' || !element.getAttribute('href') || element.getAttribute('href') === '#') return false;
+    if (!URL.canParse(element.href)) return false; // such as "http://", left by a page builder
     const { origin, pathname, search, hash } = new URL(element.href);
     return origin === location.origin && pathname === '/' && !search && ['', '#/', '#top'].includes(hash);
   };
+  /** A header with the class "has-logo", or a row of client logos with a title, is not the logo. */
+  const isOnlyLogo = (element) => element.textContent.trim().length <= 40
+    && element.querySelectorAll('a, button').length <= 1 && !element.querySelector('h2, h3, h4, h5, h6');
   const isLogo = (element) => ancestors(element)
-    .some((at) => LOGO.test(`${at.id} ${at.getAttribute('class') ?? ''}`) || isHomeLink(at));
+    .some((at) => isHomeLink(at) || (LOGO.test(`${at.id} ${at.getAttribute('class') ?? ''}`) && isOnlyLogo(at) && !/^H[2-6]$/.test(at.tagName)));
 
   /** The boxes around a text that can hold or clip it, from the inside out. */
   function boxes(element) {
@@ -105,28 +112,75 @@ window.stretchText = async function stretchText({ grow = 1.3, skip = '' } = {}) 
     return w > SIDE && h > Math.min(line.bottom - line.top, other.bottom - other.top) * LINE;
   }));
 
-  // A turned text has a rectangle bigger than itself, and a pinned one covers the page by design.
+  /** The part of an element that its clipping boxes leave on the page. */
+  function shown(element) {
+    const { left, right, top, bottom } = element.getBoundingClientRect();
+    const part = { left, right, top, bottom };
+    for (const { style, rect } of boxes(element).filter(({ at }) => at !== element)) {
+      if (style.overflowX !== 'visible') { part.left = Math.max(part.left, rect.left); part.right = Math.min(part.right, rect.right); }
+      if (style.overflowY !== 'visible') { part.top = Math.max(part.top, rect.top); part.bottom = Math.min(part.bottom, rect.bottom); }
+    }
+    return part;
+  }
+
+  // A turned text has a rectangle bigger than itself, so it is not checked for overlap.
   const isTurned = (style) => {
     const { b, c } = new DOMMatrix(style.transform === 'none' ? '' : style.transform);
     return Math.abs(b) > 0.001 || Math.abs(c) > 0.001 || !['none', '0deg'].includes(style.rotate);
   };
-  const floats = (element) => ancestors(element).some((at) => {
-    const style = getComputedStyle(at);
-    return ['fixed', 'sticky'].includes(style.position) || isTurned(style);
+  const turned = (element) => ancestors(element).some((at) => isTurned(getComputedStyle(at)));
+  // A pinned bar covers the page by design: what is in it is only compared with itself.
+  const pinned = (element) => ancestors(element).find((at) => ['fixed', 'sticky'].includes(getComputedStyle(at).position)) ?? null;
+  /** The back of a flip box: there, but turned away. */
+  const facesAway = (element) => ancestors(element).some((at) => {
+    const { backfaceVisibility, transform } = getComputedStyle(at);
+    return backfaceVisibility === 'hidden' && transform !== 'none' && new DOMMatrix(transform).m33 < 0;
   });
 
-  const isVisible = (element) => element.checkVisibility({ opacityProperty: true, visibilityProperty: true });
-  const images = [...document.querySelectorAll('img, video, svg')]
-    .filter((image) => isVisible(image) && image.getBoundingClientRect().width > 40 && !floats(image));
+  const isVisible = (element) => element.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && !facesAway(element);
+  const images = [...document.querySelectorAll('img, video, svg, canvas, iframe, input, select, textarea')]
+    .filter((image) => isVisible(image) && image.getBoundingClientRect().width > 40 && !turned(image))
+    .map((element) => ({ element, pin: pinned(element) }));
+  const movers = document.getAnimations()
+    .filter(({ effect }) => effect?.target && effect.getComputedTiming().iterations === Infinity
+      && effect.getKeyframes().some((frame) => ['transform', 'translate', 'left', 'right', 'marginLeft', 'marginRight'].some((name) => name in frame)))
+    .map(({ effect }) => effect.target);
+
+  /** The box of another part of the page that hides this text, if any. Scrolls to each line. */
+  function coveredBy({ element, pin }, seen) {
+    const from = scrollY;
+    for (const line of seen) {
+      const middle = (line.top + line.bottom) / 2 + from;
+      if (middle < scrollY || middle > scrollY + innerHeight) scrollTo({ top: middle - innerHeight / 2, behavior: 'instant' });
+      const hiding = [0.25, 0.5, 0.75].map((part) => {
+        const stack = document.elementsFromPoint(line.left + (line.right - line.left) * part, middle - scrollY);
+        for (const at of stack) {
+          if (at.contains(element) || element.contains(at)) return null;
+          if (pinned(at) !== pin || !isVisible(at)) continue;
+          const { backgroundColor, backgroundImage } = getComputedStyle(at);
+          if (/^rgb\(/.test(backgroundColor) || backgroundImage.includes('url(')) return at;
+        }
+        return null;
+      }).filter(Boolean);
+      if (hiding.length > 1) {
+        scrollTo({ top: from, behavior: 'instant' });
+        return hiding[0];
+      }
+    }
+    scrollTo({ top: from, behavior: 'instant' });
+    return null;
+  }
 
   scrollTo({ top: 0, left: 0, behavior: 'instant' });
   const texts = [];
+  let moving = 0;
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) {
     const node = walker.currentNode, element = node.parentElement;
     if (!node.data.trim() || element.closest('script, style, noscript, template, svg, select, textarea') || !isVisible(element)) continue;
+    if (movers.some((mover) => mover.contains(element))) { moving += 1; continue; }
     const before = look(node);
-    if (before.seen.length) texts.push({ node, element, before, original: node.data, overlaps: !floats(element) });
+    if (before.seen.length) texts.push({ node, element, before, original: node.data, overlaps: !turned(element), pin: pinned(element) });
   }
 
   /** For each text, the texts and images it covers now. */
@@ -134,19 +188,20 @@ window.stretchText = async function stretchText({ grow = 1.3, skip = '' } = {}) 
     if (!text.overlaps) return new Set();
     const over = new Set();
     texts.forEach((other, at) => {
-      if (at !== index && other.overlaps && covers(seenOf(text), seenOf(other))) over.add(other);
+      if (at !== index && other.overlaps && other.pin === text.pin && covers(seenOf(text), seenOf(other))) over.add(other);
     });
-    for (const image of images) if (covers(seenOf(text), [image.getBoundingClientRect()])) over.add(image);
+    for (const image of images) if (image.pin === text.pin && covers(seenOf(text), [shown(image.element)])) over.add(image);
     return over;
   });
   const coveredBefore = coverings((text) => text.before.seen);
+  for (const text of texts) text.hiddenBefore = coveredBy(text, text.before.seen);
 
-  let kept = 0;
+  const kept = [];
   for (const text of texts) {
     const { node, element, original } = text;
     const words = original.trim();
     if (!/\p{L}{2}/u.test(words)) continue; // prices, numbers, symbols
-    if (isLogo(element) || (skip && element.closest(skip))) { kept += 1; continue; }
+    if (isLogo(element) || (skip && element.closest(skip))) { kept.push(words.replace(/\s+/g, ' ').slice(0, 40)); continue; }
     const length = words.replace(/\s+/g, ' ').length;
     const extra = ` ${words.replace(/\s+/g, ' ')}`.repeat(Math.ceil(grow)).slice(0, Math.max(2, Math.round(length * (grow - 1)))).trimEnd();
     text.grown = original.trimEnd() + extra + /\s*$/.exec(original)[0];
@@ -183,8 +238,10 @@ window.stretchText = async function stretchText({ grow = 1.3, skip = '' } = {}) 
       return add(problems, 'over text', `covers "${other.original.trim().replace(/\s+/g, ' ').slice(0, 40)}" (${hint(other.element)})`);
     }
     const image = over.find((candidate) => !candidate.node);
-    if (image) return add(problems, 'over image', `covers ${hint(image)}`);
+    if (image) return add(problems, 'over image', `covers ${hint(image.element)}`);
+    const hiding = text.hiddenBefore ? null : coveredBy(text, after.seen);
+    if (hiding) return add(problems, 'covered', `hidden behind ${hint(hiding)}`);
     if (after.found.has('out of box') && !before.found.has('out of box')) add(problems, 'out of box', after.found.get('out of box'));
   });
-  return { width: pageWidth, grow, stretched: grown.length - rewritten.length, kept, rewritten: rewritten.length, problems, warnings };
+  return { width: pageWidth, grow, stretched: grown.length - rewritten.length, kept, moving, rewritten: rewritten.length, problems, warnings };
 };

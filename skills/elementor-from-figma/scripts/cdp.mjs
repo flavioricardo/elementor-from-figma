@@ -12,7 +12,7 @@ import { delimiter, join } from 'node:path';
 
 const LOAD_TIMEOUT = 30_000;
 const SETTLE_TIMEOUT = 15_000;
-const MAX_HEIGHT = 16_384; // Chrome's texture limit: taller captures come out wrong.
+export const MAX_HEIGHT = 16_384; // Chrome's texture limit: taller captures come out wrong.
 
 function findChrome() {
   if (process.env.CHROME) return process.env.CHROME;

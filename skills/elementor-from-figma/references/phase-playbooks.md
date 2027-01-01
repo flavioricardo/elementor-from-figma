@@ -74,13 +74,15 @@ overflow, and the captures show columns that did not grow or shrink.
 
 **A clean spec only proves the text it measured.** The client will write longer
 titles. Once both frames are clean, run `scripts/stretch.mjs <dir> <url>` at the same
-widths: it makes every text 30% longer in the open page, without saving, and lists
+widths: it makes the visible texts 30% longer in the open page, without saving, and lists
 what is cut, off screen, over another text or image, or out of its box. Open the
 captures even when nothing is listed: uneven cards and a button touching an edge are
 not. Fix the layout, not the text: fixed heights become `min-height`, and decoration
 placed with `position: absolute` under a text goes into the flow. A text that will
-never change can be left out with `--skip`, recorded with its reason. Closed menus and
-one very long word are not covered.
+never change can be left out with `--skip`, recorded with its reason. Not covered: closed
+menus, tabs and hidden slides, form fields and `<input>` buttons, moving strips, and
+one very long word. Rotated text is not checked for overlap, and a pinned header only
+against itself. Read which texts the command left alone.
 
 ### Elementor traps
 

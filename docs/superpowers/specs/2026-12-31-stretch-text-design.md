@@ -32,7 +32,7 @@ padding). The capture is there for looks. It is not an accessibility zoom test.
 - Default widths 1440 and 360, like `shoot.mjs`. `--grow 2` doubles the text.
 - Each text grows by repeating its own characters after a space, so "Sign in" grows by
   30%, not by a whole word. Texts without two letters in a row (prices, numbers) stay.
-- The logo stays: an element with `logo` in its id or class, or a link to the home
+- The logo stays: a short element with `logo` in its id or class and no title or second link, or a link to the home
   page. So does whatever `--skip` matches. Hidden text is not touched.
 - Findings, at most one per text, the first that applies:
 
@@ -41,11 +41,14 @@ padding). The capture is there for looks. It is not an accessibility zoom test.
 | `cut` | part of the text is hidden by a box that clips |
 | `off screen` | the text passes the side of the page |
 | `over text` | it covers another text |
-| `over image` | it covers an image |
+| `over image` | it covers an image, a video, a map or a form field |
+| `covered` | another part of the page hides it |
 | `out of box` | it leaves the box whose background or border holds it |
 
 - Text under a rotated or skewed element is not checked for overlap: its rectangle is
-  bigger than the text. Neither is text inside a fixed or sticky element.
+  bigger than the text. Text inside a fixed or sticky element is only compared with the
+  rest of that element.
+- Text in an endless animation, such as a ticker, is counted and not tested.
 - An ellipsis or a line limit is a warning, not a problem. Text in a scrolling box is fine.
 - If the page writes its own text back, the count is reported: those were not tested.
 - Writes `<slug>-<width>-long.png`. Exits 1 on any problem or if a page fails to open.

@@ -64,8 +64,8 @@ doesn't this section match the design?", "the client still sees the old version"
 - **Builds** in Elementor, section by section. It asks before it changes the site.
   The bundled WP-CLI scripts back up the page before each write.
 - **Measures** the page at the width of each frame, and captures it for your review.
-- **Tries longer text:** makes every text of the page longer, without saving, and lists
-  what gets cut, covered or pushed off screen.
+- **Tries longer text:** makes the visible texts of the page longer, without saving, and
+  lists what gets cut, covered or pushed off screen.
 - **Checks before launch:** accessibility, horizontal overflow, caches, old
   addresses left in Elementor data, and search engines still blocked.
 
@@ -108,7 +108,8 @@ There is no telemetry, no account and no npm dependency.
 - Measuring covers the frames you have. Hover states, open menus and the widths in
   between still need a look.
 - The longer text check repeats words that are already there. It does not open menus,
-  try one very long word or judge looks, so open its captures.
+  tabs or hidden slides, change form fields, test moving strips, try one very long
+  word or judge looks, so open its captures.
 
 ## Author
 
