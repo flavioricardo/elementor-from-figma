@@ -19,6 +19,11 @@ There is no horizontal overflow and no finding from `a11y-audit.js` at 1440, 102
 768 and 360px ([a11y.json](results/a11y.json)). That script covers part of WCAG
 and does not replace a manual review.
 
+The page also holds longer text: with every text 30% longer, and then twice as long,
+`stretch.mjs` found nothing cut, covered or off screen at the same four widths. The
+first run found the hero text on top of the wheel at 360px, which the measurements
+above could not show. The logo kept its text.
+
 What the numbers do not cover: hover states, the open mobile menu, the questions
 that start closed, and the widths between the two frames. Those were checked by
 looking at them.

@@ -50,6 +50,7 @@ html { scroll-behavior: smooth }
   .fd-menu-button::-webkit-details-marker { display: none }
   .fd-menu nav { position: absolute; z-index: 5; top: 100%; left: 0; right: 0; display: grid; padding: 8px 20px 24px; background: #8ED4C5; border-bottom: 2px solid #2B1638; font: 600 18px/26px "Sofia Sans", sans-serif }
   .fd-menu nav a { padding: 12px 0 }
-  .fd-hero-wheel { left: calc(50% - 240px); top: 486px; width: 480px !important }
+  /* In the flow, so a longer text pushes the wheel down. The negative margin crops it at 800px. */
+  .fd-hero-wheel { position: relative !important; left: auto; top: auto; flex-shrink: 0; width: 480px !important; margin: 52px 0 -166px calc(50% - 240px) !important }
   .fd-accordion .e-n-accordion-item { padding: 20px 0 }
 }
