@@ -71,9 +71,43 @@ test('icon colors ignore clip paths and shapes without that color', async () => 
   assert.deepEqual(report.rows.map(({ prop, status }) => [prop, status]), [['stroke', 'ok'], ['fill', 'ok']], JSON.stringify(report.rows));
 });
 
-test('accepted keeps the delta and the reason', async () => {
-  const report = await measure(spec({ name: 'Box', selector: '.box', box: { h: 70 }, accept: { 'box.h': 'longer copy' } }));
-  assert.deepEqual(report.rows, [{ name: 'Box', prop: 'box.h', expected: 70, actual: 80, delta: 10, status: 'accepted', reason: 'longer copy' }]);
+const accepting = (value, h = 70) => spec({ name: 'Box', selector: '.box', box: { h }, accept: { 'box.h': { reason: 'longer copy', value } } });
+
+test('accepted keeps the delta and the reason while the page has the accepted value', async () => {
+  for (const value of [78, 80, 82]) {
+    const report = await measure(accepting(value));
+    assert.deepEqual(report.rows, [{ name: 'Box', prop: 'box.h', expected: 70, actual: 80, delta: 10, status: 'accepted', reason: 'longer copy' }]);
+  }
+});
+
+test('an accepted deviation that changed is off again', async () => {
+  for (const value of [75, 77, 83, 120]) {
+    const { rows, summary } = await measure(accepting(value));
+    assert.equal(summary.off, 1, `${value}`);
+    assert.equal(rows[0].reason, 'longer copy');
+    assert.equal(rows[0].note, `accepted at ${value}, changed since`);
+  }
+});
+
+test('an accept that is no longer needed is ok, with a note', async () => {
+  const { rows } = await measure(accepting(90, 80));
+  assert.deepEqual([rows[0].status, rows[0].note], ['ok', 'accept can be removed']);
+});
+
+test('a reason without a value still accepts, with a note that gives the value', async () => {
+  const { rows } = await measure(spec({ name: 'Box', selector: '.box', box: { h: 70 }, accept: { 'box.h': 'longer copy' } }));
+  assert.deepEqual([rows[0].status, rows[0].reason, rows[0].note], ['accepted', 'longer copy', 'any value is accepted: add "value": 80']);
+});
+
+test('accepted colors and fonts are compared like the Figma ones', async () => {
+  const title = (accept) => measure(spec({ name: 'Title', selector: '.title', color: '#ff0000', type: { size: 10 }, accept }));
+  const { rows } = await title({ color: 'brand', 'type.size': 'x' });
+  const [size, color] = ['type.size', 'color'].map((prop) => rows.find((candidate) => candidate.prop === prop).actual);
+  const hex = `#${color.match(/\d+/g).slice(0, 3).map((part) => Number(part).toString(16).padStart(2, '0')).join('')}`;
+  const same = await title({ color: { reason: 'brand', value: hex }, 'type.size': { reason: 'x', value: size } });
+  assert.equal(same.summary.accepted, 2);
+  const moved = await title({ color: { reason: 'brand', value: '#00ff00' }, 'type.size': { reason: 'x', value: size + 1 } });
+  assert.equal(moved.summary.off, 2);
 });
 
 test('missing, hidden and ambiguous selectors are never measured', async () => {
@@ -124,6 +158,23 @@ test('CLI says when the page it measured is another one', async () => {
   assert.equal((await run('measure.mjs', `${site.url}/page.html`, file)).stderr, '');
 });
 
+test('a color that cannot be compared is refused, in the spec and in accept', async () => {
+  for (const color of ['var(--brand)', 'inherit', 'currentcolor', 'nope']) {
+    await assert.rejects(measure(spec({ name: 'Title', selector: '.title', color })), /Title: invalid color/, color);
+    await assert.rejects(measure(spec({ name: 'Title', selector: '.title', color: '#ff0000', accept: { color: { reason: 'x', value: color } } })),
+      /Title: accept color: invalid color/, color);
+  }
+  const report = await measure(spec({ name: 'Title', selector: '.title', color: 'rgb(0 0 0 / 50%)' }));
+  assert.equal(report.summary.off, 1);
+});
+
+test('an accepted text value must be text', async () => {
+  await assert.rejects(measure(spec({ name: 'Title', selector: '.title', type: { family: 'Nope', webfont: false }, accept: { 'type.family': { reason: 'x', value: 80 } } })),
+    /Title: accept type\.family: value must be text/);
+  await assert.rejects(measure(spec({ name: 'Title', selector: '.title', color: '#ff0000', accept: { color: { reason: 'x', value: 80 } } })),
+    /Title: accept color: value must be text/);
+});
+
 test('specs that would check nothing are rejected', async () => {
   const box = { name: 'Box', selector: '.box' };
   await assert.rejects(measure({ ...spec(box), width: 360 }), /spec is for 360, page is 1440/);
@@ -132,6 +183,11 @@ test('specs that would check nothing are rejected', async () => {
   await assert.rejects(measure(spec({ ...box, box: { width: 300 } })), /Box: unknown property box\.width/);
   await assert.rejects(measure(spec({ ...box, box: { w: 300 }, accept: { 'box.w': '' } })), /Box: accept box\.w needs a reason/);
   await assert.rejects(measure(spec({ ...box, box: { w: 300 }, accept: { 'box.h': 'x' } })), /Box: accept box\.h is not measured/);
+  const accept = (value) => measure(spec({ ...box, box: { w: 290 }, accept: { 'box.w': value } }));
+  await assert.rejects(accept({ value: 300 }), /Box: accept box\.w needs a reason/);
+  await assert.rejects(accept({ reason: 'x' }), /Box: accept box\.w needs the value/);
+  await assert.rejects(accept({ reason: 'x', value: '300' }), /Box: accept box\.w: value must be a number/);
+  await assert.rejects(accept({ reason: 'x', value: 300, delta: 10 }), /Box: accept box\.w: unknown property delta/);
   await assert.rejects(measure(spec({ ...box, background: '#12' })), /Box: invalid color #12/);
 });
 
@@ -147,12 +203,26 @@ test('CLI exits 1 on deviations and 0 when clean', async () => {
 
 test('CLI --md prints a table', async () => {
   const file = join(dir, 'md.json');
-  await writeFile(file, JSON.stringify(spec({ name: 'Box | main', selector: '.box', box: { w: 300, h: 70 }, accept: { 'box.h': 'longer copy' } })));
+  await writeFile(file, JSON.stringify(spec({ name: 'Box | main', selector: '.box', box: { w: 300, h: 70 }, accept: { 'box.h': { reason: 'longer copy', value: 80 } } })));
   const { code, stdout, stderr } = await run('measure.mjs', `${site.url}/measure.html`, file, '--md');
   assert.equal(code, 0, stderr);
   assert.ok(stdout.includes('| Element | Property | Figma | Page | Delta | Status |\n| --- | --- | --- | --- | --- | --- |\n'), stdout);
   assert.ok(stdout.includes('| Box \\| main | box.w | 300 | 300 | 0 | ok |'), stdout);
   assert.ok(stdout.includes('| Box \\| main | box.h | 70 | 80 | 10 | accepted: longer copy |'), stdout);
+  assert.equal(stderr, '');
+});
+
+test('CLI fails when an accepted deviation changed, and prints the notes', async () => {
+  const file = join(dir, 'accept.json');
+  const write = (accept) => writeFile(file, JSON.stringify(spec({ name: 'Box', selector: '.box', box: { h: 70 }, accept: { 'box.h': accept } })));
+  await write({ reason: 'longer copy', value: 75 });
+  const changed = await run('measure.mjs', `${site.url}/measure.html`, file, '--md');
+  assert.equal(changed.code, 1);
+  assert.ok(changed.stdout.includes('| 10 | off: accepted at 75, changed since (longer copy) |'), changed.stdout);
+  await write('longer copy');
+  const old = await run('measure.mjs', `${site.url}/measure.html`, file, '--md');
+  assert.equal(old.code, 0);
+  assert.match(old.stderr, /Box box\.h: any value is accepted: add "value": 80/);
 });
 
 test('a key the tool does not know is refused, not ignored', async () => {
