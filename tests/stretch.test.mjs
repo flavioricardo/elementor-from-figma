@@ -1,13 +1,14 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { scripts, serve } from './helpers.mjs';
+import { run, scripts, serve } from './helpers.mjs';
 import { openPage } from '../skills/elementor-from-figma/scripts/cdp.mjs';
 
-let site;
-before(async () => { site = await serve(); });
-after(() => site.close());
+let site, dir;
+before(async () => { site = await serve(); dir = await mkdtemp(join(tmpdir(), 'stretch-')); });
+after(async () => { await site.close(); await rm(dir, { recursive: true, force: true }); });
 
 /** A run changes the page, so every test opens its own. `read` lists ids whose text comes back too. */
 async function stretch(options = {}, read = []) {
@@ -50,4 +51,41 @@ test('text that the page writes back is counted as not tested', async () => {
 
 test('an invalid skip selector throws', async () => {
   await assert.rejects(stretch({ skip: '((' }), /selector/);
+});
+
+test('the command prints each problem, saves a capture and fails', async () => {
+  const { code, stdout } = await run('stretch.mjs', dir, `${site.url}/stretch.html`, '1440');
+  assert.equal(code, 1);
+  assert.match(stdout, /❌ 1440 cut: "Twenty characters ok" \(p#cut\)/);
+  assert.match(stdout, /⚠️ 1440 shortened: .*p#ellipsis/);
+  assert.match(stdout, /1 text put back by the page/);
+  assert.deepEqual((await readdir(dir)).map((name) => name.replace(/^.*?stretch/, '')), ['-html-1440-long.png']);
+});
+
+test('a page that holds passes at both default widths', async () => {
+  const { code, stdout, stderr } = await run('stretch.mjs', dir, `${site.url}/page.html`, '--grow', '2');
+  assert.equal(code, 0, stdout + stderr);
+  assert.match(stdout, /✅ 1440: \d+ texts? made 100% longer/);
+  assert.match(stdout, /✅ 360: /);
+});
+
+test('a page with no text to grow is not a clean result', async () => {
+  const { code, stderr } = await run('stretch.mjs', dir, `${site.url}/page.html`, '360', '--skip', 'body');
+  assert.equal(code, 1);
+  assert.match(stderr, /no text was made longer/);
+});
+
+test('a bad argument never runs', async () => {
+  const url = `${site.url}/page.html`;
+  for (const args of [[], [dir], [dir, url, 'wide'], [dir, url, '--grow', '1'], [dir, url, '--grow', 'x'], [dir, url, '--skip'], [dir, url, '--nope']]) {
+    const { code, stderr } = await run('stretch.mjs', ...args);
+    assert.equal(code, 1, args.join(' '));
+    assert.match(stderr, /usage:/, args.join(' '));
+  }
+});
+
+test('a page that fails to open fails the run', async () => {
+  const { code, stderr } = await run('stretch.mjs', dir, `${site.url}/nothing.html`, '360');
+  assert.equal(code, 1);
+  assert.match(stderr, /HTTP 404/);
 });

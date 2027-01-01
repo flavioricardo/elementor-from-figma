@@ -198,6 +198,8 @@ PHP files run with `wp eval-file <file> <args>` (via `localwp-wp.sh` on Local).
 | `shoot.mjs <dir> <url> [W[xH]…]` | Full-page Chrome screenshots at the exact reference widths (default 1440 and 360); fails if the page is laid out at another width |
 | `measure.mjs <url> <spec.json> [--md]` | Compares boxes, type, color and icon stroke/fill of each listed element with its Figma values; prints every deviation and exits 1 unless it is accepted with a reason |
 | `measure-frame.js` | The check behind `measure.mjs`, with the spec format; also runs pasted in DevTools |
+| `stretch.mjs <dir> <url> [W…] [--grow 1.3] [--skip sel]` | Makes the texts of the open page longer and lists those now cut, off screen, over another text or image, or out of their box; saves a capture; exits 1 on any |
+| `stretch-text.js` | The check behind `stretch.mjs`, with its rules; also runs pasted in DevTools |
 | `compare-frame.py frame.png page.png out.png` | Figma frame, page and 50% overlay side by side, for human review; gives no verdict |
 | `cdp.mjs` | Shared module behind the Node scripts: opens a page in Chrome at an exact width |
 | `pixel-diff.py a.png b.png [diff.png]` | "identical" or changed bbox + pixel count — the zero-visual-impact proof |
